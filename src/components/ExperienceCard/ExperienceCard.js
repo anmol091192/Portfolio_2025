@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-const ExperienceCard = ({ company, position, duration, achievements }) => {
+const ExperienceCard = ({ company, position, location, duration, achievements }) => {
   const [isExpanded, setIsExpanded] = useState(false);
   
   // Show only first 2 achievements initially
@@ -19,7 +19,7 @@ const ExperienceCard = ({ company, position, duration, achievements }) => {
             {position}
           </h4>
           <p className="text-xs sm:text-sm text-gray-400 mt-2 font-mono tracking-wide">
-            {duration}
+            {duration}{location && ` · ${location}`}
           </p>
         </div>
         

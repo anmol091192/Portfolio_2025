@@ -1,15 +1,15 @@
 {
   "personal": {
     "name": "Anmol Khandekar",
-    "title": "Software Development Engineer II",
-    "email": "anmol09k@gmail.com",
+    "title": "Technical Lead | AI Platform & Distributed Systems",
+    "email": "anmolk0992@gmail.com",
     "linkedin": "https://linkedin.com/in/anmol09k",
     "github": "https://github.com/anmol091192",
     "profileImage": "/assets/images/profile-image.jpeg"
   },
   "home": {
     "title": "Anmol Khandekar",
-    "subtitle": "Software Engineer · Explorer of the Digital Unknown",
+    "subtitle": "Technical Lead · Explorer of the Digital Unknown",
     "tagLine": "Inventing new realities through curiosity, code, and cosmic inspiration.",
     "backgroundImage": "/assets/images/background/pillars-of-creation.png",
     "imageOverlay": {
@@ -19,17 +19,17 @@
   },
   "about": {
     "title": "About Me",
-    "subtitle": "Frontend-oriented Full-Stack Software Engineer with 7+ years of experience",
-    "description": "Frontend-oriented Full-Stack Software Engineer with 7+ years of experience delivering scalable, user-centric web applications across startup and enterprise environments. Skilled in building dynamic, accessible UIs with React, TypeScript, and modern component libraries. Experienced in designing RESTful APIs, orchestrating data flows with event-driven architectures (SNS/SQS), and implementing scalable storage solutions using AWS services like DynamoDB, S3, and Lambda. Recently completed the Generative AI Specialization at Purdue University, expanding my expertise in building practical AI-powered applications and agentic workflows.",
+    "subtitle": "Technical Lead with 7+ years of experience designing and delivering large-scale distributed systems and production-grade AI platforms",
+    "description": "Technical Lead with 7+ years of experience designing and delivering large-scale distributed systems and production-grade AI platforms. Deep expertise in Agentic AI, RAG, Azure AI Foundry, AWS (Lambda, DynamoDB, S3, EventBridge), TypeScript, Python, and FastAPI. Track record of driving architectural decisions that cut LLM inference latency by over 50%, reduced discovery search latency by 60%, and brought infrastructure deployment time down from ~2 days to 15 minutes through automation. Experienced in leading technical design reviews, mentoring engineers, and contributing to engineering standards and reusable AI platform capabilities that support product delivery across teams.",
     "skills": [
-      "React", "TypeScript", "JavaScript", "Python", "Java", "Node.js", "Express", 
-      "AWS", "DynamoDB", "S3", "Lambda", "SNS/SQS", "API Gateway", 
-      "React Native", "Redux", "Material UI", "Next.js", "Socket.io",
-      "MongoDB", "Elasticsearch", "Docker", "Git",
-      "Generative AI", "Large Language Models", "Prompt Engineering", 
-      "LangChain", "Transformers", "LLM Fine-Tuning", "Attention Mechanism",
-      "Generative Adversarial Networks (GANs)", "Variational Autoencoders (VAEs)", 
-      "Stable Diffusion", "LLM Architecture", "LLM Benchmarking", "Explainable AI"
+      "Agentic AI", "RAG", "Azure AI Foundry", "Azure OpenAI", "LangChain", "Langfuse",
+      "Prompt Engineering & Management", "LLM Orchestration", "Evaluation Workflows",
+      "Guardrails & PII Compliance", "MCP",
+      "TypeScript", "Python", "JavaScript", "SQL", "FastAPI",
+      "React", "Redux", "React Native", "Angular", "Socket.io", "Chart.js",
+      "AWS", "Lambda", "DynamoDB", "S3", "EventBridge", "API Gateway", "SES", "Step Functions", "CDK",
+      "Docker", "Kubernetes", "Kafka", "CI/CD Pipelines", "Datadog", "Async/Event-driven Architecture",
+      "MongoDB", "SQL Server", "Redis"
     ],
     "backgroundImage": "/assets/images/background/cosmic-cliffs-carina-nebula.png",
     "imageOverlay": {
@@ -45,45 +45,53 @@
     "overlayDescription": "A tightly focused jet of gas blasts from a newborn star, traveling at supersonic speed. Captured by JWST in near-infrared, this image reveals the early dynamics of stellar formation.",
     "experiences": [
       {
+        "company": "e-Zest – An Accion Labs Company",
+        "position": "Technical Lead",
+        "location": "Pune, India",
+        "duration": "Dec 2025 – Present",
+        "achievements": [
+          "Led the design and implementation of AI-powered analytics capabilities by integrating with Azure AI Foundry (LLMs), incorporating prompt engineering, context management, PII guardrails, rate-limit handling, and token optimization to deliver accurate responses while minimizing inference costs.",
+          "Led the design of reusable Prompt Management capabilities by standardizing prompt templates, versioning strategies, and shared engineering patterns to improve consistency, maintainability, and scalability of LLM-powered applications.",
+          "Led the architecture of scalable AI analytics services using asynchronous processing, batching, caching, resiliency patterns, and Datadog observability, improving scalability, reliability, and operational visibility for production AI workloads.",
+          "Redesigned LLM request processing by replacing synchronous inference with batch processing, reducing end-to-end latency by over 50% while improving throughput and resource utilization.",
+          "Contributed to the architecture of reusable AI platform components by defining engineering standards and scalable design patterns to accelerate AI feature development across current and future projects."
+        ]
+      },
+      {
         "company": "Amazon Web Services (AWS)",
-        "position": "Software Development Engineer",
+        "position": "Software Development Engineer II",
+        "location": "Seattle, WA",
         "duration": "May 2024 – Mar 2025",
         "achievements": [
-          "Designed and implemented an end-to-end allow-listing and throttling feature, deploying API Gateway configurations across multiple stages (dev, staging, prod) and AWS regions, and updated existing REST APIs to enforce these rules, ensuring compliance with customer contract terms.",
-          "Enhanced and maintained storage infrastructure for catalogs and documents in the AWS Marketplace, leveraging DynamoDB for metadata management and S3 for document storage while integrating SNS and SQS to sync changes from DynamoDB to Elasticsearch, improving scalability and retrieval efficiency.",
-          "Implemented batch writes with DynamoDB transactions to streamline workflows and eliminate stale data, ensuring consistent updates across related records in the database.",
-          "Developed and maintained notification services for the AWS Marketplace using Amazon SES for email delivery, integrated with SQS, SNS, and EventBridge to enable real-time, event-driven customer updates.",
-          "Automated stack policy updates using AWS CDK, reducing manual development time from 1.5 days to 5 minutes per deployment, enhancing operational efficiency."
+          "Automated cloud infrastructure using AWS CDK (TypeScript), reducing deployment times from ~2 days to 15 minutes and significantly improving developer productivity across teams.",
+          "Designed and maintained CI/CD pipelines and automated API Gateway configurations for Catalog Service — enabling consistent allow-listing, throttling, and multi-environment deployments.",
+          "Enhanced distributed system reliability by implementing DynamoDB transactions in the Catalog Authoring Service, ensuring atomic updates across catalog revisions and eliminating stale data.",
+          "Established comprehensive observability by refining CloudWatch alarms and dashboards for Catalog Authoring Service and Step Functions, tracking critical workflows (drafts, publishing, validation) with precise thresholds.",
+          "Maintained event-driven notification services (SES + EventBridge) ensuring reliable communication for enterprise customers at scale."
         ]
       },
       {
         "company": "Linqia",
         "position": "Software Engineer",
-        "duration": "Sept 2021 – Apr 2024",
+        "location": "San Francisco, CA",
+        "duration": "Sep 2021 – Mar 2024",
         "achievements": [
-          "Led the transition of frontend business logic to a Node server, enhancing system performance and reducing load times in collaboration with a junior engineer.",
-          "Enhanced search precision in Frontend and Node.js, achieving a 60% reduction in latency through Node.js optimization.",
-          "Developed Python CRUD endpoints using the Bottle framework, improving workflow processes and system responsiveness. Integrated the Python backend server with NodeJS for streamlined server-side operations.",
-          "Built NodeJS and Express API endpoints for pagination, sorting, and filtering, optimizing data management.",
-          "Implemented an infinite scroll feature on the search page, enhancing the user experience and efficiency in searching for influencers.",
-          "Implemented pagination and additional features for content sharing, leading to faster data retrieval and improved user interaction.",
-          "Utilized socket.io to establish real-time communication between the Frontend and Backend servers, enabling the delivery of instant notifications to users."
+          "Led optimization of a large-scale discovery search system, achieving a 60% reduction in latency through coordinated backend and frontend improvements.",
+          "Designed and rolled out infinite scroll and content sharing features, improving platform performance, scalability, and user experience.",
+          "Integrated third-party APIs (Facebook, Instagram, TikTok, YouTube, Pinterest) with OAuth flows, syncing media-rich influencer content across platforms.",
+          "Developed Python FastAPI endpoints and migrated analytics dashboards from D3.js to Chart.js, improving maintainability and performance.",
+          "Built real-time notification system with Socket.io, enabling instant feedback loops between frontend and backend services."
         ]
       },
       {
         "company": "Egen Solutions",
         "position": "Software Developer",
-        "duration": "Mar 2019 – Sept 2021",
+        "location": "Chicago, IL",
+        "duration": "Mar 2019 – Sep 2021",
         "achievements": [
-          "Worked on cart, checkout, auto-reorder, and order confirmation pages, creating new components using React, Handlebars, jQuery, and vanilla Javascript.",
-          "Handled login and guest phases, contributing to a seamless user experience.",
-          "Utilized Sauce Labs for testing and optimization to achieve consistent cross-platform performance, ensuring consistent functionality and user experience across Chrome, Firefox, Safari, IE and Edge.",
-          "Contributed to UI design and implementation for the ordering system using React, enhancing user interface efficiency and responsiveness.",
-          "Developed key features for the mobile application in React Native, ensuring a seamless and user-friendly mobile experience.",
-          "Implemented functionality for generating PDF receipts for orders, accessible both on the UI and the mobile app, providing customers with detailed and convenient transaction records.",
-          "Created UI for monitoring and controlling traffic security cameras using React, Redux, and Material UI.",
-          "Utilized HLS.js for live streaming security camera footage, contributing to a comprehensive security solution.",
-          "Utilized Next.js for server-side rendering and efficient data fetching from backend services."
+          "Built React/Redux cart, checkout, and ordering workflows ensuring cross-browser compatibility and performance using Sauce Labs.",
+          "Developed React Native features for patient test results and history timelines for healthcare clients, ensuring secure and user-friendly mobile access.",
+          "Led UI development of a live security camera dashboard using React, Redux, and HLS.js backed by MongoDB."
         ]
       }
     ]

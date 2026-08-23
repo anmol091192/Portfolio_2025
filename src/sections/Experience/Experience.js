@@ -98,9 +98,10 @@ const Experience = () => {
                 animationFillMode: 'both'
               }}
             >
-              <ExperienceCard 
+              <ExperienceCard
                 company={exp.company}
                 position={exp.position}
+                location={exp.location}
                 duration={exp.duration}
                 achievements={exp.achievements}
               />
