@@ -1,6 +1,7 @@
 // File: src/sections/Home/Home.js
 import React, { useState, useEffect, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
+import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData } from '../../data/usePortfolioData';
 
 const Home = () => {
@@ -39,8 +40,7 @@ const Home = () => {
     backgroundImage: `url('${homeData.backgroundImage}')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat',
-    backgroundAttachment: 'fixed' // This makes the background stay relatively fixed
+    backgroundRepeat: 'no-repeat'
   };
 
   return (
@@ -61,11 +61,7 @@ const Home = () => {
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
       >
-        <img 
-          src="https://img.icons8.com/ios-filled/50/ffffff/telescope.png" 
-          alt="info" 
-          className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" 
-        />
+        <TelescopeIcon className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
       </button>
 
       {/* Content - moves faster than background */}

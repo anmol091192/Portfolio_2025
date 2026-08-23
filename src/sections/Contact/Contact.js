@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
+import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData } from '../../data/usePortfolioData';
+import useLazyBackground from '../../hooks/useLazyBackground';
 import './Contact.css';
 
 const Contact = () => {
@@ -132,12 +134,13 @@ const Contact = () => {
     }
   };
 
+  const bgLoaded = useLazyBackground(sectionRef, contactData.backgroundImage);
+
   const sectionStyle = {
-    backgroundImage: `url('${contactData.backgroundImage}')`,
+    ...(bgLoaded ? { backgroundImage: `url('${contactData.backgroundImage}')` } : {}),
     backgroundSize: 'cover',
     backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat',
-    backgroundAttachment: 'fixed' // This makes the background stay relatively fixed
+    backgroundRepeat: 'no-repeat'
   };
 
   return (
@@ -158,11 +161,7 @@ const Contact = () => {
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
       >
-        <img 
-          src="https://img.icons8.com/ios-filled/50/ffffff/telescope.png" 
-          alt="info" 
-          className="w-6 h-6 sm:w-7 sm:h-7 group-hover:scale-110 transition-transform duration-300" 
-        />
+        <TelescopeIcon className="w-6 h-6 sm:w-7 sm:h-7 group-hover:scale-110 transition-transform duration-300" />
       </button>
 
       {/* Content Container */}

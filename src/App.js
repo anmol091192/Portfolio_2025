@@ -1,7 +1,6 @@
 // File: src/App.js
 import React, { useEffect, useState } from 'react';
 import './App.css';
-import preloadImages from './utils/preloadImages';
 
 import Contact from './sections/Contact/Contact';
 import Certificates from './sections/Certificates/Certificates';
@@ -10,23 +9,12 @@ import Experience from './sections/Experience/Experience';
 import About from './sections/About/About';
 import Home from './sections/Home/Home';
 import ScrollSpyNav from './components/ScrollSpyNav/ScrollSpyNav';
+import RocketIcon from './components/icons/RocketIcon';
 
 function App() {
   const [isScrolling, setIsScrolling] = useState(false); // Add scrolling state to prevent rapid clicks
 
   useEffect(() => {
-    // Preload background images for better performance
-    preloadImages()
-      .then(() => {
-        // Images preloaded successfully - silent in production
-      })
-      .catch((error) => {
-        // Log preload errors only in development
-        if (process.env.NODE_ENV === 'development') {
-          console.warn('⚠️ Some background images failed to preload:', error);
-        }
-      });
-
     // Wait for all sections to render and then scroll to home
     const scrollToHome = () => {
       // Force a reflow to ensure all sections are rendered
@@ -326,12 +314,10 @@ function App() {
       <ScrollSpyNav />
 
       <div className="rocket-wrapper">
-        <img
-          src="https://img.icons8.com/?size=100&id=64347&format=png&color=000000"
-          alt="rocket scroll"
+        <RocketIcon
           className={`rocket ${isScrolling ? 'scrolling' : ''}`}
           onClick={scrollBetweenSections}
-          style={{ 
+          style={{
             opacity: isScrolling ? 0.6 : 1,
             cursor: isScrolling ? 'wait' : 'pointer',
             WebkitTouchCallout: 'none',

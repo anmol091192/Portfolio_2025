@@ -41,9 +41,13 @@ const CertificationCard = ({
           {/* Certification Logo */}
           <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center overflow-hidden">
             {!imageError && logoUrl ? (
-              <img 
-                src={logoUrl} 
+              <img
+                src={logoUrl}
                 alt={`${issuer} logo`}
+                width="32"
+                height="32"
+                loading="lazy"
+                decoding="async"
                 className="w-8 h-8 object-contain"
                 onError={handleImageError}
               />

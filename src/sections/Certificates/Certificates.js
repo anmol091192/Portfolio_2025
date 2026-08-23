@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import CertificationCard from '../../components/CertificationCard/CertificationCard';
+import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData, getCertificateStats } from '../../data/usePortfolioData';
+import useLazyBackground from '../../hooks/useLazyBackground';
 
 const Certifications = () => {
   const [showOverlay, setShowOverlay] = useState(false);
@@ -40,12 +42,13 @@ const Certifications = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const bgLoaded = useLazyBackground(sectionRef, certificatesData.backgroundImage);
+
   const sectionStyle = {
-    backgroundImage: `url('${certificatesData.backgroundImage}')`,
+    ...(bgLoaded ? { backgroundImage: `url('${certificatesData.backgroundImage}')` } : {}),
     backgroundSize: 'cover',
     backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat',
-    backgroundAttachment: 'fixed' // This makes the background stay relatively fixed
+    backgroundRepeat: 'no-repeat'
   };
 
   const certifications = certificatesData.certifications || [];
@@ -134,11 +137,7 @@ const Certifications = () => {
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
       >
-        <img 
-          src="https://img.icons8.com/ios-filled/50/ffffff/telescope.png" 
-          alt="info" 
-          className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" 
-        />
+        <TelescopeIcon className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" />
       </button>
       
       {/* Content Container */}

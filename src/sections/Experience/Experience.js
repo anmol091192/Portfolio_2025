@@ -1,7 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import ExperienceCard from '../../components/ExperienceCard/ExperienceCard';
+import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData } from '../../data/usePortfolioData';
+import useLazyBackground from '../../hooks/useLazyBackground';
 
 const Experience = () => {
   const [showOverlay, setShowOverlay] = useState(false);
@@ -36,12 +38,13 @@ const Experience = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const bgLoaded = useLazyBackground(sectionRef, experienceData.backgroundImage);
+
   const sectionStyle = {
-    backgroundImage: `url('${experienceData.backgroundImage}')`,
+    ...(bgLoaded ? { backgroundImage: `url('${experienceData.backgroundImage}')` } : {}),
     backgroundSize: 'cover',
     backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat',
-    backgroundAttachment: 'fixed' // This makes the background stay relatively fixed
+    backgroundRepeat: 'no-repeat'
   };
 
   // Get experiences from centralized data
@@ -65,11 +68,7 @@ const Experience = () => {
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
       >
-        <img 
-          src="https://img.icons8.com/ios-filled/50/ffffff/telescope.png" 
-          alt="info" 
-          className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" 
-        />
+        <TelescopeIcon className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" />
       </button>
       
       {/* Content Container */}

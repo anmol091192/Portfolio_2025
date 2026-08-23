@@ -1,7 +1,9 @@
 // File: src/sections/About/About.js
 import React, { useState, useEffect, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
+import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData, getPersonalInfo } from '../../data/usePortfolioData';
+import useLazyBackground from '../../hooks/useLazyBackground';
 
 const About = () => {
   const [showOverlay, setShowOverlay] = useState(false);
@@ -36,17 +38,18 @@ const About = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const bgLoaded = useLazyBackground(sectionRef, aboutData.backgroundImage);
+
   return (
-    <section 
+    <section
       ref={sectionRef}
-      id="about" 
+      id="about"
       className="relative min-h-screen flex justify-center items-start text-white p-2 sm:p-4 md:p-6 lg:p-8 xl:p-16 text-center w-full py-8 sm:py-12 md:py-16"
       style={{
-        backgroundImage: `url('${aboutData.backgroundImage}')`,
+        ...(bgLoaded ? { backgroundImage: `url('${aboutData.backgroundImage}')` } : {}),
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat',
-        backgroundAttachment: 'fixed' // This makes the background stay relatively fixed
+        backgroundRepeat: 'no-repeat'
       }}
     >
       <button 
@@ -56,7 +59,7 @@ const About = () => {
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
       >
-        <img src="https://img.icons8.com/ios-filled/50/ffffff/telescope.png" alt="info" className="w-4 h-4 sm:w-6 sm:h-6" />
+        <TelescopeIcon className="w-4 h-4 sm:w-6 sm:h-6" />
       </button>
       <div 
         className="flex flex-col items-center justify-center text-center w-full max-w-xs sm:max-w-md md:max-w-lg lg:max-w-2xl xl:max-w-3xl mx-auto p-2 sm:p-3 md:p-4 lg:p-6 xl:p-8 bg-black bg-opacity-60 rounded-xl shadow-2xl my-2 sm:my-4 md:my-6"
@@ -67,6 +70,10 @@ const About = () => {
         <img
           src={personalInfo.profileImage}
           alt={personalInfo.name}
+          width="256"
+          height="256"
+          loading="lazy"
+          decoding="async"
           className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 xl:w-32 xl:h-32 object-cover rounded-full border-2 sm:border-3 md:border-4 border-white mb-2 sm:mb-3 md:mb-4 flex-shrink-0"
           style={{
             boxShadow: '0 0 30px rgba(255, 255, 255, 0.3), 0 0 60px rgba(138, 43, 226, 0.2)'
