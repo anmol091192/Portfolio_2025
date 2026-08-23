@@ -3,7 +3,6 @@ import emailjs from '@emailjs/browser';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import { getSectionData } from '../../data/usePortfolioData';
 import './Contact.css';
-// import { emailjsConfig } from '../../config/emailjs';
 
 const Contact = () => {
   const [showOverlay, setShowOverlay] = useState(false);
@@ -238,9 +237,11 @@ const Contact = () => {
                 onClick={() => {
                   // Create a download link for the resume
                   const link = document.createElement('a');
-                  link.href = '/assets/resume/Anmol_Khandekar_Resume.pdf';
-                  link.download = 'Anmol_Khandekar_Resume.pdf';
+                  link.href = '/assets/resume/Anmol-Khandekar-Resume.pdf';
+                  link.download = 'Anmol-Khandekar-Resume.pdf';
+                  document.body.appendChild(link);
                   link.click();
+                  document.body.removeChild(link);
                 }}
                 className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white py-3 px-4 rounded-lg transition-all duration-300 text-center text-sm sm:text-base font-medium min-h-[44px] flex items-center justify-center space-x-2 group"
               >

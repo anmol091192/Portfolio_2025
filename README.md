@@ -77,8 +77,6 @@ src/
 ├── data/
 │   ├── portfolioContent.json  # Centralized content management
 │   └── usePortfolioData.js    # Custom data hooks
-└── config/
-    └── emailjs.js             # Email service configuration
 
 public/
 ├── assets/
@@ -287,4 +285,4 @@ The portfolio is production-ready with:
 
 **Built with 🚀 passion and ⭐ precision by [Anmol Khandekar](https://linkedin.com/in/anmol-khandekar)**
 
-*Full Stack Developer & AI Specialist | React Expert | AWS Certified*
+*Technical Lead | AI Platforms & Distributed Systems | AWS Certified*

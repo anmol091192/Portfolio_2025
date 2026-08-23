@@ -34,3 +34,6 @@ pids
 *.pid
 *.seed
 *.pid.lock
+
+# Playwright MCP screenshot/session artifacts
+.playwright-mcp/

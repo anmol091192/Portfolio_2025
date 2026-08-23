@@ -172,12 +172,6 @@ const Certifications = () => {
               </div>
               <div className="text-xs text-gray-400">{certificatesData.statsLabels.active}</div>
             </div>
-            <div className="text-center">
-              <div className="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-orange-400">
-                {stats.recentlyEarned}
-              </div>
-              <div className="text-xs text-gray-400">{certificatesData.statsLabels.recent}</div>
-            </div>
           </div>
         </div>
         

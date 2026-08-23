@@ -50,15 +50,9 @@ export const getCertificateStats = () => {
   
   return {
     total: certifications.length,
-    active: certifications.filter(cert => 
+    active: certifications.filter(cert =>
       !cert.expiryDate || new Date(cert.expiryDate) > new Date()
-    ).length,
-    recentlyEarned: certifications.filter(cert => {
-      const issueDate = new Date(cert.issueDate);
-      const oneYearAgo = new Date();
-      oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
-      return issueDate > oneYearAgo;
-    }).length
+    ).length
   };
 };
 

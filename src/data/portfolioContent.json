@@ -116,7 +116,7 @@
           "Performance Optimized: Production-ready build with SEO optimization and fast loading",
           "Professional Branding: Cohesive space theme reflecting innovation and exploration mindset"
         ],
-        "techStack": ["React 19", "Tailwind CSS", "EmailJS", "Framer Motion", "JavaScript", "HTML5", "CSS3", "Netlify"],
+        "techStack": ["React 19", "Tailwind CSS", "EmailJS", "JavaScript", "HTML5", "CSS3", "Netlify"],
         "githubUrl": "https://github.com/anmol091192/Portfolio_2025",
         "deploymentUrl": "https://anmolkhandekar.netlify.app/"
       },
@@ -180,8 +180,7 @@
     "backgroundImage": "/assets/images/background/spiral-galaxy-ngc-4254.png",
     "statsLabels": {
       "total": "Total Certs",
-      "active": "Active",
-      "recent": "Recent"
+      "active": "Active"
     },
     "overlayTitle": "Face-on spiral galaxy, NGC 4254",
     "overlayDescription": "This face-on spiral galaxy, NGC 4254, is revealed through a cosmic lens of contrast: one half glowing in infrared from the James Webb Space Telescope, the other captured in visible and ultraviolet by Hubble. Together, they expose an interplay of light and shadow — where dust obscures starlight in one view and radiates it in another.",
@@ -352,8 +351,7 @@
       "active": "Active",
       "expired": "Expired",
       "verified": "Verified",
-      "totalCerts": "Total Certs",
-      "recent": "Recent"
+      "totalCerts": "Total Certs"
     },
     "placeholders": {
       "searchProjects": "Search projects...",
