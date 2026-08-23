@@ -37,7 +37,7 @@ const Projects = () => {
   }, []);
 
   const sectionStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${projectsData.backgroundImage}')`,
+    backgroundImage: `url('${projectsData.backgroundImage}')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
@@ -55,7 +55,7 @@ const Projects = () => {
       style={sectionStyle}
     >
       {/* Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 z-0"></div>
+      <div className="absolute inset-0 bg-black/45 z-0"></div>
       
       {/* Info Button */}
       <button 
@@ -81,7 +81,7 @@ const Projects = () => {
       >
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <h1 className="font-display text-display-xl mx-auto mb-4 sm:mb-6 text-transparent bg-clip-text bg-gradient-to-r from-space-blue-200 via-white to-cosmic-purple-200">
+          <h1 className="font-display text-display-xl mx-auto mb-4 sm:mb-6 text-space-blue-100">
             {projectsData.title}
           </h1>
           <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-6 sm:mb-8 rounded-full"></div>

@@ -41,7 +41,7 @@ const Certifications = () => {
   }, []);
 
   const sectionStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${certificatesData.backgroundImage}')`,
+    backgroundImage: `url('${certificatesData.backgroundImage}')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
@@ -120,11 +120,11 @@ const Certifications = () => {
     <section 
       ref={sectionRef}
       id="certificates" 
-      className="relative h-screen flex flex-col justify-center items-center text-white py-8 sm:py-12 px-4 sm:px-6 lg:px-12 w-full overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center items-center text-white py-8 sm:py-12 px-4 sm:px-6 lg:px-12 w-full"
       style={sectionStyle}
     >
       {/* Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 z-0"></div>
+      <div className="absolute inset-0 bg-black/45 z-0"></div>
       
       {/* Info Button */}
       <button 
@@ -150,7 +150,7 @@ const Certifications = () => {
       >
         {/* Section Header */}
         <div className="text-center mb-2 sm:mb-3">
-          <h1 className="font-display text-display-xl mx-auto mb-1 sm:mb-2 text-transparent bg-clip-text bg-gradient-to-r from-space-blue-200 via-white to-cosmic-purple-200">
+          <h1 className="font-display text-display-xl mx-auto mb-1 sm:mb-2 text-space-blue-100">
             {certificatesData.title}
           </h1>
           <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-2 sm:mb-3 rounded-full"></div>

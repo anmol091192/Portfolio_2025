@@ -37,7 +37,7 @@ const Experience = () => {
   }, []);
 
   const sectionStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${experienceData.backgroundImage}')`,
+    backgroundImage: `url('${experienceData.backgroundImage}')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
@@ -55,7 +55,7 @@ const Experience = () => {
       style={sectionStyle}
     >
       {/* Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 z-0"></div>
+      <div className="absolute inset-0 bg-black/45 z-0"></div>
       
       {/* Info Button */}
       <button 
@@ -81,32 +81,42 @@ const Experience = () => {
       >
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <h1 className="font-display text-display-xl mx-auto mb-4 sm:mb-6 text-transparent bg-clip-text bg-gradient-to-r from-space-blue-200 via-white to-cosmic-purple-200">
+          <h1 className="font-display text-display-xl mx-auto mb-4 sm:mb-6 text-space-blue-100">
             {experienceData.title}
           </h1>
           <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-6 sm:mb-8 rounded-full"></div>
         </div>
         
-        {/* Experience Cards Grid - Column Layout with Equal Heights */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8 xl:gap-10 auto-rows-fr">
-          {experiences.map((exp, index) => (
-            <div 
-              key={index}
-              className="animate-fade-in-up h-full"
-              style={{
-                animationDelay: `${index * 0.2}s`,
-                animationFillMode: 'both'
-              }}
-            >
-              <ExperienceCard
-                company={exp.company}
-                position={exp.position}
-                location={exp.location}
-                duration={exp.duration}
-                achievements={exp.achievements}
-              />
-            </div>
-          ))}
+        {/* Experience Timeline - Single Column */}
+        <div className="relative max-w-3xl mx-auto">
+          {/* Vertical accent line */}
+          <div className="absolute left-4 sm:left-5 top-2 bottom-2 w-px bg-gradient-to-b from-space-blue-400/50 via-space-blue-400/50 to-transparent" aria-hidden="true"></div>
+
+          <div className="flex flex-col gap-8 sm:gap-10">
+            {experiences.map((exp, index) => (
+              <div
+                key={index}
+                className="relative animate-fade-in-up pl-12 sm:pl-14"
+                style={{
+                  animationDelay: `${index * 0.2}s`,
+                  animationFillMode: 'both'
+                }}
+              >
+                {/* Timeline marker */}
+                <div className="absolute left-0 top-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 flex items-center justify-center shadow-lg shadow-space-blue-500/30">
+                  <span className="text-white text-xs sm:text-sm font-bold">{index + 1}</span>
+                </div>
+
+                <ExperienceCard
+                  company={exp.company}
+                  position={exp.position}
+                  location={exp.location}
+                  duration={exp.duration}
+                  achievements={exp.achievements}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </div>
       

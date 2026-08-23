@@ -36,7 +36,7 @@ const Home = () => {
   }, []);
 
   const sectionStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${homeData.backgroundImage}')`,
+    backgroundImage: `url('${homeData.backgroundImage}')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
@@ -51,7 +51,7 @@ const Home = () => {
       style={sectionStyle}
     >
       {/* Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 z-0"></div>
+      <div className="absolute inset-0 bg-black/45 z-0"></div>
       
       {/* Info Button - moves with content */}
       <button 

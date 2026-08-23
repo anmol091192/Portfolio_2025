@@ -133,7 +133,7 @@ const Contact = () => {
   };
 
   const sectionStyle = {
-    backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('${contactData.backgroundImage}')`,
+    backgroundImage: `url('${contactData.backgroundImage}')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat',
@@ -148,7 +148,7 @@ const Contact = () => {
       style={sectionStyle}
     >
       {/* Background Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60 z-0"></div>
+      <div className="absolute inset-0 bg-black/45 z-0"></div>
       
       {/* Info Button */}
       <button 
@@ -174,7 +174,7 @@ const Contact = () => {
       >
         {/* Section Header */}
         <div className="text-center mx-auto mb-6 sm:mb-8 md:mb-10">
-          <h1 className="font-display text-display-xl mb-3 sm:mb-4 text-transparent bg-clip-text bg-gradient-to-r from-space-blue-200 via-white to-cosmic-purple-200">
+          <h1 className="font-display text-display-xl mb-3 sm:mb-4 text-space-blue-100">
             {contactData.title}
           </h1>
           <div className="w-12 sm:w-16 md:w-20 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-3 sm:mb-4 rounded-full"></div>
