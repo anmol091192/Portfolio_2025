@@ -117,12 +117,12 @@ const CertificationCard = ({
 
       {/* Dates and Credential Info */}
       <div className="space-y-1 mb-3 text-xs text-gray-400">
-        <div className="flex justify-between">
+        <div className="flex justify-between font-mono">
           <span>Issued:</span>
           <span className="text-white">{formatDate(issueDate)}</span>
         </div>
         {expiryDate && (
-          <div className="flex justify-between">
+          <div className="flex justify-between font-mono">
             <span>Expires:</span>
             <span className="text-white">{formatDate(expiryDate)}</span>
           </div>

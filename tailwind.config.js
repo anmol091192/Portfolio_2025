@@ -40,6 +40,16 @@ module.exports = {
         'gradient-space': 'linear-gradient(to top, #0d1b2a, #1b263b)',
         'gradient-cosmic': 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
       },
+      fontFamily: {
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        sans: ['"Inter Variable"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
+      fontSize: {
+        'display-2xl': ['clamp(2.75rem, 1.6rem + 5.5vw, 5.5rem)', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-xl':  ['clamp(2.25rem, 1.4rem + 4vw, 4rem)',    { lineHeight: '1.1',  letterSpacing: '-0.02em', fontWeight: '400' }],
+        'display-lg':  ['clamp(1.75rem, 1.3rem + 2vw, 2.5rem)',  { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '400' }],
+      },
       animation: {
         'fade-in': 'fadeIn 1s ease-in',
         'fade-in-up': 'fadeInUp 1s ease 0.5s forwards',

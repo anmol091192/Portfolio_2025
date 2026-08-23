@@ -10,8 +10,8 @@ const ImageInfoOverlay = ({ title, description, onClose }) => {
         ✕
       </button>
       <div className="text-center max-w-2xl">
-        <h2 className="text-2xl md:text-3xl font-bold mb-4">{title}</h2>
-        <p className="text-lg md:text-xl leading-relaxed">{description}</p>
+        <h2 className="text-2xl md:text-3xl font-bold mb-4 text-space-blue-200">{title}</h2>
+        <p className="text-lg md:text-xl leading-relaxed text-gray-300">{description}</p>
       </div>
     </div>
   );

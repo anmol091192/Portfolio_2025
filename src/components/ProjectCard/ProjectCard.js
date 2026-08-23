@@ -52,7 +52,7 @@ const ProjectCard = ({
           {techStack.map((tech, index) => (
             <span
               key={index}
-              className="px-2 py-1 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 text-xs text-white rounded-full border border-white/20"
+              className="px-2 py-1 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 text-xs font-mono text-white rounded-full border border-white/20"
             >
               {tech}
             </span>

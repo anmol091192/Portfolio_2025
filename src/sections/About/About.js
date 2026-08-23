@@ -73,8 +73,8 @@ const About = () => {
           }}
         />
         <div className="w-full flex-1 min-h-0">
-          <h1 className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold mb-1 sm:mb-2 md:mb-3" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>{aboutData.title}</h1>
-          <p className="text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed mb-2 sm:mb-3 md:mb-4 lg:mb-6" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>
+          <h1 className="font-display text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-1 sm:mb-2 md:mb-3" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>{aboutData.title}</h1>
+          <p className="text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed mb-2 sm:mb-3 md:mb-4 lg:mb-6 text-left max-w-[65ch] mx-auto text-gray-300" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>
             {aboutData.description}
           </p>
           <h2 className="text-xs sm:text-sm md:text-base lg:text-lg xl:text-xl mb-1 sm:mb-2 md:mb-3 uppercase tracking-wide font-semibold text-space-blue-200" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>Skills</h2>
@@ -82,7 +82,7 @@ const About = () => {
             {aboutData.skills?.map((skill) => (
               <div
                 key={skill}
-                className="bg-white bg-opacity-10 border border-white border-opacity-20 px-1.5 py-0.5 sm:px-2 sm:py-1 md:px-3 md:py-1.5 rounded-full text-white text-xs transition-all duration-300 hover:bg-opacity-20 shadow-lg"
+                className="bg-white bg-opacity-10 border border-white border-opacity-20 px-1.5 py-0.5 sm:px-2 sm:py-1 md:px-3 md:py-1.5 rounded-full text-white text-xs font-mono transition-all duration-300 hover:bg-opacity-20 shadow-lg"
               >
                 {skill}
               </div>
