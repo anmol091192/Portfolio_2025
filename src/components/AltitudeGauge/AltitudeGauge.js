@@ -1,5 +1,5 @@
 // File: src/components/AltitudeGauge/AltitudeGauge.js
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import useActiveSection, { SECTION_ORDER } from '../../hooks/useActiveSection';
 import { subscribe } from '../../hooks/useScrollProgress';
 import RocketIcon from '../icons/RocketIcon';
@@ -26,20 +26,33 @@ const AltitudeGauge = () => {
   const activeId = useActiveSection();
   const [isScrolling, setIsScrolling] = useState(false);
   const [scrollFraction, setScrollFraction] = useState(0);
-  const reducedMotionRef = useRef(false);
+  // Lazy initializer runs synchronously during the first render, so this
+  // is correct from the very first paint - unlike a ref set inside a
+  // useEffect, which would only update after mount and wouldn't trigger a
+  // re-render anyway (the previous version of this read a ref during
+  // render, so it was always stale/false on first paint and never
+  // re-evaluated).
+  const [isReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
   useEffect(() => {
-    reducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reducedMotionRef.current) {
-      // Reduced motion: don't continuously track scroll position, just
-      // leave the rocket parked near the current active section (handled
-      // by rocketTop below, which falls back to dotPercent(activeId)).
+    if (isReducedMotion) {
+      // Don't continuously track scroll position; the rocket stays parked
+      // near the current active section (handled by rocketTop below,
+      // which falls back to dotPercent(activeId)).
       return undefined;
     }
 
     const updateFraction = () => {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+      // Measure against <main> rather than the whole document - the page
+      // also has a trailing <footer>, and including its height in the
+      // denominator meant the rocket never quite reached 100% even when
+      // scrolled all the way to the last section.
+      const main = document.getElementById('main-content');
+      const scrollableHeight = main
+        ? main.offsetHeight - window.innerHeight
+        : document.documentElement.scrollHeight - window.innerHeight;
       const fraction = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
       setScrollFraction(Math.min(1, Math.max(0, fraction)));
     };
@@ -50,7 +63,7 @@ const AltitudeGauge = () => {
     updateFraction(); // Initial call, matching the pattern in useScrollProgress.
 
     return unsubscribe;
-  }, []);
+  }, [isReducedMotion]);
 
   // Advance to the next section in narrative order. Preserves the
   // mobile-vs-desktop scroll implementation (custom rAF easing tween on
@@ -157,7 +170,7 @@ const AltitudeGauge = () => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const rocketTop = reducedMotionRef.current ? dotPercent(activeId) : scrollFraction * 100;
+  const rocketTop = isReducedMotion ? dotPercent(activeId) : scrollFraction * 100;
 
   return (
     <nav
@@ -181,13 +194,18 @@ const AltitudeGauge = () => {
               aria-label={`Go to ${label} section`}
               aria-current={isActive ? 'true' : undefined}
               title={label}
-              className={`absolute left-1/2 w-2.5 h-2.5 rounded-full border-0 p-0 transition-all duration-300 ${
-                isActive
-                  ? 'bg-space-blue-400 ring-2 ring-space-blue-400/40 scale-125'
-                  : 'bg-white/30 hover:bg-white/50'
-              }`}
+              className="group absolute left-1/2 w-8 h-8 flex items-center justify-center border-0 p-0 bg-transparent"
               style={{ top: `${dotPercent(id)}%`, transform: 'translate(-50%, -50%)' }}
-            />
+            >
+              <span
+                aria-hidden="true"
+                className={`block w-2.5 h-2.5 rounded-full transition-all duration-300 ${
+                  isActive
+                    ? 'bg-space-blue-400 ring-2 ring-space-blue-400/40 scale-125'
+                    : 'bg-white/30 group-hover:bg-white/50'
+                }`}
+              />
+            </button>
           );
         })}
 
@@ -199,10 +217,16 @@ const AltitudeGauge = () => {
           className="absolute border-0 p-0 bg-transparent"
           style={{
             top: `${rocketTop}%`,
-            left: '100%',
-            marginLeft: '6px',
+            // Anchored to the left of the dot track (growing toward the
+            // page's center) rather than the right (growing off the edge
+            // of the viewport): the rocket glyph itself is 50-60px wide
+            // via the .rocket CSS class, which the track's own width and
+            // a small margin didn't account for, so it was rendering
+            // 70-85% clipped off-screen.
+            right: '100%',
+            marginRight: '10px',
             transform: 'translateY(-50%)',
-            transition: reducedMotionRef.current ? 'none' : 'top 0.15s linear',
+            transition: isReducedMotion ? 'none' : 'top 0.15s linear',
             WebkitTouchCallout: 'none',
             WebkitUserSelect: 'none',
             userSelect: 'none',

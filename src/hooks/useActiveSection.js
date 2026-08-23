@@ -22,13 +22,34 @@ const useActiveSection = () => {
   const [activeId, setActiveId] = useState('home');
 
   useEffect(() => {
+    // Tracks every observed section's current visibility ratio and always
+    // picks whichever is most visible. A single fixed threshold (e.g. 0.6)
+    // is never reached by sections taller than the viewport minus some
+    // margin - on this site several sections exceed that, so their entries
+    // never fire and `activeId` would freeze on the last section that did
+    // cross the threshold. The multi-value threshold array below fires the
+    // callback on every ~10% visibility change instead, so the "most
+    // visible" comparison stays up to date continuously.
+    const ratios = new Map();
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveId(entry.target.id);
+          ratios.set(entry.target.id, entry.intersectionRatio);
         });
+
+        let bestId = null;
+        let bestRatio = 0;
+        ratios.forEach((ratio, id) => {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        });
+
+        if (bestId) setActiveId(bestId);
       },
-      { threshold: 0.6 }
+      { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] }
     );
 
     SECTION_ORDER.forEach((id) => {
