@@ -1,14 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
+import useScrollProgress from '../../hooks/useScrollProgress';
 import './Contact.css';
 
 const Contact = () => {
   const [showOverlay, setShowOverlay] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
   const sectionRef = useRef(null);
   const [formData, setFormData] = useState({
     name: '',
@@ -23,28 +23,7 @@ const Contact = () => {
   const handleInfoClick = () => setShowOverlay(true);
   const handleClose = () => setShowOverlay(false);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        const sectionTop = rect.top;
-        const sectionHeight = rect.height;
-        const windowHeight = window.innerHeight;
-        
-        // Calculate parallax effect only when section is visible
-        if (sectionTop < windowHeight && sectionTop + sectionHeight > 0) {
-          // Calculate the scroll progress through this section
-          const scrollProgress = (windowHeight - sectionTop) / (windowHeight + sectionHeight);
-          setScrollY(scrollProgress * 100); // Adjust multiplier for effect intensity
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial call
-    
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const scrollY = useScrollProgress(sectionRef);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;

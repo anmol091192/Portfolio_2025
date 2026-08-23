@@ -1,13 +1,13 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import ProjectCard from '../../components/ProjectCard/ProjectCard';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
+import useScrollProgress from '../../hooks/useScrollProgress';
 
 const Projects = () => {
   const [showOverlay, setShowOverlay] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
   const sectionRef = useRef(null);
   const handleInfoClick = () => setShowOverlay(true);
   const handleClose = () => setShowOverlay(false);
@@ -15,28 +15,7 @@ const Projects = () => {
   // Get projects data from centralized JSON
   const projectsData = getSectionData('projects');
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (sectionRef.current) {
-        const rect = sectionRef.current.getBoundingClientRect();
-        const sectionTop = rect.top;
-        const sectionHeight = rect.height;
-        const windowHeight = window.innerHeight;
-        
-        // Calculate parallax effect only when section is visible
-        if (sectionTop < windowHeight && sectionTop + sectionHeight > 0) {
-          // Calculate the scroll progress through this section
-          const scrollProgress = (windowHeight - sectionTop) / (windowHeight + sectionHeight);
-          setScrollY(scrollProgress * 100); // Adjust multiplier for effect intensity
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Initial call
-    
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const scrollY = useScrollProgress(sectionRef);
 
   const bgLoaded = useLazyBackground(sectionRef, projectsData.backgroundImage);
 

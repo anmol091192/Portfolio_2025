@@ -209,20 +209,20 @@ section {
   .rocket-wrapper {
     bottom: 40px; /* Closer to bottom on mobile for easier reach */
   }
+}
 
-  /* Reduce animations on mobile for better performance */
-  @media (prefers-reduced-motion: reduce) {
-    .rocket {
-      animation: none;
-    }
-    
-    .scroll-indicator {
-      animation: none;
-    }
-    
-    .rocket.scrolling {
-      animation: none;
-    }
+/* Reduce animations for users who prefer reduced motion, on any viewport size */
+@media (prefers-reduced-motion: reduce) {
+  .rocket {
+    animation: none;
+  }
+
+  .scroll-indicator {
+    animation: none;
+  }
+
+  .rocket.scrolling {
+    animation: none;
   }
 }
 

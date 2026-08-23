@@ -331,12 +331,12 @@ function App() {
         </div>
       </div>
 
-      <section id="contact"><Contact /></section>
-      <section id="certificates"><Certificates /></section>
-      <section id="projects"><Projects /></section>
-      <section id="experience"><Experience /></section>
-      <section id="about"><About /></section>
-      <section id="home"><Home /></section>
+      <Contact />
+      <Certificates />
+      <Projects />
+      <Experience />
+      <About />
+      <Home />
     </>
   );
 }
