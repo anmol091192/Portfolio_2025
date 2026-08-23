@@ -112,6 +112,7 @@ const Certifications = () => {
       <button 
         className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-2 sm:p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group" 
         onClick={handleInfoClick}
+        aria-label="Learn more about this background image"
         style={{
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
@@ -128,9 +129,9 @@ const Certifications = () => {
       >
         {/* Section Header */}
         <div className="text-center mb-2 sm:mb-3">
-          <h1 className="font-display text-display-xl mx-auto mb-1 sm:mb-2 text-space-blue-100">
+          <h2 className="font-display text-display-xl mx-auto mb-1 sm:mb-2 text-space-blue-100">
             {certificatesData.title}
-          </h1>
+          </h2>
           <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-2 sm:mb-3 rounded-full"></div>
           <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto mb-2 sm:mb-3 px-4">
             {certificatesData.description}
@@ -193,11 +194,13 @@ const Certifications = () => {
               style={{ transform: `translateX(-${currentSlide * 100}%)` }}
             >
               {Array.from({ length: totalSlides }, (_, slideIndex) => (
-                <div 
-                  key={slideIndex} 
+                <div
+                  key={slideIndex}
+                  inert={slideIndex !== currentSlide}
+                  aria-hidden={slideIndex !== currentSlide}
                   className={`flex-none w-full grid gap-4 lg:gap-6 h-full ${
-                    cardsPerSlide === 1 ? 'grid-cols-1' : 
-                    cardsPerSlide === 2 ? 'grid-cols-1 sm:grid-cols-2' : 
+                    cardsPerSlide === 1 ? 'grid-cols-1' :
+                    cardsPerSlide === 2 ? 'grid-cols-1 sm:grid-cols-2' :
                     'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
                   }`}
                 >

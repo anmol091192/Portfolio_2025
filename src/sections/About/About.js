@@ -34,6 +34,7 @@ const About = () => {
       <button 
         className="info-button absolute top-2 right-2 sm:top-4 sm:right-4 z-10 p-1.5 sm:p-2 bg-white bg-opacity-20 rounded-full hover:bg-opacity-30 transition-all duration-300" 
         onClick={handleInfoClick}
+        aria-label="Learn more about this background image"
         style={{
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
@@ -59,7 +60,7 @@ const About = () => {
           }}
         />
         <div className="w-full flex-1 min-h-0">
-          <h1 className="font-display text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-1 sm:mb-2 md:mb-3" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>{aboutData.title}</h1>
+          <h2 className="font-display text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-1 sm:mb-2 md:mb-3" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>{aboutData.title}</h2>
           <p className="text-xs sm:text-sm md:text-base lg:text-lg leading-relaxed mb-2 sm:mb-3 md:mb-4 lg:mb-6 text-left max-w-[65ch] mx-auto text-gray-300" style={{textShadow: '1px 1px 4px rgba(0, 0, 0, 0.6)'}}>
             {aboutData.description}
           </p>

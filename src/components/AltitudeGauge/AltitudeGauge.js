@@ -160,7 +160,10 @@ const AltitudeGauge = () => {
   const rocketTop = reducedMotionRef.current ? dotPercent(activeId) : scrollFraction * 100;
 
   return (
-    <div className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-1">
+    <nav
+      aria-label="Section navigation"
+      className="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 flex flex-col items-center gap-1"
+    >
       <div className="relative h-56 sm:h-72 w-6">
         {/* Decorative vertical line */}
         <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px bg-white/20" />
@@ -215,7 +218,7 @@ const AltitudeGauge = () => {
           />
         </button>
       </div>
-    </div>
+    </nav>
   );
 };
 

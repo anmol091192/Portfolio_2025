@@ -36,6 +36,7 @@ const Home = () => {
       <button 
         className="absolute top-6 right-6 z-20 p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group" 
         onClick={handleInfoClick}
+        aria-label="Learn more about this background image"
         style={{
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}

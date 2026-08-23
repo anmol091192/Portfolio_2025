@@ -15,9 +15,9 @@ const ExperienceCard = ({ company, position, location, duration, achievements })
           <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-2 sm:mb-3 text-space-blue-200 group-hover:text-white transition-colors duration-300">
             {company}
           </h2>
-          <h4 className="text-sm sm:text-base lg:text-lg text-cosmic-purple-300 font-medium leading-relaxed">
+          <h3 className="text-sm sm:text-base lg:text-lg text-cosmic-purple-300 font-medium leading-relaxed">
             {position}
-          </h4>
+          </h3>
           <p className="text-xs sm:text-sm text-gray-400 mt-2 font-mono tracking-wide">
             {duration}{location && ` · ${location}`}
           </p>
@@ -25,10 +25,10 @@ const ExperienceCard = ({ company, position, location, duration, achievements })
         
         {/* Achievements List */}
         <div className="flex-1 flex flex-col">
-          <h5 className="text-base sm:text-lg font-semibold text-space-blue-300 mb-3 sm:mb-4 flex items-center">
+          <h4 className="text-base sm:text-lg font-semibold text-space-blue-300 mb-3 sm:mb-4 flex items-center">
             <span className="w-2 h-2 bg-cosmic-purple-400 rounded-full mr-2 sm:mr-3"></span>
             Key Achievements
-          </h5>
+          </h4>
           
           <ul className="space-y-3 sm:space-y-4 flex-1 text-left">
             {displayedAchievements.map((achievement, index) => (
@@ -48,6 +48,7 @@ const ExperienceCard = ({ company, position, location, duration, achievements })
             <div className="mt-4 sm:mt-6 text-center">
               <button
                 onClick={() => setIsExpanded(!isExpanded)}
+                aria-expanded={isExpanded}
                 className="inline-flex items-center px-4 py-2 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 border border-white/20 hover:border-white/40 rounded-full text-sm font-medium text-white transition-all duration-300 hover:scale-105 backdrop-blur-sm"
               >
                 {isExpanded ? (

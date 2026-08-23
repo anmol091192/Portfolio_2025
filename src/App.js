@@ -9,6 +9,7 @@ import Experience from './sections/Experience/Experience';
 import About from './sections/About/About';
 import Home from './sections/Home/Home';
 import AltitudeGauge from './components/AltitudeGauge/AltitudeGauge';
+import { getPersonalInfo } from './data/usePortfolioData';
 
 function App() {
   useEffect(() => {
@@ -43,16 +44,51 @@ function App() {
     setTimeout(scrollToHome, 100); // Backup call with shorter delay
   }, []);
 
+  const personalInfo = getPersonalInfo();
+
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-space-blue-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+      >
+        Skip to content
+      </a>
+
       <AltitudeGauge />
 
-      <Contact />
-      <Certificates />
-      <Projects />
-      <Experience />
-      <About />
-      <Home />
+      <main id="main-content">
+        <Contact />
+        <Certificates />
+        <Projects />
+        <Experience />
+        <About />
+        <Home />
+      </main>
+
+      <footer className="bg-black/40 backdrop-blur-md text-gray-300 py-6 px-4 text-center border-t border-white/10">
+        <p className="text-sm">
+          © {new Date().getFullYear()} {personalInfo.name}
+        </p>
+        <div className="mt-2 flex items-center justify-center gap-4 text-sm">
+          <a
+            href={personalInfo.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-space-blue-300 hover:text-white transition-colors duration-300"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={personalInfo.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-space-blue-300 hover:text-white transition-colors duration-300"
+          >
+            GitHub
+          </a>
+        </div>
+      </footer>
     </>
   );
 }

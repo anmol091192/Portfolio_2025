@@ -43,6 +43,7 @@ const Experience = () => {
       <button 
         className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-2 sm:p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group" 
         onClick={handleInfoClick}
+        aria-label="Learn more about this background image"
         style={{
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
@@ -59,9 +60,9 @@ const Experience = () => {
       >
         {/* Section Header */}
         <div className="text-center mb-12 sm:mb-16">
-          <h1 className="font-display text-display-xl mx-auto mb-4 sm:mb-6 text-space-blue-100">
+          <h2 className="font-display text-display-xl mx-auto mb-4 sm:mb-6 text-space-blue-100">
             {experienceData.title}
-          </h1>
+          </h2>
           <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-6 sm:mb-8 rounded-full"></div>
         </div>
         

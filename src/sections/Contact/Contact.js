@@ -16,6 +16,10 @@ const Contact = () => {
     subject: '',
     message: ''
   });
+  const [formError, setFormError] = useState(null);
+  const [formStatus, setFormStatus] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [mailtoFallback, setMailtoFallback] = useState(null);
 
   // Get contact data from centralized JSON
   const contactData = getSectionData('contact');
@@ -35,26 +39,28 @@ const Contact = () => {
 
   const handleContactSubmit = async (e) => {
     e.preventDefault();
-    
+
+    // Clear any previous status from an earlier attempt
+    setFormError(null);
+    setFormStatus(null);
+    setMailtoFallback(null);
+
     // Basic validation
     if (!formData.name.trim() || !formData.email.trim() || !formData.subject.trim() || !formData.message.trim()) {
-      alert('Please fill in all required fields.');
+      setFormError('Please fill in all required fields.');
       return;
     }
-    
+
     // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(formData.email)) {
-      alert('Please enter a valid email address.');
+      setFormError('Please enter a valid email address.');
       return;
     }
-    
+
+    setIsSubmitting(true);
+
     try {
-      // Show loading state
-      const submitButton = e.target.querySelector('button[type="submit"]');
-      submitButton.textContent = 'Sending...';
-      submitButton.disabled = true;
-      
       // EmailJS Configuration
       const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
       const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
@@ -69,13 +75,13 @@ const Contact = () => {
         message: formData.message,
         reply_to: formData.email
       };
-      
+
       // Send email using EmailJS
       await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
-      
+
       // Success
-      alert(contactData.sections.form.successMessage);
-      
+      setFormStatus(contactData.sections.form.successMessage);
+
       // Reset form fields
       setFormData({
         name: '',
@@ -83,10 +89,10 @@ const Contact = () => {
         subject: '',
         message: ''
       });
-      
+
     } catch (error) {
       console.error('Error sending email:', error);
-      
+
       // Fallback: mailto link for direct email
       const subject = encodeURIComponent(`Portfolio Contact: ${formData.subject}`);
       const body = encodeURIComponent(
@@ -96,20 +102,10 @@ const Contact = () => {
         `Message:\n${formData.message}`
       );
       const mailtoLink = `mailto:anmolk0992@gmail.com?subject=${subject}&body=${body}`;
-      
-      if (window.confirm('Unable to send email automatically. Would you like to open your email client instead?')) {
-        window.location.href = mailtoLink;
-      } else {
-        alert('Please try again later or contact me directly at anmolk0992@gmail.com');
-      }
-      
+
+      setMailtoFallback(mailtoLink);
     } finally {
-      // Reset button state
-      const submitButton = e.target.querySelector('button[type="submit"]');
-      if (submitButton) {
-        submitButton.textContent = 'Send Message';
-        submitButton.disabled = false;
-      }
+      setIsSubmitting(false);
     }
   };
 
@@ -133,9 +129,10 @@ const Contact = () => {
       <div className="absolute inset-0 bg-black/45 z-0"></div>
       
       {/* Info Button */}
-      <button 
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-3 sm:p-4 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group min-h-[48px] min-w-[48px] flex items-center justify-center" 
+      <button
+        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-3 sm:p-4 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group min-h-[48px] min-w-[48px] flex items-center justify-center"
         onClick={handleInfoClick}
+        aria-label="Learn more about this background image"
         style={{
           transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
         }}
@@ -152,9 +149,9 @@ const Contact = () => {
       >
         {/* Section Header */}
         <div className="text-center mx-auto mb-6 sm:mb-8 md:mb-10">
-          <h1 className="font-display text-display-xl mb-3 sm:mb-4 text-space-blue-100">
+          <h2 className="font-display text-display-xl mb-3 sm:mb-4 text-space-blue-100">
             {contactData.title}
-          </h1>
+          </h2>
           <div className="w-12 sm:w-16 md:w-20 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-3 sm:mb-4 rounded-full"></div>
           <p className="text-sm sm:text-base md:text-lg text-gray-300 max-w-2xl mx-auto px-2">
             {contactData.subtitle}
@@ -235,11 +232,34 @@ const Contact = () => {
           <div className="lg:col-span-2 order-1 lg:order-2">
             <form onSubmit={handleContactSubmit} className="bg-gradient-to-br from-space-blue-900/30 to-cosmic-purple-900/30 backdrop-blur-sm rounded-xl p-5 sm:p-6 md:p-8 border border-white/20 h-full flex flex-col">
               <h3 className="text-xl sm:text-2xl font-semibold text-white mb-6 text-center lg:text-left">{contactData.sections.form.title}</h3>
-              
+
+              {formError && (
+                <div role="alert" aria-live="assertive" className="mb-4 px-4 py-3 bg-red-500/20 border border-red-400/40 rounded-lg text-red-200 text-sm">
+                  {formError}
+                </div>
+              )}
+
+              {formStatus && (
+                <div role="status" aria-live="polite" className="mb-4 px-4 py-3 bg-emerald-500/20 border border-emerald-400/40 rounded-lg text-emerald-200 text-sm">
+                  {formStatus}
+                </div>
+              )}
+
+              {mailtoFallback && (
+                <div role="alert" aria-live="assertive" className="mb-4 px-4 py-3 bg-amber-500/20 border border-amber-400/40 rounded-lg text-amber-200 text-sm">
+                  Something went wrong sending automatically. You can email me directly at{' '}
+                  <a href={mailtoFallback} className="underline hover:text-white">
+                    anmolk0992@gmail.com
+                  </a>.
+                </div>
+              )}
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-6">
                 <div>
+                  <label htmlFor="name" className="sr-only">Your Name</label>
                   <input
                     type="text"
+                    id="name"
                     name="name"
                     placeholder="Your Name"
                     value={formData.name}
@@ -249,8 +269,10 @@ const Contact = () => {
                   />
                 </div>
                 <div>
+                  <label htmlFor="email" className="sr-only">Your Email</label>
                   <input
                     type="email"
+                    id="email"
                     name="email"
                     placeholder="Your Email"
                     value={formData.email}
@@ -260,10 +282,12 @@ const Contact = () => {
                   />
                 </div>
               </div>
-              
+
               <div className="mb-6">
+                <label htmlFor="subject" className="sr-only">Subject</label>
                 <input
                   type="text"
+                  id="subject"
                   name="subject"
                   placeholder="Subject"
                   value={formData.subject}
@@ -272,9 +296,11 @@ const Contact = () => {
                   className="w-full px-4 py-4 bg-black/30 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-space-blue-400 focus:ring-2 focus:ring-space-blue-400/50 transition-all text-base min-h-[48px]"
                 />
               </div>
-              
+
               <div className="flex-1 mb-6">
+                <label htmlFor="message" className="sr-only">Your Message</label>
                 <textarea
+                  id="message"
                   name="message"
                   placeholder="Your Message"
                   value={formData.message}
@@ -284,16 +310,17 @@ const Contact = () => {
                   className="w-full h-full px-4 py-4 bg-black/30 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-space-blue-400 focus:ring-2 focus:ring-space-blue-400/50 transition-all text-base resize-none min-h-[120px]"
                 ></textarea>
               </div>
-              
+
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-space-blue-600 to-cosmic-purple-600 hover:from-space-blue-500 hover:to-cosmic-purple-500 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] text-base sm:text-lg flex items-center justify-center space-x-3 group min-h-[56px] active:scale-[0.98]"
+                disabled={isSubmitting}
+                className="w-full bg-gradient-to-r from-space-blue-600 to-cosmic-purple-600 hover:from-space-blue-500 hover:to-cosmic-purple-500 text-white font-semibold py-4 px-6 rounded-lg transition-all duration-300 transform hover:scale-[1.02] text-base sm:text-lg flex items-center justify-center space-x-3 group min-h-[56px] active:scale-[0.98] disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 <svg className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" fill="currentColor" viewBox="0 0 20 20">
                   <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
                   <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
                 </svg>
-                <span>Send Message</span>
+                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
               </button>
             </form>
           </div>
