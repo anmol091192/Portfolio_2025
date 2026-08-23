@@ -96,4 +96,5 @@ const useScrollProgress = (ref) => {
   return scrollY;
 };
 
+export { subscribe };
 export default useScrollProgress;
