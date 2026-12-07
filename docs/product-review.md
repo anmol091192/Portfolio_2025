@@ -77,3 +77,30 @@ noticed during the build phases (plan §4 rule 8).
   leaves it out. Owner: add it as a highlight if you want it shown.
 - The app card shows the long description only when an app has no
   highlights; with both, the card repeated itself and ran under the rail.
+
+### Phase 3
+
+- **three.js pinned to 0.182.** `@react-three/fiber` 9.8.2 (the latest
+  stable) still creates a `THREE.Clock`, which three r183+ deprecates with a
+  console warning on every page load. Unpin once R3F switches to `Timer`
+  (R3F 10 is in beta).
+- **The three.js chunk is already 232 KB gzip of its 250 KB budget**, with
+  only stars and image planes. R3F's catalogue imports all of three.js, so
+  tree-shaking barely helps. Phases 4–6 add the rocket, postprocessing and a
+  shader; Phase 8 may need to drop `@react-three/postprocessing` for a
+  hand-written pass, or raise the budget with the owner's agreement.
+- Quality tier: drei's `PerformanceMonitor` would misread the on-demand
+  frame loop (idle gaps look like a slow device), so frame times come from a
+  small sampler that counts only consecutive active frames.
+- `?p=` lands through the App's own launch-pad anchoring, so it also works
+  in the static fallback (useful for Phase 9 screenshots).
+- The Now passing ‹ › arrows now change the 3D photo too: the canvas reads
+  each stop's current photo from the DOM (`data-src`).
+- The first full run hung WebKit workers for 15 minutes. The cause was in
+  this phase's code: the WebGL probe released its test context, Firefox
+  logged "WebGL context was lost" on every load, and its failing pages
+  competed with WebKit for the GPU. Fixed (with a unit test that fails on the
+  old probe). Two full runs since: 111 passed in ~53 s. Playwright now has a
+  10-minute `globalTimeout` so a hang fails fast.
+- CI also runs the `chromium-no-webgl` project, so the static fallback is
+  checked on every PR.

@@ -1,0 +1,36 @@
+import { useRef, useState } from 'react';
+import { useFrame } from '@react-three/fiber';
+import { useJourney } from '../hooks/useJourneyProgress';
+import { activeLayers } from '../lib/layers';
+import Starfield from './Starfield';
+import JwstBackdrop from './JwstBackdrop';
+
+/**
+ * Mounts only the scene layers near the current stop (activeLayers). The
+ * layer set changes a handful of times per journey, so it is React state;
+ * progress itself stays in a ref. Earth, the black hole and the Singularity
+ * are still drawn by the DOM until Phases 5 and 6.
+ */
+const SceneDirector = () => {
+  const journey = useJourney();
+  const [layers, setLayers] = useState(() => activeLayers(journey.current));
+  const key = useRef(layers.join());
+
+  useFrame(() => {
+    const next = activeLayers(journey.current);
+    const k = next.join();
+    if (k !== key.current) {
+      key.current = k;
+      setLayers(next);
+    }
+  });
+
+  return (
+    <>
+      <Starfield />
+      {layers.includes('jwst') && <JwstBackdrop />}
+    </>
+  );
+};
+
+export default SceneDirector;

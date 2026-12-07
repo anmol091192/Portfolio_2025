@@ -29,6 +29,9 @@ export default defineConfig({
   testDir: './tests/e2e',
   snapshotPathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}{ext}',
   fullyParallel: true,
+  // A whole run takes about a minute; a hung browser (seen once with WebKit
+  // under full load) should fail the run, not stall it for a quarter-hour.
+  globalTimeout: 10 * 60_000,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
@@ -49,7 +52,25 @@ export default defineConfig({
     env: E2E_ENV,
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } } },
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 800 },
+        // CI machines have no GPU; Chromium only falls back to its software
+        // WebGL (SwiftShader) when allowed explicitly.
+        launchOptions: { args: ['--enable-unsafe-swiftshader'] },
+      },
+    },
+    {
+      // The static fallback: every Phase 2 test must still pass without WebGL.
+      name: 'chromium-no-webgl',
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1280, height: 800 },
+        launchOptions: { args: ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'] },
+      },
+    },
     { name: 'webkit', use: { ...devices['Desktop Safari'], viewport: { width: 1280, height: 800 } } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'], viewport: { width: 1280, height: 800 } } },
   ],

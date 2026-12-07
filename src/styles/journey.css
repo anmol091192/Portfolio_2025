@@ -93,10 +93,28 @@ select {
   );
 }
 
-/* While the WebGL canvas draws the scenery (Phase 3+), the static DOM
-   scenery and rocket step aside. */
-html[data-webgl='on'] .stage__backdrop,
-html[data-webgl='on'] .stage__rocket {
+/* The fixed WebGL layer sits behind every section. It never takes clicks or
+   focus; the DOM above it stays the interface. */
+.journey-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.journey-canvas,
+.journey-canvas * {
+  pointer-events: none !important;
+}
+
+#main-content,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* While the WebGL canvas draws a layer, its static DOM version steps aside.
+   Phase 3 draws the JWST photos; later phases add the rocket and scenes. */
+html[data-webgl='on'] .stage__backdrop[data-backdrop='jwst'] {
   visibility: hidden;
 }
 

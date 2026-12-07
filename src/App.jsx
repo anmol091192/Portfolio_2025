@@ -12,6 +12,10 @@ import MissionRail from './components/MissionRail/MissionRail';
 import { getPersonalInfo } from './data/usePortfolioData';
 import { SECTION_ORDER } from './hooks/useActiveSection';
 import { scrollToSection } from './utils/scrollToSection';
+import { measureLayout } from './journey/layout';
+import { scrollForProgress, stopSpans } from './three/lib/progress';
+import { readTestHooks, TEST_HOOKS_ENABLED } from './three/lib/testHooks';
+import JourneyCanvasMount from './three/JourneyCanvasMount';
 
 /** Section component per journey stop. Every SECTION_ORDER id must have one. */
 const SECTIONS = {
@@ -29,14 +33,23 @@ export const RENDERED_SECTIONS = SECTION_ORDER.filter((id) => SECTIONS[id]);
 
 /**
  * Lands the visitor on the launch pad (the bottom of the page) and keeps
- * them there while the page settles. Web fonts and lazy images change the
+ * them there while the page settles. In dev and e2e builds `?p=` lands on
+ * that journey progress instead (plan §5), through the same re-anchoring,
+ * so the two never fight. Web fonts and lazy images change the
  * sections' heights after first paint, which moves the launch pad; so we
  * re-anchor whenever <main> changes size, and stop as soon as the visitor
  * does anything or after SETTLE_MS.
  */
 function useLandOnLaunchPad() {
   useEffect(() => {
-    const land = () => scrollToSection('home', { instant: true });
+    const { p } = readTestHooks(window.location.search, TEST_HOOKS_ENABLED);
+    const land = () => {
+      if (p === null) return scrollToSection('home', { instant: true });
+      const vh = window.innerHeight;
+      const top = scrollForProgress(p, vh, stopSpans(measureLayout(), vh));
+      window.scrollTo({ top, left: 0, behavior: 'auto' });
+      return top;
+    };
     land();
 
     const SETTLE_MS = 15000;
@@ -72,6 +85,7 @@ function App() {
         Skip to content
       </a>
 
+      <JourneyCanvasMount />
       <MissionRail />
 
       {/* Bottom-up: the DOM runs top-to-bottom, the reverse of the journey. */}

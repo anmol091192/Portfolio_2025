@@ -28,6 +28,12 @@ export default [
     },
   },
   {
+    // react-three-fiber JSX elements take three.js props (args, attach,
+    // transparent...), which the DOM-only rule reports as unknown.
+    files: ['src/three/**/*.jsx'],
+    rules: { 'react/no-unknown-property': 'off' },
+  },
+  {
     files: ['**/*.test.{js,jsx,mjs}', 'src/setupTests.js'],
     languageOptions: { globals: { ...globals.browser, ...globals.node, vi: 'readonly', describe: 'readonly', it: 'readonly', test: 'readonly', expect: 'readonly', beforeEach: 'readonly', afterEach: 'readonly' } },
   },

@@ -6,13 +6,21 @@ import { getPersonalInfo } from '../../data/usePortfolioData';
  * Layout primitives every stop shares (plan §2): a full-viewport stage with
  * its scenery behind a legibility scrim, the rocket zone on the left and the
  * content panel on the right. The DOM scenery and rocket are the static
- * journey; once the WebGL canvas takes over (Phase 3) CSS hides them via
- * html[data-webgl="on"], so this layout is also the permanent fallback.
+ * journey. When the WebGL canvas draws a layer, CSS hides its DOM version
+ * via html[data-webgl="on"] (Phase 3: the JWST photos), so this layout is
+ * also the permanent fallback.
  */
 
 /** Static scenery for a stop: a JWST photo or a CSS-drawn scene. */
 export const Backdrop = ({ scene, image, eager = false }) => (
-  <div className="stage__backdrop" aria-hidden="true" data-backdrop={scene}>
+  // data-src tells the WebGL backdrop which photo this stop shows right now
+  // (the Now passing arrows change it), so 3D and DOM always agree.
+  <div
+    className="stage__backdrop"
+    aria-hidden="true"
+    data-backdrop={scene}
+    data-src={scene === 'jwst' ? image?.src : undefined}
+  >
     {scene === 'jwst' && image?.src && (
       <img
         className="stage__img"

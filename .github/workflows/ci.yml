@@ -32,7 +32,7 @@ jobs:
 
       # @visual baselines are rendered on macOS; Linux font rendering differs,
       # so visual tests run locally only (see the plan, section 5).
-      - run: npm run test:e2e -- --project=chromium --grep-invert @visual
+      - run: npm run test:e2e -- --project=chromium --project=chromium-no-webgl --grep-invert @visual
 
       - uses: actions/upload-artifact@v4
         if: failure()

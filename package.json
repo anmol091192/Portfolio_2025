@@ -31,7 +31,8 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:visual": "playwright test --grep @visual --project=chromium",
-    "verify": "npm run lint && npm test && npm run build && npm run test:e2e"
+    "verify": "npm run lint && npm test && npm run build && npm run test:size && npm run test:e2e",
+    "test:size": "node scripts/check-bundle-size.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -44,7 +45,7 @@
     "gsap": "^3.15.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "three": "^0.187.0"
+    "three": "^0.182.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

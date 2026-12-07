@@ -1,3 +1,5 @@
+import { JOURNEY } from '../../src/journey/config.js';
+import { stopRange } from '../../src/journey/ranges.js';
 import { test, expect, SECTIONS, VIEWPORTS, gotoHome, jumpTo } from './fixtures.js';
 
 /**
@@ -7,9 +9,12 @@ import { test, expect, SECTIONS, VIEWPORTS, gotoHome, jumpTo } from './fixtures.
 const SHOTS = ['launch-pad', 'liftoff', ...SECTIONS.filter((id) => id !== 'home')];
 
 test.describe('visual @visual', () => {
-  // One engine is enough to catch visual regressions; behaviour is still
-  // checked in all three browsers.
-  test.skip(({ browserName }) => browserName !== 'chromium', 'visual baselines are Chromium-only');
+  // The DOM frames are the static journey, so they are shot without WebGL:
+  // the same baselines as Phase 2 prove the fallback is unchanged. One
+  // engine is enough; behaviour is still checked in all three browsers.
+  test.beforeEach(() =>
+    test.skip(test.info().project.name !== 'chromium-no-webgl', 'DOM baselines use the no-WebGL project')
+  );
 
   for (const [name, viewport] of Object.entries(VIEWPORTS)) {
     test(`journey at ${name}`, async ({ page }) => {
@@ -22,6 +27,24 @@ test.describe('visual @visual', () => {
         await page.waitForTimeout(300);
         await expect(page).toHaveScreenshot(`${id}-${name}.png`);
       }
+    });
+  }
+});
+
+/**
+ * WebGL frames: the canvas at a pinned, frozen progress in the middle of
+ * each JWST stop (plan §5: ?freeze&p=, 2% tolerance for WebGL).
+ */
+test.describe('webgl @visual', () => {
+  test.beforeEach(() => test.skip(test.info().project.name !== 'chromium', 'WebGL baselines use the chromium project'));
+
+  for (const stop of JOURNEY.filter((s) => s.scene === 'jwst')) {
+    test(`webgl frame at ${stop.id}`, async ({ page }) => {
+      const [a, b] = stopRange(stop.id);
+      await page.goto(`/?freeze&p=${((a + b) / 2).toFixed(4)}`);
+      await page.waitForFunction(() => document.documentElement.dataset.webgl === 'on');
+      await page.waitForTimeout(1500); // textures decode and upload
+      await expect(page).toHaveScreenshot(`webgl-${stop.id}.png`, { maxDiffPixelRatio: 0.02 });
     });
   }
 });

@@ -10,6 +10,9 @@ export const test = base.extend({
   page: async ({ page }, use) => {
     const problems = [];
     page.on('console', (msg) => {
+      // Chromium's GPU driver logs this when Playwright reads the canvas back
+      // for a screenshot: the test causes it, not the site.
+      if (/GPU stall due to ReadPixels/.test(msg.text())) return;
       if (['error', 'warning'].includes(msg.type())) {
         problems.push(`[console.${msg.type()}] ${msg.text()}`);
       }
