@@ -10,6 +10,22 @@ import About from './sections/About/About';
 import Home from './sections/Home/Home';
 import AltitudeGauge from './components/AltitudeGauge/AltitudeGauge';
 import { getPersonalInfo } from './data/usePortfolioData';
+import { SECTION_ORDER } from './hooks/useActiveSection';
+
+// Section components by id. The page renders whichever SECTION_ORDER ids
+// have a component, so a stop added to the journey before its section
+// exists (e.g. 'apps' in Phase 1) is simply skipped everywhere.
+const SECTIONS = {
+  home: Home,
+  about: About,
+  experience: Experience,
+  projects: Projects,
+  certificates: Certificates,
+  contact: Contact,
+};
+
+/** Rendered section ids in narrative order. */
+export const RENDERED_SECTIONS = SECTION_ORDER.filter((id) => SECTIONS[id]);
 
 function App() {
   useEffect(() => {
@@ -83,15 +99,16 @@ function App() {
         Skip to content
       </a>
 
-      <AltitudeGauge />
+      <AltitudeGauge sectionIds={RENDERED_SECTIONS} />
 
+      {/* Bottom-up: the DOM runs top-to-bottom, the reverse of the journey. */}
       <main id="main-content">
-        <Contact />
-        <Certificates />
-        <Projects />
-        <Experience />
-        <About />
-        <Home />
+        {RENDERED_SECTIONS.slice()
+          .reverse()
+          .map((id) => {
+            const Section = SECTIONS[id];
+            return <Section key={id} />;
+          })}
       </main>
 
       {/* Solid navy, not translucent black: the footer sits on the bare

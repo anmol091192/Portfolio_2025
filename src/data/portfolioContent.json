@@ -11,10 +11,24 @@
     "title": "Anmol Khandekar",
     "subtitle": "Technical Lead · Explorer of the Digital Unknown",
     "tagLine": "Inventing new realities through curiosity, code, and cosmic inspiration.",
-    "backgroundImage": "/assets/images/background/pillars-of-creation.webp",
-    "imageOverlay": {
-      "title": "Pillars of Creation",
-      "description": "Captured by the James Webb Space Telescope in infrared, these iconic dust and gas columns within the Eagle Nebula are stellar nurseries hosting newborn stars. The tallest pillar spans about 4 light‑years"
+    "legacyImage": "pillars-of-creation",
+    "highlights": [
+      {
+        "value": "7+ yrs",
+        "label": "distributed systems & production AI"
+      },
+      {
+        "value": "Ex-AWS",
+        "label": "now Technical Lead at e-Zest"
+      },
+      {
+        "value": "Agentic AI",
+        "label": "RAG · Azure AI Foundry · LLMs"
+      }
+    ],
+    "flightPlan": {
+      "title": "Flight plan",
+      "intro": "Seven stops from the launch pad to the Singularity. Scroll up to fly."
     }
   },
   "about": {
@@ -22,27 +36,53 @@
     "subtitle": "Technical Lead with 7+ years of experience designing and delivering large-scale distributed systems and production-grade AI platforms",
     "description": "Technical Lead with 7+ years of experience designing and delivering large-scale distributed systems and production-grade AI platforms. Deep expertise in Agentic AI, RAG, Azure AI Foundry, AWS (Lambda, DynamoDB, S3, EventBridge), TypeScript, Python, and FastAPI. Track record of driving architectural decisions that cut LLM inference latency by over 50%, reduced discovery search latency by 60%, and brought infrastructure deployment time down from ~2 days to 15 minutes through automation. Experienced in leading technical design reviews, mentoring engineers, and contributing to engineering standards and reusable AI platform capabilities that support product delivery across teams.",
     "skills": [
-      "Agentic AI", "RAG", "Azure AI Foundry", "Azure OpenAI", "LangChain", "Langfuse",
-      "Prompt Engineering & Management", "LLM Orchestration", "Evaluation Workflows",
-      "Guardrails & PII Compliance", "MCP",
-      "TypeScript", "Python", "JavaScript", "SQL", "FastAPI",
-      "React", "Redux", "React Native", "Angular", "Socket.io", "Chart.js",
-      "AWS", "Lambda", "DynamoDB", "S3", "EventBridge", "API Gateway", "SES", "Step Functions", "CDK",
-      "Docker", "Kubernetes", "Kafka", "CI/CD Pipelines", "Datadog", "Async/Event-driven Architecture",
-      "MongoDB", "SQL Server", "Redis"
+      "Agentic AI",
+      "RAG",
+      "Azure AI Foundry",
+      "Azure OpenAI",
+      "LangChain",
+      "Langfuse",
+      "Prompt Engineering & Management",
+      "LLM Orchestration",
+      "Evaluation Workflows",
+      "Guardrails & PII Compliance",
+      "MCP",
+      "TypeScript",
+      "Python",
+      "JavaScript",
+      "SQL",
+      "FastAPI",
+      "React",
+      "Redux",
+      "React Native",
+      "Angular",
+      "Socket.io",
+      "Chart.js",
+      "AWS",
+      "Lambda",
+      "DynamoDB",
+      "S3",
+      "EventBridge",
+      "API Gateway",
+      "SES",
+      "Step Functions",
+      "CDK",
+      "Docker",
+      "Kubernetes",
+      "Kafka",
+      "CI/CD Pipelines",
+      "Datadog",
+      "Async/Event-driven Architecture",
+      "MongoDB",
+      "SQL Server",
+      "Redis"
     ],
-    "backgroundImage": "/assets/images/background/cosmic-cliffs-carina-nebula.webp",
-    "imageOverlay": {
-      "title": "Cosmic Cliffs – Carina Nebula",
-      "description": "The Carina Nebula, captured by James Webb Space Telescope, reveals a stellar nursery where new stars are born. This cosmic landscape shows towering pillars of gas and dust, sculpted by stellar winds and radiation from massive young stars, creating one of the most spectacular star-forming regions in our galaxy."
-    }
+    "imageSlot": "about",
+    "headline": "About Me"
   },
   "experience": {
     "title": "Experience",
     "subtitle": "Professional Journey",
-    "backgroundImage": "/assets/images/background/herbig-haro-211.webp",
-    "overlayTitle": "Herbig-Haro 211 – Protostellar Jet",
-    "overlayDescription": "A tightly focused jet of gas blasts from a newborn star, traveling at supersonic speed. Captured by JWST in near-infrared, this image reveals the early dynamics of stellar formation.",
     "experiences": [
       {
         "company": "e-Zest – An Accion Labs Company",
@@ -94,16 +134,15 @@
           "Led UI development of a live security camera dashboard using React, Redux, and HLS.js backed by MongoDB."
         ]
       }
-    ]
+    ],
+    "imageSlot": "experience",
+    "headline": "Professional Journey"
   },
   "projects": {
     "title": "Projects",
     "subtitle": "Featured Work",
-    "backgroundImage": "/assets/images/background/cats-paw-nebula.webp",
-    "overlayTitle": "Cat’s Paw Nebula (NGC 6334)",
-    "overlayDescription": "Tucked 4,000 light-years away in the constellation Scorpius, the Cat’s Paw Nebula reveals a turbulent nursery of young stars clawing their way into existence. Captured by the James Webb Space Telescope’s near-infrared gaze, this view peels back a glowing “toe bean” of gas and dust — unveiling newborn stars carving luminous paths through the cloud. What you see is a chapter mid-creation: brilliant, short-lived stars sculpt the surrounding chaos, glowing blue as they disrupt and eventually silence further star formation. This richly layered scene offers not just beauty, but clues to how stars — and perhaps worlds — begin.",
     "projects": [
-    {
+      {
         "name": "Portfolio",
         "description": "A modern, space-themed portfolio website showcasing my professional journey as a Software Engineer. Features immersive parallax scrolling effects, interactive animations, and a comprehensive display of experience, projects, and certifications with a cosmic design inspired by James Webb Space Telescope imagery.",
         "features": [
@@ -116,7 +155,15 @@
           "Performance Optimized: Production-ready build with SEO optimization and fast loading",
           "Professional Branding: Cohesive space theme reflecting innovation and exploration mindset"
         ],
-        "techStack": ["React 19", "Tailwind CSS", "EmailJS", "JavaScript", "HTML5", "CSS3", "Netlify"],
+        "techStack": [
+          "React 19",
+          "Tailwind CSS",
+          "EmailJS",
+          "JavaScript",
+          "HTML5",
+          "CSS3",
+          "Netlify"
+        ],
         "githubUrl": "https://github.com/anmol091192/Portfolio_2025",
         "deploymentUrl": "https://anmolk.dev/"
       },
@@ -134,7 +181,16 @@
           "Chat History: Persistent conversation history for better context",
           "Real-time Processing: Fast document processing with FAISS vector indexing"
         ],
-        "techStack": ["Python", "Streamlit", "LangChain", "FAISS", "OpenAI", "Google Gemini", "Matplotlib", "Pandas"],
+        "techStack": [
+          "Python",
+          "Streamlit",
+          "LangChain",
+          "FAISS",
+          "OpenAI",
+          "Google Gemini",
+          "Matplotlib",
+          "Pandas"
+        ],
         "githubUrl": "https://github.com/anmol091192/InsightForge-AI-Business-Intelligence-Q-A",
         "deploymentUrl": "https://insightforge-ai-business-intelligence.streamlit.app/"
       },
@@ -151,7 +207,15 @@
           "Interactive UI: Clean Streamlit interface with conversation history",
           "Smart Input Handling: Either text query OR news category, not both"
         ],
-        "techStack": ["Python", "Streamlit", "AutoGen", "LangGraph", "Google Gemini", "GNews API", "Serper API"],
+        "techStack": [
+          "Python",
+          "Streamlit",
+          "AutoGen",
+          "LangGraph",
+          "Google Gemini",
+          "GNews API",
+          "Serper API"
+        ],
         "githubUrl": "https://github.com/anmol091192/NewsGenie-AI-News-Search-Assistant",
         "deploymentUrl": "https://newsgenie-ai-news-search-assistant.streamlit.app/"
       },
@@ -168,22 +232,65 @@
           "Automatic fallback to demo mode if no PDF is uploaded",
           "Support for multiple document formats and sizes"
         ],
-        "techStack": ["Python", "Gradio", "OpenAI GPT", "ChromaDB", "LangChain", "RAG"],
+        "techStack": [
+          "Python",
+          "Gradio",
+          "OpenAI GPT",
+          "ChromaDB",
+          "LangChain",
+          "RAG"
+        ],
         "githubUrl": "https://github.com/anmol091192/AI_PDF_Chatbot",
         "deploymentUrl": null
+      }
+    ],
+    "imageSlot": "projects",
+    "headline": "Featured Work"
+  },
+  "apps": {
+    "title": "Live Apps",
+    "subtitle": "Side projects in orbit. Try them yourself.",
+    "imageSlot": "apps",
+    "privateSourceNote": "The source code is private, so the apps are here for you to try live.",
+    "items": [
+      {
+        "id": "steadfast",
+        "name": "Steadfast",
+        "tagline": "A free, private journal for becoming someone you can trust.",
+        "url": "https://steadfast.anmolk.dev",
+        "screenshot": "/assets/images/apps/steadfast.webp",
+        "status": "TODO: Live / Beta",
+        "techStack": [
+          "TODO"
+        ],
+        "highlights": [
+          "TODO: 2–3 one-line features"
+        ]
+      },
+      {
+        "id": "hirevo",
+        "name": "Hirevo",
+        "tagline": "Daily job matches, tailored resumes and interview prep.",
+        "description": "Finds fresh roles at your target companies every day, tailors an honest ATS-safe resume for each one, fills the application form for you to review, and helps you practise for the interview.",
+        "url": "https://hirevo.anmolk.dev",
+        "screenshot": "/assets/images/apps/hirevo.webp",
+        "status": "TODO: Live / Beta",
+        "techStack": [
+          "TODO"
+        ],
+        "highlights": [
+          "TODO"
+        ]
       }
     ]
   },
   "certificates": {
     "title": "Certificates",
     "description": "Continuous learning and professional development through industry-recognized certifications",
-    "backgroundImage": "/assets/images/background/spiral-galaxy-ngc-4254.webp",
     "statsLabels": {
       "total": "Total Certs",
       "active": "Active"
     },
-    "overlayTitle": "Face-on spiral galaxy, NGC 4254",
-    "overlayDescription": "This face-on spiral galaxy, NGC 4254, is revealed through a cosmic lens of contrast: one half glowing in infrared from the James Webb Space Telescope, the other captured in visible and ultraviolet by Hubble. Together, they expose an interplay of light and shadow — where dust obscures starlight in one view and radiates it in another.",
     "certifications": [
       {
         "name": "Applied Generative AI Specialization",
@@ -193,10 +300,18 @@
         "credentialId": "156461861",
         "credentialUrl": "https://success.simplilearn.com/8c67c4dd-9279-447d-b333-bc2ccce6e197#acc.yL9dPYts",
         "skills": [
-          "Python Programming", "Prompt Engineering", "Variational Autoencoders (VAEs)",
-          "Generative Adversarial Networks (GANs)", "Transformers", "LLM Architecture", "Attention Mechanism",
-          "Langchain for Workflow Design", "GenAI Application Development", "LLM Fine-Tuning", 
-          "LLM Benchmarking", "Stable Diffusion"
+          "Python Programming",
+          "Prompt Engineering",
+          "Variational Autoencoders (VAEs)",
+          "Generative Adversarial Networks (GANs)",
+          "Transformers",
+          "LLM Architecture",
+          "Attention Mechanism",
+          "Langchain for Workflow Design",
+          "GenAI Application Development",
+          "LLM Fine-Tuning",
+          "LLM Benchmarking",
+          "Stable Diffusion"
         ],
         "description": "Comprehensive program covering cutting-edge generative AI concepts including prompt engineering, large language models, attention mechanisms, and LLM fine-tuning. Mastered in-demand tools for building intelligent systems and AI applications.",
         "verified": true,
@@ -210,9 +325,17 @@
         "credentialId": "PU-LLM-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
-          "Large Language Models", "LLM Architecture", "Neural Network Design", "Training Methodologies",
-          "Model Optimization", "Transformer Architecture", "Attention Mechanisms", "Pre-training Techniques",
-          "Fine-tuning Strategies", "Model Evaluation", "LLM Deployment"
+          "Large Language Models",
+          "LLM Architecture",
+          "Neural Network Design",
+          "Training Methodologies",
+          "Model Optimization",
+          "Transformer Architecture",
+          "Attention Mechanisms",
+          "Pre-training Techniques",
+          "Fine-tuning Strategies",
+          "Model Evaluation",
+          "LLM Deployment"
         ],
         "description": "Advanced course focused on building and training large language models from scratch. Covered architectural design, training methodologies, optimization techniques, and deployment strategies for enterprise-scale LLM applications.",
         "verified": true,
@@ -226,9 +349,17 @@
         "credentialId": "PU-CAPSTONE-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
-          "End-to-End AI Development", "Project Management", "AI Solution Architecture", "Real-world Implementation",
-          "Stakeholder Communication", "Performance Optimization", "Model Integration", "Production Deployment",
-          "Technical Documentation", "User Experience Design", "AI Ethics Implementation"
+          "End-to-End AI Development",
+          "Project Management",
+          "AI Solution Architecture",
+          "Real-world Implementation",
+          "Stakeholder Communication",
+          "Performance Optimization",
+          "Model Integration",
+          "Production Deployment",
+          "Technical Documentation",
+          "User Experience Design",
+          "AI Ethics Implementation"
         ],
         "description": "Culminating capstone project demonstrating practical application of generative AI concepts through a comprehensive real-world solution. Integrated multiple AI technologies to solve complex business challenges with measurable impact.",
         "verified": true,
@@ -242,9 +373,15 @@
         "credentialId": "PU-MODELS-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
-          "AI Model Architecture", "Model Selection",
-          "Architecture Patterns", "Computational Efficiency", "Scalability Design", "Model Comparison",
-          "Performance Benchmarking", "Architecture Optimization", "Multi-modal Systems"
+          "AI Model Architecture",
+          "Model Selection",
+          "Architecture Patterns",
+          "Computational Efficiency",
+          "Scalability Design",
+          "Model Comparison",
+          "Performance Benchmarking",
+          "Architecture Optimization",
+          "Multi-modal Systems"
         ],
         "description": "Comprehensive study of AI model architectures covering design principles, performance optimization, and scalability considerations. Explored various architectural patterns and their applications in real-world AI systems.",
         "verified": true,
@@ -258,26 +395,28 @@
         "credentialId": "PU-PYTHON-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
-          "Python Programming", "Data Structures", "Object-Oriented Programming", "Error Handling",
-          "File Operations", "Libraries and Modules", "Python for AI/ML"
+          "Python Programming",
+          "Data Structures",
+          "Object-Oriented Programming",
+          "Error Handling",
+          "File Operations",
+          "Libraries and Modules",
+          "Python for AI/ML"
         ],
         "description": "Foundational course covering Python programming fundamentals, data structures, OOP concepts, and essential libraries for AI/ML development as part of the Applied Generative AI Specialization.",
         "verified": true,
         "certificatePdf": "/assets/certificates/Purdue_PythonBasics_Certificate.pdf"
       }
-    ]
+    ],
+    "legacyImage": "ngc-4254",
+    "headline": "Pulled in by learning"
   },
   "contact": {
     "title": "Let's Connect",
     "subtitle": "Ready to collaborate or discuss opportunities? I'd love to hear from you!",
-    "backgroundImage": "/assets/images/background/ring-nebula.webp",
     "socialLinks": {
       "linkedin": "https://linkedin.com/in/anmol09k",
       "github": "https://github.com/anmol091192"
-    },
-    "imageOverlay": {
-      "title": "Ring Nebula",
-      "description": "Located just 2,500 light-years away, the Ring Nebula is the luminous echo of a dying star — its outer layers cast adrift as fuel runs dry. Captured in remarkable detail by James Webb's NIRCam, this planetary nebula becomes a cosmic fossil: glowing gas, dense hydrogen globules, and carbon-rich rings spiraling outward like time's own signature. Each glowing arc and filament maps the final moments of a once-sunlike star. From its carbon-based halo to its mysterious concentric ripples — likely shaped by a hidden companion — this nebula reveals the quiet complexity of stellar endings, and the chemical legacy they leave behind."
     },
     "sections": {
       "email": {
@@ -317,18 +456,9 @@
         "submitButton": "Send Message",
         "successMessage": "Thank you for your message! I'll get back to you soon."
       }
-    }
-  },
-  "navigation": {
-    "sections": ["contact", "certificates", "projects", "experience", "about", "home"],
-    "sectionLabels": {
-      "home": "Home",
-      "about": "About",
-      "experience": "Experience",
-      "projects": "Projects",
-      "certificates": "Certificates",
-      "contact": "Contact"
-    }
+    },
+    "legacyImage": "ring-nebula",
+    "headline": "Where it all begins"
   },
   "ui": {
     "buttons": {

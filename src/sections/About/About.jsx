@@ -2,7 +2,7 @@
 import { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData, getPersonalInfo } from '../../data/usePortfolioData';
+import { getSectionData, getSectionImage, getPersonalInfo } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
 import useScrollProgress from '../../hooks/useScrollProgress';
 
@@ -10,6 +10,7 @@ const About = () => {
   const [showOverlay, setShowOverlay] = useState(false);
   const sectionRef = useRef(null);
   const aboutData = getSectionData('about');
+  const image = getSectionImage('about');
   const personalInfo = getPersonalInfo();
 
   const handleInfoClick = () => setShowOverlay(true);
@@ -17,7 +18,7 @@ const About = () => {
 
   const scrollY = useScrollProgress(sectionRef);
 
-  const bgLoaded = useLazyBackground(sectionRef, aboutData.backgroundImage);
+  const bgLoaded = useLazyBackground(sectionRef, image.src);
 
   return (
     <section
@@ -25,7 +26,7 @@ const About = () => {
       id="about"
       className="relative min-h-screen flex justify-center items-start text-white p-2 sm:p-4 md:p-6 lg:p-8 xl:p-16 text-center w-full py-8 sm:py-12 md:py-16"
       style={{
-        ...(bgLoaded ? { backgroundImage: `url('${aboutData.backgroundImage}')` } : {}),
+        ...(bgLoaded ? { backgroundImage: `url('${image.src}')` } : {}),
         backgroundSize: 'cover',
         backgroundPosition: 'center',
         backgroundRepeat: 'no-repeat'
@@ -79,8 +80,8 @@ const About = () => {
       </div>
       {showOverlay && (
         <ImageInfoOverlay
-          title={aboutData.imageOverlay?.title}
-          description={aboutData.imageOverlay?.description}
+          title={image.title}
+          description={image.caption}
           onClose={handleClose}
         />
       )}

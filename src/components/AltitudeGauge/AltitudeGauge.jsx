@@ -1,18 +1,9 @@
 // File: src/components/AltitudeGauge/AltitudeGauge.js
 import { useEffect, useState } from 'react';
-import useActiveSection, { SECTION_ORDER } from '../../hooks/useActiveSection';
+import useActiveSection from '../../hooks/useActiveSection';
 import { subscribe } from '../../hooks/useScrollProgress';
 import RocketIcon from '../icons/RocketIcon';
 
-// Top-to-bottom DOM/page order (contact is first in the DOM / top of the
-// page, home is last / bottom of the page) — derived from the narrative
-// SECTION_ORDER rather than hand-written, so the two never drift apart.
-const DOT_ORDER = SECTION_ORDER.slice().reverse();
-
-const dotPercent = (id) => {
-  const index = DOT_ORDER.indexOf(id);
-  return (index / (DOT_ORDER.length - 1)) * 100;
-};
 
 /**
  * Slim right-docked "altitude gauge" that replaces both the old floating
@@ -22,7 +13,11 @@ const dotPercent = (id) => {
  * navigation to any section. Both share one source of truth for "current
  * section" (useActiveSection) instead of maintaining separate state.
  */
-const AltitudeGauge = () => {
+const AltitudeGauge = ({ sectionIds }) => {
+  // Top-to-bottom DOM/page order (contact first, home last), derived from
+  // the rendered narrative order rather than hand-written.
+  const DOT_ORDER = sectionIds.slice().reverse();
+  const dotPercent = (id) => (DOT_ORDER.indexOf(id) / (DOT_ORDER.length - 1)) * 100;
   const activeId = useActiveSection();
   const [isScrolling, setIsScrolling] = useState(false);
   const [scrollFraction, setScrollFraction] = useState(0);
@@ -159,9 +154,9 @@ const AltitudeGauge = () => {
       }
     };
 
-    const currentIndex = SECTION_ORDER.indexOf(activeId);
-    const nextIndex = (currentIndex === -1 ? 0 : currentIndex + 1) % SECTION_ORDER.length;
-    const targetSection = document.getElementById(SECTION_ORDER[nextIndex]);
+    const currentIndex = sectionIds.indexOf(activeId);
+    const nextIndex = (currentIndex === -1 ? 0 : currentIndex + 1) % sectionIds.length;
+    const targetSection = document.getElementById(sectionIds[nextIndex]);
 
     smoothScrollToSection(targetSection);
   };

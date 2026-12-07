@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import ExperienceCard from '../../components/ExperienceCard/ExperienceCard';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData } from '../../data/usePortfolioData';
+import { getSectionData, getSectionImage } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
 import useScrollProgress from '../../hooks/useScrollProgress';
 
@@ -14,13 +14,14 @@ const Experience = () => {
 
   // Get experience data from centralized JSON
   const experienceData = getSectionData('experience');
+  const image = getSectionImage('experience');
 
   const scrollY = useScrollProgress(sectionRef);
 
-  const bgLoaded = useLazyBackground(sectionRef, experienceData.backgroundImage);
+  const bgLoaded = useLazyBackground(sectionRef, image.src);
 
   const sectionStyle = {
-    ...(bgLoaded ? { backgroundImage: `url('${experienceData.backgroundImage}')` } : {}),
+    ...(bgLoaded ? { backgroundImage: `url('${image.src}')` } : {}),
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -102,8 +103,8 @@ const Experience = () => {
       {/* Overlay Component */}
       {showOverlay && (
         <ImageInfoOverlay
-          title={experienceData.overlayTitle}
-          description={experienceData.overlayDescription}
+          title={image.title}
+          description={image.caption}
           onClose={handleClose}
         />
       )}

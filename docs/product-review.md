@@ -31,3 +31,13 @@ noticed during the build phases (plan §4 rule 8).
   `npm run <script>` in this repo runs on that Node and Vite fails to load its
   native binding. CI and Netlify are unaffected. Owner action: remove that folder
   (or run `npm uninstall node` there).
+
+### Phase 1
+
+- Gallery credits were taken from the official release pages (esawebb.org,
+  science.nasa.gov). Where a release has several variants (e.g. Ring Nebula
+  NIRCam `weic2320b` vs the NIRCam+MIRI pair `weic2320a`), the variant was
+  inferred from the existing caption, not by matching pixels. Owner: confirm
+  each `sourceUrl` points at the exact file in `public/assets/images/background/`.
+- `navigation.sections` in `portfolioContent.json` was a second, unused copy
+  of the section list; removed with its getter (one source of truth).

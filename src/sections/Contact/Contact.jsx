@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData } from '../../data/usePortfolioData';
+import { getSectionData, getSectionImage } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
 import useScrollProgress from '../../hooks/useScrollProgress';
 import './Contact.css';
@@ -34,6 +34,7 @@ const Contact = () => {
 
   // Get contact data from centralized JSON
   const contactData = getSectionData('contact');
+  const image = getSectionImage('contact');
 
   const handleInfoClick = () => setShowOverlay(true);
   const handleClose = () => setShowOverlay(false);
@@ -118,10 +119,10 @@ const Contact = () => {
     }
   };
 
-  const bgLoaded = useLazyBackground(sectionRef, contactData.backgroundImage);
+  const bgLoaded = useLazyBackground(sectionRef, image.src);
 
   const sectionStyle = {
-    ...(bgLoaded ? { backgroundImage: `url('${contactData.backgroundImage}')` } : {}),
+    ...(bgLoaded ? { backgroundImage: `url('${image.src}')` } : {}),
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -339,8 +340,8 @@ const Contact = () => {
       {/* Overlay Component */}
       {showOverlay && (
         <ImageInfoOverlay
-          title={contactData.imageOverlay.title}
-          description={contactData.imageOverlay.description}
+          title={image.title}
+          description={image.caption}
           onClose={handleClose}
         />
       )}

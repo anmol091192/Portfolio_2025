@@ -7,30 +7,33 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-// jsdom implements none of these; the app touches all of them on mount.
-if (!window.matchMedia) {
-  window.matchMedia = (query) => ({
-    matches: false,
-    media: query,
-    onchange: null,
-    addEventListener: () => {},
-    removeEventListener: () => {},
-    addListener: () => {},
-    removeListener: () => {},
-    dispatchEvent: () => false,
-  });
-}
+// Node-environment suites (data integrity) have no window at all.
+if (typeof window !== 'undefined') {
+  // jsdom implements none of these; the app touches all of them on mount.
+  if (!window.matchMedia) {
+    window.matchMedia = (query) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    });
+  }
 
-if (!window.IntersectionObserver) {
-  window.IntersectionObserver = class {
-    observe() {}
-    unobserve() {}
-    disconnect() {}
-    takeRecords() {
-      return [];
-    }
-  };
-}
+  if (!window.IntersectionObserver) {
+    window.IntersectionObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+      takeRecords() {
+        return [];
+      }
+    };
+  }
 
-window.scrollTo = window.scrollTo || (() => {});
-Element.prototype.scrollIntoView = Element.prototype.scrollIntoView || (() => {});
+  window.scrollTo = window.scrollTo || (() => {});
+  Element.prototype.scrollIntoView = Element.prototype.scrollIntoView || (() => {});
+}

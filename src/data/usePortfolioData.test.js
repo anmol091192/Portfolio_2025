@@ -3,7 +3,6 @@ import content from './portfolioContent.json';
 import {
   getSectionData,
   getPersonalInfo,
-  getNavigationData,
   getUIText,
   usePortfolioData,
 } from './usePortfolioData';
@@ -18,9 +17,8 @@ describe('usePortfolioData getters', () => {
     expect(getSectionData('nope')).toEqual({});
   });
 
-  it('returns personal, navigation and ui blocks', () => {
+  it('returns personal and ui blocks', () => {
     expect(getPersonalInfo().name).toBe(content.personal.name);
-    expect(getNavigationData()).toBe(content.navigation);
     expect(getUIText()).toBe(content.ui);
   });
 });

@@ -2,13 +2,14 @@
 import { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData } from '../../data/usePortfolioData';
+import { getSectionData, getSectionImage } from '../../data/usePortfolioData';
 import useScrollProgress from '../../hooks/useScrollProgress';
 
 const Home = () => {
   const [showOverlay, setShowOverlay] = useState(false);
   const sectionRef = useRef(null);
   const homeData = getSectionData('home');
+  const image = getSectionImage('home');
 
   const handleInfoClick = () => setShowOverlay(true);
   const handleClose = () => setShowOverlay(false);
@@ -16,7 +17,7 @@ const Home = () => {
   const scrollY = useScrollProgress(sectionRef);
 
   const sectionStyle = {
-    backgroundImage: `url('${homeData.backgroundImage}')`,
+    backgroundImage: `url('${image.src}')`,
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -66,8 +67,8 @@ const Home = () => {
       {/* Overlay Component */}
       {showOverlay && (
         <ImageInfoOverlay
-          title={homeData.imageOverlay?.title}
-          description={homeData.imageOverlay?.description}
+          title={image.title}
+          description={image.caption}
           onClose={handleClose}
         />
       )}

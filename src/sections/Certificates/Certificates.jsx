@@ -2,7 +2,7 @@ import React, { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import CertificationCard from '../../components/CertificationCard/CertificationCard';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData, getCertificateStats } from '../../data/usePortfolioData';
+import { getSectionData, getSectionImage, getCertificateStats } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
 import useScrollProgress from '../../hooks/useScrollProgress';
 
@@ -14,6 +14,7 @@ const Certifications = () => {
   const sectionRef = useRef(null);
   const carouselRef = useRef(null);
   const certificatesData = getSectionData('certificates');
+  const image = getSectionImage('certificates');
   const stats = getCertificateStats();
 
   const handleInfoClick = () => setShowOverlay(true);
@@ -21,10 +22,10 @@ const Certifications = () => {
 
   const scrollY = useScrollProgress(sectionRef);
 
-  const bgLoaded = useLazyBackground(sectionRef, certificatesData.backgroundImage);
+  const bgLoaded = useLazyBackground(sectionRef, image.src);
 
   const sectionStyle = {
-    ...(bgLoaded ? { backgroundImage: `url('${certificatesData.backgroundImage}')` } : {}),
+    ...(bgLoaded ? { backgroundImage: `url('${image.src}')` } : {}),
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -275,8 +276,8 @@ const Certifications = () => {
       {/* Overlay Component */}
       {showOverlay && (
         <ImageInfoOverlay
-          title="Face-on spiral galaxy, NGC 4254"
-          description="This face-on spiral galaxy, NGC 4254, is revealed through a cosmic lens of contrast: one half glowing in infrared from the James Webb Space Telescope, the other captured in visible and ultraviolet by Hubble. Together, they expose an interplay of light and shadow — where dust obscures starlight in one view and radiates it in another."
+          title={image.title}
+          description={image.caption}
           onClose={handleClose}
         />
       )}

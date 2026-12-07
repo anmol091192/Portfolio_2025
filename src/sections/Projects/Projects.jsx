@@ -2,7 +2,7 @@ import { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import ProjectCard from '../../components/ProjectCard/ProjectCard';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData } from '../../data/usePortfolioData';
+import { getSectionData, getSectionImage } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
 import useScrollProgress from '../../hooks/useScrollProgress';
 
@@ -14,13 +14,14 @@ const Projects = () => {
 
   // Get projects data from centralized JSON
   const projectsData = getSectionData('projects');
+  const image = getSectionImage('projects');
 
   const scrollY = useScrollProgress(sectionRef);
 
-  const bgLoaded = useLazyBackground(sectionRef, projectsData.backgroundImage);
+  const bgLoaded = useLazyBackground(sectionRef, image.src);
 
   const sectionStyle = {
-    ...(bgLoaded ? { backgroundImage: `url('${projectsData.backgroundImage}')` } : {}),
+    ...(bgLoaded ? { backgroundImage: `url('${image.src}')` } : {}),
     backgroundSize: 'cover',
     backgroundPosition: 'center',
     backgroundRepeat: 'no-repeat'
@@ -93,8 +94,8 @@ const Projects = () => {
       {/* Overlay Component */}
       {showOverlay && (
         <ImageInfoOverlay
-          title={projectsData.overlayTitle}
-          description={projectsData.overlayDescription}
+          title={image.title}
+          description={image.caption}
           onClose={handleClose}
         />
       )}

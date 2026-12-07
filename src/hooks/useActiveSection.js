@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
  * reverse (DOM/page top-to-bottom) order is needed, derive it with
  * `SECTION_ORDER.slice().reverse()`.
  */
-export const SECTION_ORDER = ['home', 'about', 'experience', 'projects', 'certificates', 'contact'];
+export const SECTION_ORDER = ['home', 'about', 'experience', 'projects', 'apps', 'certificates', 'contact'];
 
 /**
  * Single source of truth for "what section is currently active/in view".
