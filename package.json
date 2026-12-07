@@ -32,7 +32,10 @@
     "test:e2e": "playwright test",
     "test:visual": "playwright test --grep @visual --project=chromium",
     "verify": "npm run lint && npm test && npm run build && npm run test:size && npm run test:e2e",
-    "test:size": "node scripts/check-bundle-size.mjs"
+    "test:size": "node scripts/check-bundle-size.mjs",
+    "test:e2e:gallery": "JWST_GALLERY=tests/e2e/fixtures/gallery-12.json PW_PORT=4174 playwright test --project=chromium --project=chromium-no-webgl --grep-invert @visual",
+    "jwst:update": "node scripts/jwst/update-gallery.mjs",
+    "jwst:dry": "node scripts/jwst/update-gallery.mjs --dry-run"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -65,6 +68,7 @@
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
+    "fast-xml-parser": "^5.12.1",
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.6",

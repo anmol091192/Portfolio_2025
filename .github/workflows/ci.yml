@@ -26,13 +26,16 @@ jobs:
 
       - run: npm run build
 
-      # test:size arrives in Phase 3; skip until the script exists.
       - name: Bundle size budget
-        run: npm run --if-present test:size
+        run: npm run test:size
 
       # @visual baselines are rendered on macOS; Linux font rendering differs,
       # so visual tests run locally only (see the plan, section 5).
       - run: npm run test:e2e -- --project=chromium --project=chromium-no-webgl --grep-invert @visual
+
+      # The same suite against a 12-image fixture gallery with new slots: the
+      # UI must cope with whatever the monthly JWST robot writes.
+      - run: npm run test:e2e:gallery
 
       - uses: actions/upload-artifact@v4
         if: failure()

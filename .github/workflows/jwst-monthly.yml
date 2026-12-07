@@ -1,0 +1,56 @@
+name: JWST monthly image
+
+# Picks up the newest suitable ESA/Webb Picture of the Month and opens a PR
+# (plan Phase 7). Weekly, because the publish day varies; a week with
+# nothing new is a no-op. Never auto-merged: the owner looks at the image,
+# and merging to main deploys it.
+#
+# Needs: Settings → Actions → General → "Allow GitHub Actions to create and
+# approve pull requests".
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: jwst-monthly
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Exit 1 (feed or page unreachable/unparseable) fails the run visibly.
+      - id: update
+        run: npm run jwst:update -- --summary jwst-summary.md
+
+      # Never open a PR with a broken gallery.
+      - run: npm test -- src/data/data-integrity.test.js
+
+      # Feed text (the image title) only reaches action inputs, never a shell.
+      - if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: jwst/monthly-update
+          delete-branch: true
+          commit-message: ${{ steps.update.outputs.title }}
+          title: ${{ steps.update.outputs.title }}
+          body-path: jwst-summary.md
+          add-paths: |
+            src/data/jwstGallery.json
+            public/assets/images/jwst/**
+            public/assets/images/background/**

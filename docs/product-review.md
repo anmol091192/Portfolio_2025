@@ -184,3 +184,49 @@ noticed during the build phases (plan §4 rule 8).
 - Bundle: the three.js chunk is now 242 of 250 KB. The flash logic lives in
   `journey/flash.js`, so the main bundle doesn't pull in 3D code (entry
   73.97 KB).
+
+### Phase 7
+
+- **Live dry run (2026-12-07): nothing suitable this month.** Each rejection
+  is correct:
+  - `potm2611a` is too wide (aspect 3.05).
+  - `potm2610a` is slightly too bright (mean luminance 0.36, limit 0.35).
+  - `potm2609a` is nearly square (1.03).
+
+  The current backdrops measure 0.19–0.27, so the plan's 0.35 stays; to
+  accept brighter images, change `RULES.maxLuminance` in
+  `scripts/jwst/lib/filter.mjs`.
+- **Aspect is strict 1.2–2.4.** The plan's "unless the focal crop still
+  fits" exception isn't implemented: a 3:1 panorama loses too much on a
+  16:10 screen, and on a phone it would be a sliver.
+- **Download = "Publication JPEG"** (a few MB), not the largest file: the
+  page's "Large JPEG" is the full-resolution original (93 MB for
+  potm2611a). We only need 1920px.
+- **Captions come from the detail page.** The feed's description is only
+  "potm2611 - title". The first sentence often says "in the latest Picture
+  of the Month", which goes stale; the owner reviews every PR, so it is
+  left verbatim.
+- **Credit lines can span two lines** (for example "… (ESA/Webb)" then
+  "Acknowledgement: M. H. Özsaraç"). They are stored verbatim with the
+  break and shown with `white-space: pre-line`.
+- **Licence is recorded as "CC BY 4.0"** for robot picks. The owner should
+  confirm it on https://esawebb.org/copyright.
+- **First run:** with no POTM image in the gallery yet, only the 3 newest
+  items are considered. Later runs consider everything newer than the last
+  pick. Images rejected for brightness are downloaded again each week
+  (about 2 MB); the size and aspect checks run before any download.
+- **Focal points:** sharp reports the attention point on JPEG/WebP in an
+  internal shrink-on-load scale that it doesn't expose (the first attempt
+  gave x=1, y=1 for everything). It is now computed on the decoded
+  thumbnail. The seed images keep their hand-set centres.
+- `srcMobile` (the 960px variant) is now used by the static backdrop's
+  `srcset`. The WebGL backdrop keeps the 1920px image.
+- **One set of gallery rules.** `scripts/jwst/lib/validate.mjs` holds them;
+  the data-integrity test and the robot's own tests both use it.
+- **CI** also runs the e2e suite against a 12-image fixture gallery with
+  new slots and a pin (`npm run test:e2e:gallery`, via the `JWST_GALLERY`
+  build switch).
+- **Owner, after pushing:**
+  - Enable Settings → Actions → General → "Allow GitHub Actions to create
+    and approve pull requests".
+  - Run "JWST monthly image" once from the Actions tab (workflow_dispatch).

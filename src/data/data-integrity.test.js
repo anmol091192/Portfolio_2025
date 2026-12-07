@@ -7,6 +7,7 @@ import { JOURNEY, ROCKET_MAX_H } from '../journey/config';
 import { SECTION_ORDER } from '../hooks/useActiveSection';
 import content from './portfolioContent.json';
 import gallery from './jwstGallery.json';
+import { galleryProblems } from '../../scripts/jwst/lib/validate.mjs';
 
 /**
  * The long-lived guard over the data files. The monthly JWST robot (Phase 7)
@@ -14,7 +15,6 @@ import gallery from './jwstGallery.json';
  */
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public');
-const imageIds = gallery.images.map((img) => img.id);
 const isTodo = (v) => typeof v === 'string' && v.trim().startsWith('TODO');
 
 // Unconfirmed credits are reported, not failed, until Phase 9 makes them hard
@@ -54,15 +54,9 @@ describe('journey config', () => {
 });
 
 describe('gallery', () => {
-  it('has unique image ids', () => {
-    expect(new Set(imageIds).size).toBe(imageIds.length);
-  });
-
-  it('points every slot and every pinned id at an existing image', () => {
-    for (const [slot, id] of Object.entries(gallery.slots)) {
-      expect(imageIds, `slot ${slot}`).toContain(id);
-    }
-    for (const id of gallery.pinned) expect(imageIds, `pinned ${id}`).toContain(id);
+  // The same rules the monthly JWST robot checks itself against.
+  it('is valid: unique ids, slots and pins resolve, files exist, credits and https sources', () => {
+    expect(galleryProblems(gallery, { exists: (src) => existsSync(path.join(PUBLIC, src)) })).toEqual([]);
   });
 
   it('defines every imageSlot used by the journey and the content', () => {
@@ -73,21 +67,8 @@ describe('gallery', () => {
     for (const slot of used) expect(Object.keys(gallery.slots), slot).toContain(slot);
   });
 
-
-  it('has a file on disk for every image src and srcMobile', () => {
-    for (const img of gallery.images) {
-      for (const src of [img.src, img.srcMobile].filter(Boolean)) {
-        expect(existsSync(path.join(PUBLIC, src)), `${img.id}: ${src}`).toBe(true);
-      }
-    }
-  });
-
-  it('credits every image and links its source over https', () => {
-    for (const img of gallery.images) {
-      expect(img.credit, img.id).toBeTruthy();
-      expect(img.sourceUrl, img.id).toMatch(/^https:\/\//);
-      if (isTodo(img.credit)) creditWarnings.push(img.id);
-    }
+  it('flags credits still marked TODO', () => {
+    for (const img of gallery.images) if (isTodo(img.credit)) creditWarnings.push(img.id);
   });
 });
 

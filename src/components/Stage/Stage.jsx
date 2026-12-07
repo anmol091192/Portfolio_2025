@@ -25,6 +25,8 @@ export const Backdrop = ({ scene, image, eager = false }) => (
       <img
         className="stage__img"
         src={image.src}
+        srcSet={image.srcMobile ? `${image.srcMobile} 960w, ${image.src} 1920w` : undefined}
+        sizes={image.srcMobile ? '100vw' : undefined}
         alt=""
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"

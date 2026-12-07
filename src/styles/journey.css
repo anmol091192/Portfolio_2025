@@ -432,6 +432,7 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
 
 .now-passing__credit {
   margin: 8px 0 0;
+  white-space: pre-line; /* credit lines are verbatim, line breaks included */
   font-size: 11px;
   line-height: 1.4;
   color: #aebbd2;

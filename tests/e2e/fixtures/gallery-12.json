@@ -1,0 +1,206 @@
+{
+  "updatedAt": "2026-12-07",
+  "slots": {
+    "about": "ring-nebula-copy",
+    "experience": "cosmic-cliffs-copy",
+    "projects": "ngc-4254",
+    "apps": "hh-211-copy"
+  },
+  "pinned": [
+    "ngc-4254"
+  ],
+  "images": [
+    {
+      "id": "cosmic-cliffs",
+      "title": "Cosmic Cliffs \u2013 Carina Nebula",
+      "caption": "A stellar nursery where towering walls of gas and dust are sculpted by winds and radiation from massive young stars.",
+      "credit": "NASA, ESA, CSA, and STScI",
+      "license": "Public domain (NASA/STScI); credit requested",
+      "sourceUrl": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+      "src": "/assets/images/background/cosmic-cliffs-carina-nebula.webp",
+      "srcMobile": null,
+      "addedAt": "2025-08-23",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "hh-211",
+      "title": "Herbig-Haro 211 \u2013 Protostellar Jet",
+      "caption": "A tightly focused jet of gas blasts from a newborn star at supersonic speed, seen in near-infrared.",
+      "credit": "ESA/Webb, NASA, CSA, T. Ray (Dublin Institute for Advanced Studies)",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2322a/",
+      "src": "/assets/images/background/herbig-haro-211.webp",
+      "srcMobile": null,
+      "addedAt": "2025-08-23",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "cats-paw",
+      "title": "Cat\u2019s Paw Nebula (NGC 6334)",
+      "caption": "A turbulent nursery 4,000 light-years away in Scorpius, where brilliant young stars carve luminous paths through the cloud.",
+      "credit": "NASA, ESA, CSA, STScI",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2513a/",
+      "src": "/assets/images/background/cats-paw-nebula.webp",
+      "srcMobile": null,
+      "addedAt": "2025-08-23",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "pillars-of-creation",
+      "title": "Pillars of Creation",
+      "caption": "Iconic columns of dust and gas in the Eagle Nebula, stellar nurseries hosting newborn stars.",
+      "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2216a/",
+      "src": "/assets/images/background/pillars-of-creation.webp",
+      "srcMobile": null,
+      "addedAt": "2025-08-23",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "ngc-4254",
+      "title": "Face-on spiral galaxy, NGC 4254",
+      "caption": "One galaxy seen two ways: half in Webb's infrared, half in Hubble's visible and ultraviolet light.",
+      "credit": "NASA, ESA, CSA, STScI, J. Lee (STScI), T. Williams (Oxford), PHANGS Team",
+      "license": "Public domain (NASA/STScI); credit requested",
+      "sourceUrl": "https://science.nasa.gov/asset/webb/webb-and-hubbles-views-of-spiral-galaxy-ngc-4254",
+      "src": "/assets/images/background/spiral-galaxy-ngc-4254.webp",
+      "srcMobile": null,
+      "addedAt": "2025-08-23",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "ring-nebula",
+      "title": "Ring Nebula",
+      "caption": "The glowing outer layers of a dying, Sun-like star, cast adrift and mapped in detail by Webb's NIRCam.",
+      "credit": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2320b/",
+      "src": "/assets/images/background/ring-nebula.webp",
+      "srcMobile": null,
+      "addedAt": "2025-08-23",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "cosmic-cliffs-copy",
+      "title": "Cosmic Cliffs \u2013 Carina Nebula (copy)",
+      "caption": "A stellar nursery where towering walls of gas and dust are sculpted by winds and radiation from massive young stars.",
+      "credit": "NASA, ESA, CSA, and STScI",
+      "license": "Public domain (NASA/STScI); credit requested",
+      "sourceUrl": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+      "src": "/assets/images/background/cosmic-cliffs-carina-nebula.webp",
+      "srcMobile": null,
+      "addedAt": "2026-10-01",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "hh-211-copy",
+      "title": "Herbig-Haro 211 \u2013 Protostellar Jet (copy)",
+      "caption": "A tightly focused jet of gas blasts from a newborn star at supersonic speed, seen in near-infrared.",
+      "credit": "ESA/Webb, NASA, CSA, T. Ray (Dublin Institute for Advanced Studies)",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2322a/",
+      "src": "/assets/images/background/herbig-haro-211.webp",
+      "srcMobile": null,
+      "addedAt": "2026-10-02",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "cats-paw-copy",
+      "title": "Cat\u2019s Paw Nebula (NGC 6334) (copy)",
+      "caption": "A turbulent nursery 4,000 light-years away in Scorpius, where brilliant young stars carve luminous paths through the cloud.",
+      "credit": "NASA, ESA, CSA, STScI",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2513a/",
+      "src": "/assets/images/background/cats-paw-nebula.webp",
+      "srcMobile": null,
+      "addedAt": "2026-10-03",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "pillars-of-creation-copy",
+      "title": "Pillars of Creation (copy)",
+      "caption": "Iconic columns of dust and gas in the Eagle Nebula, stellar nurseries hosting newborn stars.",
+      "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2216a/",
+      "src": "/assets/images/background/pillars-of-creation.webp",
+      "srcMobile": null,
+      "addedAt": "2026-11-01",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "ngc-4254-copy",
+      "title": "Face-on spiral galaxy, NGC 4254 (copy)",
+      "caption": "One galaxy seen two ways: half in Webb's infrared, half in Hubble's visible and ultraviolet light.",
+      "credit": "NASA, ESA, CSA, STScI, J. Lee (STScI), T. Williams (Oxford), PHANGS Team",
+      "license": "Public domain (NASA/STScI); credit requested",
+      "sourceUrl": "https://science.nasa.gov/asset/webb/webb-and-hubbles-views-of-spiral-galaxy-ngc-4254",
+      "src": "/assets/images/background/spiral-galaxy-ngc-4254.webp",
+      "srcMobile": null,
+      "addedAt": "2026-11-02",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    },
+    {
+      "id": "ring-nebula-copy",
+      "title": "Ring Nebula (copy)",
+      "caption": "The glowing outer layers of a dying, Sun-like star, cast adrift and mapped in detail by Webb's NIRCam.",
+      "credit": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esawebb.org/images/weic2320b/",
+      "src": "/assets/images/background/ring-nebula.webp",
+      "srcMobile": null,
+      "addedAt": "2026-11-03",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "source": "seed"
+    }
+  ]
+}
