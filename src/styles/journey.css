@@ -273,10 +273,6 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
   background: rgba(8, 12, 24, 0.78);
 }
 
-[data-quality='high'] .glass {
-  backdrop-filter: blur(8px);
-}
-
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -839,9 +835,16 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
 .card__list {
   margin: 8px 0 0;
   padding-left: 18px;
+  /* Tailwind's preflight removes list markers; without this the items were
+     indented with nothing in the gap. */
+  list-style: disc;
   font-size: 14px;
   line-height: 1.5;
   color: #dbe4f3;
+}
+
+.card__list li::marker {
+  color: var(--accent);
 }
 
 .card__list li + li {

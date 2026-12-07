@@ -16,17 +16,33 @@ describe('MissionRail', () => {
   it('is a Journey nav with one stop per JOURNEY entry, in order', () => {
     render(<MissionRail />);
     const nav = screen.getByRole('navigation', { name: 'Journey' });
-    const names = within(nav).getAllByRole('button').map((b) => b.textContent);
-    expect(names).toEqual(JOURNEY.map((s) => s.label));
+    const labels = within(nav).getAllByRole('button').map((b) => b.textContent);
+    expect(labels).toEqual(JOURNEY.map((s) => s.label));
+  });
+
+  it('names each stop by its section, keeping the visible label in the name', () => {
+    render(<MissionRail />);
+    const names = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
+    expect(names).toEqual([
+      'Earth',
+      'About',
+      'Experience',
+      'Projects',
+      'Live Apps',
+      'Certificates',
+      'Singularity, Contact',
+    ]);
+    // A recruiter's screen reader finds "Contact" without knowing the theme.
+    expect(screen.getByRole('button', { name: /contact/i })).toBeInTheDocument();
   });
 
   it('marks the active stop as the current step and earlier stops as done', () => {
     active = 'projects';
     render(<MissionRail />);
-    const current = screen.getByRole('button', { name: 'PROJECTS' });
+    const current = screen.getByRole('button', { name: 'Projects' });
     expect(current).toHaveAttribute('aria-current', 'step');
-    expect(screen.getByRole('button', { name: 'ABOUT' })).toHaveAttribute('data-state', 'done');
-    expect(screen.getByRole('button', { name: 'LIVE APPS' })).toHaveAttribute('data-state', 'todo');
+    expect(screen.getByRole('button', { name: 'About' })).toHaveAttribute('data-state', 'done');
+    expect(screen.getByRole('button', { name: 'Live Apps' })).toHaveAttribute('data-state', 'todo');
     expect(screen.getAllByRole('button').filter((b) => b.hasAttribute('aria-current'))).toHaveLength(1);
   });
 
@@ -34,10 +50,10 @@ describe('MissionRail', () => {
     const user = userEvent.setup();
     const onNavigate = vi.fn();
     render(<MissionRail onNavigate={onNavigate} />);
-    await user.click(screen.getByRole('button', { name: 'ABOUT' }));
-    screen.getByRole('button', { name: 'EXPERIENCE' }).focus();
+    await user.click(screen.getByRole('button', { name: 'About' }));
+    screen.getByRole('button', { name: 'Experience' }).focus();
     await user.keyboard('{Enter}');
-    screen.getByRole('button', { name: 'CERTIFICATES' }).focus();
+    screen.getByRole('button', { name: 'Certificates' }).focus();
     await user.keyboard(' ');
     expect(onNavigate.mock.calls.map((c) => c[0])).toEqual(['about', 'experience', 'certificates']);
   });

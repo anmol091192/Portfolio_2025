@@ -1,7 +1,198 @@
 # Product review
 
-Phase 9 fills in the review itself. Until then this file collects things
-noticed during the build phases (plan §4 rule 8).
+Phase 9 review of the finished journey (2026-12-07), followed by the notes
+collected during the build phases (plan §4 rule 8).
+
+## Results
+
+| Check | Before (Phase 8 commit) | After (Phase 9 fixes) |
+|---|---|---|
+| Lint | clean | clean |
+| Unit (Vitest) | 274 passed | 278 passed |
+| e2e, all projects (incl. visual) | 170 passed | 170 passed |
+| e2e, 12-image fixture gallery | 76 passed | 76 passed |
+| Bundle | entry 74.18 KB, three.js 241.94 KB gzip | entry 74.41 KB, three.js 241.93 KB gzip |
+| Lighthouse mobile (median of 3) | Perf 0.95, A11y 1, BP 1, SEO 1, LCP 2.3 s, CLS 0.101 | Perf 0.95, A11y 1, BP 1, SEO 1, LCP 2.34 s, CLS 0.101 |
+
+Visual baselines updated in this phase, and why: the experience and apps
+cards now show list bullets (F5), and the About caption shows the verbatim
+NASA credit (F3). Five no-WebGL and five WebGL frames changed; nothing else.
+
+## How it was reviewed
+
+- **Walkthrough:** screenshots of the landing and every stop at 1440×900
+  and 390×844, in Chromium and WebKit (no console output in either).
+- **Slow device:** Chromium with CPU throttled ×4. The tier starts high and
+  drops to low within ~8 s of scrolling (×1: high → medium under
+  SwiftShader). The site stays usable.
+- **Brief:** content checked line by line against the resume PDF; every
+  gallery credit checked against its source page; every link requested.
+- **Code:** two independent review passes against `main`, one for the
+  plan's §4 standards and one for the spec (Phases 0–8). The security
+  checks were done by hand (below). `npx depcheck` couldn't be downloaded
+  in this environment, so dependencies were checked by searching for each
+  one's imports: none unused (`@testing-library/dom` and `postcss` are peer
+  dependencies).
+
+## Findings
+
+No blockers. Every major is fixed; the minors and nits that are left are
+listed for the owner.
+
+### F1. Major (fixed): the contact stop was announced only as "SINGULARITY"
+
+- **Where:** `MissionRail.jsx`; rail buttons were named by their label.
+- **Repro:** a screen reader listing the Journey nav reads "EARTH … SINGULARITY".
+  A recruiter looking for "Contact" can't find it without knowing the theme.
+- **Fix:** each stop's accessible name comes from `stopName` in
+  `src/journey/stopName.js`: the section name, starting with the visible
+  label when they differ ("Singularity, Contact", WCAG 2.5.3).
+- **Test:** `MissionRail.test.jsx` "names each stop by its section…". e2e
+  lookups now use exact names. Before, they passed only because Playwright
+  matches a case-insensitive substring.
+
+### F2. Major (fixed): a phone visitor had no way to get in touch near the landing
+
+- **Where:** `App.jsx` footer (directly under the launch pad).
+- **Repro:** at 390×844 the landing shows the role, years, Ex-AWS and the
+  resume. The only contact routes were the Contact stop, six stops away,
+  and LinkedIn/GitHub in the footer.
+- **Fix:** the footer adds Email (`mailto:` from `personal.email`).
+- **Test:** `App.test.jsx` "offers email, LinkedIn and GitHub in the footer".
+
+### F3. Major (fixed): gallery credits weren't verified, and a TODO credit only warned
+
+- **Where:** `scripts/jwst/lib/validate.mjs`, `data-integrity.test.js`, `jwstGallery.json`.
+- **Fix:**
+  - A TODO credit is now a hard failure in `galleryProblems`, which the site
+    test and the robot share. It uses the UI's own `isTodo`, so there is
+    one TODO rule.
+  - The four esawebb.org credits match their pages exactly (checked with
+    `parseDetailPage`).
+  - The two NASA credits were reworded in the seed data. They are now
+    verbatim: Cosmic Cliffs "NASA, ESA, CSA, STScI"; NGC 4254 "NASA, ESA,
+    CSA, STScI, PHANGS Team, Janice Lee (STScI), Thomas Williams (Oxford)".
+- **Test:** `logic.test.mjs` "rejects a credit that is still a TODO placeholder".
+
+### F4. Major (fixed): contact copy hard-coded, and a misleading error
+
+- **Where:** `Contact.jsx` (link labels, field labels, validation messages,
+  "Sending…", fallback notice) and the footer link labels.
+- **Repro:** on a deploy without the EmailJS variables, the form said
+  "Something went wrong sending automatically", although nothing was tried.
+- **Fix:** all of it now lives in `portfolioContent.json` (`contact.links`;
+  `contact.form.fields`, `.errors`, `.sending`, `.failed`, `.unavailable`).
+  The unconfigured case says "The form can't send messages right now…".
+- **Test:** `Contact.test.jsx`: the unavailable message (and not the
+  failure message) when unconfigured, the failure message when EmailJS
+  rejects, and labels taken from the JSON.
+
+### F5. Minor (fixed): list bullets missing
+
+- **Where:** `.card__list` (experience achievements, project and app highlights).
+- **Repro:** items were indented 18px with nothing in the gap; Tailwind's
+  preflight removes list markers.
+- **Fix:** `list-style: disc` with accent-coloured markers. Visual only;
+  baselines updated.
+
+### F6. Minor (fixed): dead CSS
+
+- The `.line-clamp-*` utilities in `index.css` were unused; removed.
+- `[data-quality='high'] .glass { backdrop-filter }` never applied, because
+  nothing sets `data-quality`. The spec allows a blur on the high tier
+  only. Wiring it to the live tier would make the DOM screenshots flip as
+  the tier settles, and blur over the canvas is costly, so the rule was
+  removed rather than switched on. Owner: say if you want the blur.
+
+### F7. Minor (fixed): an error swallowed
+
+- `useJourneyProgress.jsx`: `document.fonts.ready…catch(() => {})`
+  broke §4 rule 10. The empty catch is gone.
+
+### F8. Owner (can't fix in code): two project demos land on a Streamlit login
+
+- The InsightForge and NewsGenie "live demo" links
+  (`*.streamlit.app`) redirect to `/-/login`; the apps are probably asleep
+  or private. Every other link returns 200: LinkedIn, GitHub, the repos,
+  Steadfast, Hirevo, Simplilearn, the six source pages, and the local
+  resume, certificate PDFs and images.
+- **Owner:** wake them or make them public, or drop the demo URLs.
+
+### F9. Owner: content differences from the resume
+
+- The resume says "Egen Solution"; the site says "Egen Solutions". Which is right?
+- The M.S. in Computer Science (Texas A&M University–Kingsville, 2016–2018)
+  is on the resume but not on the site. Add an education entry if wanted.
+- Everything else matches the resume word for word: roles, dates, locations,
+  achievements and the summary metrics (50%+, 60%, 2d → 15m, 7+ yrs).
+
+### F10. Minor (open): layout is measured in three places
+
+- `useJourneyProgress.jsx`, `useJourneyReading.js` and `App.jsx` each run a
+  resize listener, a `ResizeObserver` on `#main-content` and
+  `stopSpans(measureLayout())`. It works, but one shared layout store
+  would be one source of truth. Left for a follow-up because it touches
+  the scroll core, with no visible defect.
+
+### F11. Nits (open)
+
+- Scene and tier names are compared as raw strings in several modules
+  (`'blackHole'`, `'high'`); a shared constant would catch typos.
+- `prefersReducedMotion` lives in `utils/scrollToSection.js` but is an
+  environment check (`three/env.js`). A reduced-motion change mid-session
+  is picked up only on reload.
+- Inline `style={{…}}` in about 28 places, for example the repeated
+  `listStyle: 'none'` on grids.
+- Tailwind is only used for its preflight and `sr-only`; a small reset
+  would drop the dependency.
+- The three.js chunk is 241.9 of its 250 KB budget.
+- GitHub Actions are pinned to major tags (`@v4`, `@v7`), not commit SHAs.
+- A few small strings stay in code: "Skip to content", "Telemetry",
+  "ALT/VEL" and "Opens in a new tab". Also the stop names in `JOURNEY`,
+  which the plan's table defines.
+- `frameloop` is always `"demand"`, rather than `"always"` while scrolling
+  as the plan says. Scroll asks for each frame, so it behaves the same;
+  the reason is in the `JourneyCanvas.jsx` comment.
+
+### Checked and fine
+
+- **Secrets:** only the three `VITE_EMAILJS_*` public values reach the
+  bundle. No key-shaped strings were found in `dist/`.
+- **External links:** every `target="_blank"` has `rel="noopener noreferrer"`.
+- **JWST workflow:** `contents` and `pull-requests` write only, no
+  auto-merge. The image script writes to `public/assets/images/jwst/` and
+  deletes only under `public/assets/images/`. Feed ids are `[a-z0-9]+`, so
+  no path tricks.
+- **Leftovers:** no stray `console.log` in `src/` (scripts log by design),
+  no TODOs on screen.
+- **Rocket ≤ 40%:** checked by `ROCKET_MAX_H = 0.4` in the data test, and
+  "never covers text" by the overlay unit test. The screenshots agree.
+- **Keyboard and reduced motion:** `a11y.spec.js` runs axe, checks
+  contrast over every backdrop, and checks that Tab reaches every control
+  with focus always visible (Chromium and Firefox; Safari skips links on
+  Tab by default). `fallbacks.spec.js` and `ending.spec.js` cover reduced
+  motion: the static journey, and no flash.
+
+## Owner actions
+
+1. Rename the EmailJS variables `REACT_APP_*` → `VITE_*` in Netlify and in
+   your local `.env`.
+2. Remove the stray `~/Documents/Projects/node_modules` (it breaks `npm run`
+   locally).
+3. Confirm the gallery licence ("CC BY 4.0" for robot picks) on
+   https://esawebb.org/copyright. The seed credits are now verified (F3).
+4. Fix or remove the two Streamlit demo links (F8); settle "Egen
+   Solution(s)" and the education entry (F9).
+5. Review the mock copy ("Pulled in by learning", "Where it all begins",
+   the new "The form can't send messages right now…").
+6. Add app details only you know (Hirevo's backend; whether to mention
+   Steadfast's bring-your-own-key AI feature).
+7. After pushing: enable Settings → Actions → General → "Allow GitHub
+   Actions to create and approve pull requests". After merging, run
+   "JWST monthly image" once.
+8. Optional: `font-display: optional` to bring CLS from 0.101 to under 0.1
+   (fallback fonts on a first visit).
+9. Approve pushing `feature/threejs-journey` and opening the PR.
 
 ## Noticed during build
 

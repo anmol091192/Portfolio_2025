@@ -16,20 +16,20 @@ export const buildMailto = ({ name, email, subject, message }, to = getPersonalI
 };
 
 /** The validation message for a submission, or null when it is valid. */
-export const validate = (data) => {
-  if (Object.keys(EMPTY).some((k) => !data[k]?.trim())) {
-    return 'Please fill in all required fields.';
-  }
-  if (!EMAIL_RE.test(data.email)) return 'Please enter a valid email address.';
+export const validate = (data, messages = getSectionData('contact').form.errors) => {
+  if (Object.keys(EMPTY).some((k) => !data[k]?.trim())) return messages.required;
+  if (!EMAIL_RE.test(data.email)) return messages.invalidEmail;
   return null;
 };
 
 const Contact = () => {
   const contact = getSectionData('contact');
   const personal = getPersonalInfo();
+  const labels = contact.form.fields;
   const [form, setForm] = useState(EMPTY);
   const [error, setError] = useState(null);
   const [status, setStatus] = useState(null);
+  // { href, message }: the mailto fallback and why it is offered.
   const [mailto, setMailto] = useState(null);
   const [sending, setSending] = useState(false);
 
@@ -56,7 +56,7 @@ const Contact = () => {
       // A deploy without the env vars must still let visitors reach out:
       // go straight to the mailto fallback instead of a doomed request.
       console.warn('EmailJS is not configured (VITE_EMAILJS_* missing); offering mailto instead.');
-      setMailto(buildMailto(form));
+      setMailto({ href: buildMailto(form), message: contact.form.unavailable });
       return;
     }
 
@@ -79,7 +79,7 @@ const Contact = () => {
       setForm(EMPTY);
     } catch (err) {
       console.error('Error sending email:', err);
-      setMailto(buildMailto(form));
+      setMailto({ href: buildMailto(form), message: contact.form.failed });
     } finally {
       setSending(false);
     }
@@ -104,16 +104,16 @@ const Contact = () => {
 
       <nav className="quick-links" aria-label="Contact links">
         <a className="glass" href={`mailto:${personal.email}`}>
-          Email
+          {contact.links.email}
         </a>
         <a className="glass" href={personal.resume} download>
-          Resume
+          {contact.links.resume}
         </a>
         <a className="glass" href={personal.linkedin} target="_blank" rel="noopener noreferrer">
-          LinkedIn
+          {contact.links.linkedin}
         </a>
         <a className="glass" href={personal.github} target="_blank" rel="noopener noreferrer">
-          GitHub
+          {contact.links.github}
         </a>
       </nav>
 
@@ -133,22 +133,21 @@ const Contact = () => {
         )}
         {mailto && (
           <div role="alert" className="notice notice--warn">
-            Something went wrong sending automatically. You can email me directly at{' '}
-            <a href={mailto}>{personal.email}</a>.
+            {mailto.message} <a href={mailto.href}>{personal.email}</a>.
           </div>
         )}
         <div className="form__row">
-          {field('name', 'Name', { type: 'text', autoComplete: 'name' })}
-          {field('email', 'Email', { type: 'email', autoComplete: 'email' })}
+          {field('name', labels.name, { type: 'text', autoComplete: 'name' })}
+          {field('email', labels.email, { type: 'email', autoComplete: 'email' })}
         </div>
-        {field('subject', 'Subject', { type: 'text' })}
+        {field('subject', labels.subject, { type: 'text' })}
         <label htmlFor="message">
-          Message
+          {labels.message}
           <textarea id="message" name="message" rows="4" value={form.message} onChange={onChange} required />
         </label>
         <div className="form__footer">
           <button type="submit" className="btn btn--primary" disabled={sending}>
-            {sending ? 'Sending…' : contact.form.submitButton}
+            {sending ? contact.form.sending : contact.form.submitButton}
           </button>
           <button type="button" className="text-btn" onClick={() => scrollToSection('home')}>
             {contact.relaunch} <span aria-hidden="true">↺</span>

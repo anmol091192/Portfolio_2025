@@ -9,7 +9,7 @@ import Experience from './sections/Experience/Experience';
 import About from './sections/About/About';
 import Home from './sections/Home/Home';
 import MissionRail from './components/MissionRail/MissionRail';
-import { getPersonalInfo } from './data/usePortfolioData';
+import { getPersonalInfo, getSectionData } from './data/usePortfolioData';
 import { SECTION_ORDER } from './hooks/useActiveSection';
 import { scrollToSection } from './utils/scrollToSection';
 import { measureLayout } from './journey/layout';
@@ -81,6 +81,7 @@ function App() {
   useLandOnLaunchPad();
   const [debug] = useState(() => readTestHooks(window.location.search, TEST_HOOKS_ENABLED).debug);
   const personalInfo = getPersonalInfo();
+  const links = getSectionData('contact').links;
 
   return (
     <>
@@ -108,11 +109,12 @@ function App() {
           © {new Date().getFullYear()} {personalInfo.name}
         </p>
         <p className="site-footer__links">
+          <a href={`mailto:${personalInfo.email}`}>{links.email}</a>
           <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
+            {links.linkedin}
           </a>
           <a href={personalInfo.github} target="_blank" rel="noopener noreferrer">
-            GitHub
+            {links.github}
           </a>
         </p>
       </footer>

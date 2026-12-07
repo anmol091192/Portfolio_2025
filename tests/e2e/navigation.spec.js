@@ -1,4 +1,5 @@
 import { JOURNEY } from '../../src/journey/config.js';
+import { stopName } from '../../src/journey/stopName.js';
 import { test, expect, gotoHome, jumpTo } from './fixtures.js';
 
 /** The mission rail (replaces the Phase 0 altitude-gauge tests). */
@@ -16,7 +17,7 @@ test('rail buttons reach every section and move aria-current', async ({ page }) 
   // Walk upward and then back down to Earth.
   const order = [...JOURNEY.slice(1), JOURNEY[0]];
   for (const stop of order) {
-    const button = rail(page).getByRole('button', { name: stop.label });
+    const button = rail(page).getByRole('button', { name: stopName(stop), exact: true });
     await button.click();
     await expect(button).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
     await expect(page.locator(`#${stop.id}`)).toBeInViewport();
@@ -26,8 +27,8 @@ test('rail buttons reach every section and move aria-current', async ({ page }) 
 test('aria-current follows plain scrolling', async ({ page }) => {
   await gotoHome(page);
   await jumpTo(page, 'projects');
-  await expect(rail(page).getByRole('button', { name: 'PROJECTS' })).toHaveAttribute('aria-current', 'step');
-  await expect(rail(page).getByRole('button', { name: 'EXPERIENCE' })).toHaveAttribute('data-state', 'done');
+  await expect(rail(page).getByRole('button', { name: 'Projects', exact: true })).toHaveAttribute('aria-current', 'step');
+  await expect(rail(page).getByRole('button', { name: 'Experience', exact: true })).toHaveAttribute('data-state', 'done');
 });
 
 test('the ending turns the rail gold', async ({ page }) => {
@@ -53,7 +54,7 @@ test('"Scroll to ignite" lifts off and "Relaunch from Earth" returns', async ({ 
   await jumpTo(page, 'contact');
   await page.getByRole('button', { name: /Relaunch from Earth/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ timeout: 10_000 });
-  const earth = page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'EARTH' });
+  const earth = page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'Earth', exact: true });
   await expect(earth).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
 });
 
@@ -79,7 +80,7 @@ test('lift-off and landing: HUD climbs, then everything returns to zero on the p
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
   });
   await expect(hud).toHaveText('T+ 00:00');
-  await expect(page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'EARTH' })).toHaveAttribute(
+  await expect(page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'Earth', exact: true })).toHaveAttribute(
     'aria-current',
     'step'
   );

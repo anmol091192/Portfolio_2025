@@ -1,12 +1,13 @@
 import useActiveSection from '../../hooks/useActiveSection';
 import { JOURNEY } from '../../journey/config';
 import { scrollToSection } from '../../utils/scrollToSection';
+import { stopName } from '../../journey/stopName';
 
 /**
  * The mission rail (replaces AltitudeGauge): one stop per JOURNEY entry, in
  * narrative order left to right. Done stops are filled, the current stop is
  * white, and the line fills up to it. On phones the same nav becomes a top
- * bar (current stop name + dots); the labels stay as accessible names.
+ * bar (current stop name + dots). Each stop is named by stopName.
  *
  * Native <button>s give Enter/Space and focus for free; each has a 44px hit
  * area around a 16px dot.
@@ -34,6 +35,7 @@ const MissionRail = ({ stops = JOURNEY, onNavigate = scrollToSection }) => {
                 type="button"
                 className="rail__btn"
                 data-state={state}
+                aria-label={stopName(stop)}
                 aria-current={state === 'current' ? 'step' : undefined}
                 onClick={() => onNavigate(stop.id)}
               >

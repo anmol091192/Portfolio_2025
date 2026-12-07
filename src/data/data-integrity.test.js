@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { afterAll, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { JOURNEY, ROCKET_MAX_H } from '../journey/config';
 import { SECTION_ORDER } from '../hooks/useActiveSection';
 import content from './portfolioContent.json';
@@ -16,16 +16,6 @@ import { galleryProblems } from '../../scripts/jwst/lib/validate.mjs';
  */
 
 const PUBLIC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../public');
-const isTodo = (v) => typeof v === 'string' && v.trim().startsWith('TODO');
-
-// Unconfirmed credits are reported, not failed, until Phase 9 makes them hard
-// failures (plan, Phase 1). The list is printed once after the suite.
-const creditWarnings = [];
-afterAll(() => {
-  if (creditWarnings.length) {
-    console.warn(`Gallery credits still TODO:\n  ${creditWarnings.join('\n  ')}`);
-  }
-});
 
 describe('journey config', () => {
   it('lists the same stops as SECTION_ORDER, in order', () => {
@@ -76,10 +66,6 @@ describe('gallery', () => {
       const { width, height } = await sharp(path.join(PUBLIC, src)).metadata();
       expect(Math.max(width, height), src).toBeLessThanOrEqual(2048);
     }
-  });
-
-  it('flags credits still marked TODO', () => {
-    for (const img of gallery.images) if (isTodo(img.credit)) creditWarnings.push(img.id);
   });
 });
 

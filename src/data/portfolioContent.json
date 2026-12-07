@@ -455,8 +455,27 @@
     "form": {
       "title": "Send Me a Message",
       "submitButton": "Send Message",
-      "successMessage": "Thank you for your message! I'll get back to you soon."
+      "successMessage": "Thank you for your message! I'll get back to you soon.",
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "subject": "Subject",
+        "message": "Message"
+      },
+      "sending": "Sending…",
+      "errors": {
+        "required": "Please fill in all required fields.",
+        "invalidEmail": "Please enter a valid email address."
+      },
+      "failed": "Something went wrong sending automatically. You can email me directly at",
+      "unavailable": "The form can't send messages right now. You can email me directly at"
     },
-    "relaunch": "Relaunch from Earth"
+    "relaunch": "Relaunch from Earth",
+    "links": {
+      "email": "Email",
+      "resume": "Resume",
+      "linkedin": "LinkedIn",
+      "github": "GitHub"
+    }
   }
 }

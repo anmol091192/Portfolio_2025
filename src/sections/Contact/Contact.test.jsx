@@ -8,6 +8,9 @@ vi.mock('../../utils/scrollToSection', () => ({ scrollToSection: vi.fn() }));
 import emailjs from '@emailjs/browser';
 import { scrollToSection } from '../../utils/scrollToSection';
 import Contact, { buildMailto, validate } from './Contact';
+import content from '../../data/portfolioContent.json';
+
+const copy = content.contact;
 
 async function fillAndSubmit(user) {
   await user.type(screen.getByLabelText('Name'), 'Ada');
@@ -33,7 +36,10 @@ describe('Contact', () => {
     await fillAndSubmit(user);
 
     expect(emailjs.send).not.toHaveBeenCalled();
-    expect(await screen.findByRole('alert')).toHaveTextContent('email me directly');
+    // Nothing "went wrong" for the visitor: say the form can't send, not that it failed.
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(copy.form.unavailable);
+    expect(alert).not.toHaveTextContent(copy.form.failed);
     expect(warn).toHaveBeenCalledTimes(1);
     warn.mockRestore();
   });
@@ -52,6 +58,34 @@ describe('Contact', () => {
     expect(await screen.findByRole('status')).toBeInTheDocument();
   });
 
+  it('offers the mailto fallback with the failure message when EmailJS rejects', async () => {
+    vi.stubEnv('VITE_EMAILJS_SERVICE_ID', 'svc');
+    vi.stubEnv('VITE_EMAILJS_TEMPLATE_ID', 'tpl');
+    vi.stubEnv('VITE_EMAILJS_PUBLIC_KEY', 'pub');
+    emailjs.send.mockRejectedValue(new Error('down'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const user = userEvent.setup();
+    render(<Contact />);
+
+    await fillAndSubmit(user);
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent(copy.form.failed);
+    expect(alert.querySelector('a').getAttribute('href')).toMatch(/^mailto:/);
+    error.mockRestore();
+  });
+
+  it('takes its labels and links copy from portfolioContent.json', () => {
+    render(<Contact />);
+    const links = screen.getByRole('navigation', { name: 'Contact links' });
+    expect([...links.querySelectorAll('a')].map((a) => a.textContent.trim())).toEqual(
+      Object.values(copy.links)
+    );
+    for (const label of Object.values(copy.form.fields)) {
+      expect(screen.getByLabelText(label)).toBeInTheDocument();
+    }
+  });
+
   it('"Relaunch from Earth" scrolls back to home', async () => {
     const user = userEvent.setup();
     render(<Contact />);
@@ -63,7 +97,7 @@ describe('Contact', () => {
     const ok = { name: 'A', email: 'a@b.co', subject: 'S', message: 'M' };
     expect(validate(ok)).toBeNull();
     expect(validate({ ...ok, subject: '  ' })).toMatch(/required/);
-    expect(validate({ ...ok, email: 'nope' })).toMatch(/valid email/);
+    expect(validate({ ...ok, email: 'nope' })).toBe(copy.form.errors.invalidEmail);
   });
 
   it('builds an encoded mailto link', () => {

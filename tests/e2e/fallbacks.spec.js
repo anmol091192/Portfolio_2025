@@ -35,7 +35,7 @@ test('clicks and focus reach the DOM above the canvas', async ({ page }) => {
     return el.tagName !== 'CANVAS' && !el.closest('.journey-canvas');
   });
   expect(top).toBe(true);
-  const button = page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'PROJECTS' });
+  const button = page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'Projects', exact: true });
   await button.click();
   await expect(button).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
   await page.getByRole('button', { name: 'Next image' }).first().focus();

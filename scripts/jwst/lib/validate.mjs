@@ -1,3 +1,5 @@
+import { isTodo } from '../../../src/utils/isTodo.js';
+
 /**
  * Everything wrong with a gallery, as readable strings ([] = valid). One
  * set of rules for the data-integrity test (src/data) and the monthly
@@ -20,6 +22,7 @@ export const galleryProblems = (gallery, { exists }) => {
       if (!exists(src)) problems.push(`${img.id}: file ${src} is missing`);
     }
     if (!img.credit) problems.push(`${img.id}: no credit`);
+    else if (isTodo(img.credit)) problems.push(`${img.id}: credit is still a TODO`);
     if (!/^https:\/\//.test(img.sourceUrl ?? '')) problems.push(`${img.id}: sourceUrl must be https`);
   }
   return problems;

@@ -91,7 +91,8 @@ export const JourneyProgressProvider = ({
     const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
     if (main) resize?.observe(main);
     window.addEventListener('resize', measure);
-    document.fonts?.ready.then(measure).catch(() => {});
+    // fonts.ready doesn't reject; if measure throws, let it surface (rule 10).
+    document.fonts?.ready.then(measure);
 
     // The Now passing arrows swap a stop's photo without scrolling.
     const photos = new MutationObserver(() => invalidate());

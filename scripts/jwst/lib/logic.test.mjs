@@ -158,4 +158,16 @@ describe('galleryProblems', () => {
       'a: sourceUrl must be https',
     ]);
   });
+
+  it('rejects a credit that is still a TODO placeholder (Phase 9: hard failure)', () => {
+    const problems = galleryProblems(
+      {
+        slots: {},
+        pinned: [],
+        images: [{ id: 'b', src: '/y.webp', credit: ' todo: confirm', sourceUrl: 'https://x' }],
+      },
+      { exists: () => true }
+    );
+    expect(problems).toEqual(['b: credit is still a TODO']);
+  });
 });
