@@ -1,114 +1,75 @@
-import { useState, useRef } from 'react';
-import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
-import ExperienceCard from '../../components/ExperienceCard/ExperienceCard';
-import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData, getSectionImage } from '../../data/usePortfolioData';
-import useLazyBackground from '../../hooks/useLazyBackground';
-import useScrollProgress from '../../hooks/useScrollProgress';
+import { getSectionData } from '../../data/usePortfolioData';
+import { stageEyebrow } from '../../journey/flightPlan';
+import StageSection from '../../components/Stage/Stage';
+import NowPassingCard from '../../components/NowPassingCard/NowPassingCard';
+import useGalleryCursor from '../../hooks/useGalleryCursor';
+
+export const isCurrentRole = (role) => /present/i.test(role.duration || '');
+
+/**
+ * Timeline of roles. The current role is highlighted with its first two
+ * achievements; earlier roles show one line. Every role keeps its full list
+ * behind a native disclosure, so nothing from the resume is lost.
+ */
+const Role = ({ role }) => {
+  const current = isCurrentRole(role);
+  const preview = role.achievements.slice(0, current ? 2 : 1);
+  const rest = role.achievements.slice(preview.length);
+  return (
+    <li className={`card glass ${current ? 'card--featured' : ''}`} data-current={current || undefined}>
+      <div className="card__meta mono">
+        <span>{role.duration}</span>
+        <span>{role.location}</span>
+      </div>
+      <h3 className="card__title">
+        {role.position} · {role.company}
+      </h3>
+      {current ? (
+        <ul className="card__list">
+          {preview.map((a) => (
+            <li key={a}>{a}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="card__text">{preview[0]}</p>
+      )}
+      {rest.length > 0 && (
+        <details className="disclosure">
+          <summary>
+            {rest.length} more achievement{rest.length > 1 ? 's' : ''}
+            <span className="sr-only"> at {role.company}</span>
+          </summary>
+          <ul className="card__list">
+            {rest.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </li>
+  );
+};
 
 const Experience = () => {
-  const [showOverlay, setShowOverlay] = useState(false);
-  const sectionRef = useRef(null);
-  const handleInfoClick = () => setShowOverlay(true);
-  const handleClose = () => setShowOverlay(false);
-
-  // Get experience data from centralized JSON
-  const experienceData = getSectionData('experience');
-  const image = getSectionImage('experience');
-
-  const scrollY = useScrollProgress(sectionRef);
-
-  const bgLoaded = useLazyBackground(sectionRef, image.src);
-
-  const sectionStyle = {
-    ...(bgLoaded ? { backgroundImage: `url('${image.src}')` } : {}),
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat'
-  };
-
-  // Get experiences from centralized data
-  const experiences = experienceData.experiences || [];
+  const experience = getSectionData('experience');
+  const gallery = useGalleryCursor(experience.imageSlot);
 
   return (
-    <section 
-      ref={sectionRef}
-      id="experience" 
-      className="experience-section relative min-h-screen flex flex-col justify-center items-center text-white py-16 sm:py-20 px-4 sm:px-6 lg:px-12 w-full" 
-      style={sectionStyle}
+    <StageSection
+      id="experience"
+      image={gallery.image}
+      aside={<NowPassingCard images={gallery.images} index={gallery.index} onPrev={gallery.prev} onNext={gallery.next} />}
     >
-      {/* Background Overlay */}
-      <div className="absolute inset-0 bg-black/45 z-0"></div>
-      
-      {/* Info Button */}
-      <button 
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-2 sm:p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group" 
-        onClick={handleInfoClick}
-        aria-label="Learn more about this background image"
-        style={{
-          transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
-        }}
-      >
-        <TelescopeIcon className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" />
-      </button>
-      
-      {/* Content Container */}
-      <div 
-        className="relative z-10 max-w-7xl mx-auto w-full"
-        style={{
-          transform: `translateY(${scrollY * 0.5}px)` // Content moves faster than background
-        }}
-      >
-        {/* Section Header */}
-        <div className="text-center mb-12 sm:mb-16">
-          <h2 className="font-display text-display-xl mx-auto mb-4 sm:mb-6 text-space-blue-100">
-            {experienceData.title}
-          </h2>
-          <div className="w-20 sm:w-24 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-6 sm:mb-8 rounded-full"></div>
-        </div>
-        
-        {/* Experience Timeline - Single Column */}
-        <div className="relative max-w-3xl mx-auto">
-          {/* Vertical accent line */}
-          <div className="absolute left-4 sm:left-5 top-2 bottom-2 w-px bg-gradient-to-b from-space-blue-400/50 via-space-blue-400/50 to-transparent" aria-hidden="true"></div>
-
-          <div className="flex flex-col gap-8 sm:gap-10">
-            {experiences.map((exp, index) => (
-              <div
-                key={index}
-                className="relative animate-fade-in-up pl-12 sm:pl-14"
-                style={{
-                  animationDelay: `${index * 0.2}s`,
-                  animationFillMode: 'both'
-                }}
-              >
-                {/* Timeline marker */}
-                <div className="absolute left-0 top-4 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 flex items-center justify-center shadow-lg shadow-space-blue-500/30">
-                  <span className="text-white text-xs sm:text-sm font-bold">{index + 1}</span>
-                </div>
-
-                <ExperienceCard
-                  company={exp.company}
-                  position={exp.position}
-                  location={exp.location}
-                  duration={exp.duration}
-                  achievements={exp.achievements}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      
-      {/* Overlay Component */}
-      {showOverlay && (
-        <ImageInfoOverlay
-          title={image.title}
-          description={image.caption}
-          onClose={handleClose}
-        />
-      )}
-    </section>
+      <p className="eyebrow">{stageEyebrow('experience')}</p>
+      <h2 className="stage__title" id="experience-title">
+        {experience.headline}
+      </h2>
+      <ol className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {experience.experiences.map((role) => (
+          <Role key={`${role.company}-${role.duration}`} role={role} />
+        ))}
+      </ol>
+    </StageSection>
   );
 };
 

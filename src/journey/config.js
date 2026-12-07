@@ -3,6 +3,9 @@
  * piece reads this; `id`s must match SECTION_ORDER (a data-integrity test
  * enforces it).
  *
+ * - label: rail label (shown uppercase); name: the section's plain name
+ *   (flight plan, mobile bar, accessible names); sceneName: what a stop
+ *   without a JWST image flies past.
  * - scene: which 3D layer is active for the stop.
  * - accent: UI accent; the ending (black hole onwards) turns gold.
  * - imageSlot: gallery slot whose image backs the stop (JWST stops only).
@@ -17,15 +20,20 @@
 export const JOURNEY = [
   {
     id: 'home',
+    name: 'Earth',
+    sceneName: 'THE LAUNCH PAD',
     label: 'EARTH',
     scene: 'earth',
     accent: 'blue',
     weight: 2,
     rocket: { x: 0.74, y: 0.62, h: 0.38, roll: 0 },
     mobile: { x: 0.5, y: 0.16, h: 0.22, roll: 0 },
+    // Upper screen of Home: where the rocket is by the end of lift-off.
+    liftoff: { x: 0.36, y: 0.46, h: 0.4, roll: 0 },
   },
   {
     id: 'about',
+    name: 'About',
     label: 'ABOUT',
     scene: 'jwst',
     accent: 'blue',
@@ -36,6 +44,7 @@ export const JOURNEY = [
   },
   {
     id: 'experience',
+    name: 'Experience',
     label: 'EXPERIENCE',
     scene: 'jwst',
     accent: 'blue',
@@ -46,6 +55,7 @@ export const JOURNEY = [
   },
   {
     id: 'projects',
+    name: 'Projects',
     label: 'PROJECTS',
     scene: 'jwst',
     accent: 'blue',
@@ -56,6 +66,7 @@ export const JOURNEY = [
   },
   {
     id: 'apps',
+    name: 'Live Apps',
     label: 'LIVE APPS',
     scene: 'jwst',
     accent: 'blue',
@@ -66,15 +77,19 @@ export const JOURNEY = [
   },
   {
     id: 'certificates',
+    name: 'Certificates',
+    sceneName: 'EVENT HORIZON',
     label: 'CERTIFICATES',
     scene: 'blackhole',
     accent: 'gold',
     weight: 1,
-    rocket: { x: 0.5, y: 0.3, h: 0.18, roll: -112 },
+    rocket: { x: 0.3, y: 0.34, h: 0.18, roll: -112 },
     mobile: { x: 0.5, y: 0.14, h: 0.14, roll: -112 },
   },
   {
     id: 'contact',
+    name: 'Contact',
+    sceneName: 'THE SINGULARITY',
     label: 'SINGULARITY',
     scene: 'singularity',
     accent: 'gold',

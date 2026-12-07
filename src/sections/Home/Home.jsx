@@ -1,77 +1,107 @@
-// File: src/sections/Home/Home.js
-import { useState, useRef } from 'react';
-import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
-import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData, getSectionImage } from '../../data/usePortfolioData';
-import useScrollProgress from '../../hooks/useScrollProgress';
+import { getPersonalInfo, getSectionData } from '../../data/usePortfolioData';
+import { getStop } from '../../journey/selectors';
+import { flightPlan, stageEyebrow } from '../../journey/flightPlan';
+import { StageRocket } from '../../components/Stage/Stage';
+import TelemetryHud from '../../components/TelemetryHud/TelemetryHud';
+import { scrollToSection } from '../../utils/scrollToSection';
 
+/** Static launch-pad scenery: dusk sky, stars, glow, tower and ground. */
+const PadScenery = () => (
+  <div className="stage__backdrop scene--pad" aria-hidden="true" data-backdrop="earth">
+    <div className="scene-stars" />
+    <div className="scene__glow" />
+    <svg className="scene__tower" viewBox="0 0 30 360" preserveAspectRatio="xMidYMax meet">
+      <path d="M3 0V360M27 0V360M3 0L27 36L3 72L27 108L3 144L27 180L3 216L27 252L3 288L27 324L3 360" stroke="#1e2a40" strokeWidth="3" fill="none" />
+    </svg>
+    <svg className="scene__ground" viewBox="0 0 1280 120" preserveAspectRatio="none">
+      <path d="M0 22Q640 -6 1280 22V120H0Z" fill="#05080f" />
+    </svg>
+  </div>
+);
+
+const LiftoffScenery = () => (
+  <div className="stage__backdrop scene--liftoff" aria-hidden="true" data-backdrop="earth">
+    <div className="scene-stars" />
+    <div className="scene__smoke" style={{ left: '26%', bottom: '-6%', width: '16%', aspectRatio: 1 }} />
+    <div className="scene__smoke" style={{ left: '34%', bottom: '-10%', width: '18%', aspectRatio: 1 }} />
+    <svg className="scene__ground" viewBox="0 0 1280 60" preserveAspectRatio="none" style={{ height: 60 }}>
+      <path d="M0 30Q640 0 1280 30V60H0Z" fill="#05080f" />
+    </svg>
+  </div>
+);
+
+/**
+ * Home is two screens. In the DOM (top to bottom) the lift-off screen comes
+ * first and the launch pad last, because the visitor starts at the bottom
+ * and scrolls up. The pad carries data-landing, so the initial load, the
+ * rail's EARTH stop and "Relaunch from Earth" all land on it.
+ */
 const Home = () => {
-  const [showOverlay, setShowOverlay] = useState(false);
-  const sectionRef = useRef(null);
-  const homeData = getSectionData('home');
-  const image = getSectionImage('home');
-
-  const handleInfoClick = () => setShowOverlay(true);
-  const handleClose = () => setShowOverlay(false);
-
-  const scrollY = useScrollProgress(sectionRef);
-
-  const sectionStyle = {
-    backgroundImage: `url('${image.src}')`,
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat'
-  };
+  const home = getSectionData('home');
+  const personal = getPersonalInfo();
+  const stop = getStop('home');
+  const plan = flightPlan();
 
   return (
-    <section 
-      ref={sectionRef}
-      id="home" 
-      className="relative min-h-screen flex flex-col items-center justify-center text-white px-4 sm:px-6 lg:px-12 w-full" 
-      style={sectionStyle}
-    >
-      {/* Background Overlay */}
-      <div className="absolute inset-0 bg-black/45 z-0"></div>
-      
-      {/* Info Button - moves with content */}
-      <button 
-        className="absolute top-6 right-6 z-20 p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group" 
-        onClick={handleInfoClick}
-        aria-label="Learn more about this background image"
-        style={{
-          transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
-        }}
-      >
-        <TelescopeIcon className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
-      </button>
-
-      {/* Content - moves faster than background */}
-      <div 
-        className="relative z-10 flex flex-col items-center justify-center h-full px-4 sm:px-6 lg:px-12"
-        style={{
-          transform: `translateY(${scrollY * 0.5}px)` // Content moves faster than background
-        }}
-      >
-        <h1 className="font-display text-display-2xl text-center mb-4 sm:mb-6 text-transparent bg-clip-text bg-gradient-to-r from-space-blue-200 via-white to-cosmic-purple-200">
-          {homeData.title}
-        </h1>
-        <div className="w-24 sm:w-32 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-6 sm:mb-8 rounded-full"></div>
-          <h2 className="text-lg sm:text-xl md:text-2xl lg:text-3xl mb-6 sm:mb-8 font-light text-gray-300 text-center animate-fade-in-up px-4" style={{ animationDelay: '0.2s', animationFillMode: 'both' }}>
-            {homeData.subtitle}
+    <section id="home" className="stage--home" data-scene="earth" data-accent="blue" aria-labelledby="home-title">
+      <div id="liftoff" className="home__screen">
+        <LiftoffScenery />
+        <StageRocket anchor={stop.liftoff} mobile={stop.mobile} flame="liftoff" />
+        <TelemetryHud />
+        <div className="home__liftoff-panel">
+          <p className="eyebrow">{stageEyebrow('home')}</p>
+          <h2 className="stage__title" id="flight-plan-title">
+            {home.flightPlan.title}
           </h2>
-          <p className="text-base sm:text-lg lg:text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed text-center animate-fade-in-up px-4" style={{ animationDelay: '0.4s', animationFillMode: 'both' }}>
-            {homeData.tagLine}
-          </p>
+          <p className="stage__body">{home.flightPlan.intro}</p>
+          <ol className="flight-plan" aria-labelledby="flight-plan-title">
+            {plan.map((s) => (
+              <li key={s.id}>
+                <span>
+                  {s.number} · {s.name}
+                </span>
+                <span className="flight-plan__dest mono" data-accent={s.accent}>
+                  {s.destination}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
 
-      {/* Overlay Component */}
-      {showOverlay && (
-        <ImageInfoOverlay
-          title={image.title}
-          description={image.caption}
-          onClose={handleClose}
-        />
-      )}
+      <div id="launch-pad" className="home__screen" data-landing>
+        <PadScenery />
+        <StageRocket anchor={stop.rocket} mobile={stop.mobile} flame="idle" />
+        <p className="home__commander mono" aria-hidden="true">
+          {home.commander[0].toUpperCase()}
+          <br />
+          <strong>{home.commander[1].toUpperCase()}</strong>
+        </p>
+        <div className="home__pad-panel">
+          <p className="eyebrow">{home.eyebrow}</p>
+          <h1 className="home__name" id="home-title">
+            {home.title}
+          </h1>
+          <p className="home__title">{personal.title}</p>
+          <p className="home__tagline">{home.tagLine}</p>
+          <ul className="metric-grid" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            {home.highlights.map((h) => (
+              <li key={h.value} className="metric glass">
+                <div className="metric__value">{h.value}</div>
+                <div className="metric__label">{h.label}</div>
+              </li>
+            ))}
+          </ul>
+          <div className="home__actions">
+            <button type="button" className="btn btn--primary" onClick={() => scrollToSection('liftoff')}>
+              {home.ctaIgnite} <span aria-hidden="true">↑</span>
+            </button>
+            <a className="btn btn--ghost" href={personal.resume} download>
+              {home.ctaResume}
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

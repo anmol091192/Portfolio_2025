@@ -3,15 +3,17 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@emailjs/browser', () => ({ default: { send: vi.fn() } }));
+vi.mock('../../utils/scrollToSection', () => ({ scrollToSection: vi.fn() }));
 
 import emailjs from '@emailjs/browser';
-import Contact, { buildMailto } from './Contact';
+import { scrollToSection } from '../../utils/scrollToSection';
+import Contact, { buildMailto, validate } from './Contact';
 
 async function fillAndSubmit(user) {
-  await user.type(screen.getByLabelText('Your Name'), 'Ada');
-  await user.type(screen.getByLabelText('Your Email'), 'ada@example.com');
+  await user.type(screen.getByLabelText('Name'), 'Ada');
+  await user.type(screen.getByLabelText('Email'), 'ada@example.com');
   await user.type(screen.getByLabelText('Subject'), 'Hello');
-  await user.type(screen.getByLabelText('Your Message'), 'Hi there');
+  await user.type(screen.getByLabelText('Message'), 'Hi there');
   await user.click(screen.getByRole('button', { name: /send message/i }));
 }
 
@@ -48,6 +50,20 @@ describe('Contact', () => {
 
     expect(emailjs.send).toHaveBeenCalledWith('svc', 'tpl', expect.objectContaining({ from_name: 'Ada' }), 'pub');
     expect(await screen.findByRole('status')).toBeInTheDocument();
+  });
+
+  it('"Relaunch from Earth" scrolls back to home', async () => {
+    const user = userEvent.setup();
+    render(<Contact />);
+    await user.click(screen.getByRole('button', { name: /Relaunch from Earth/ }));
+    expect(scrollToSection).toHaveBeenCalledWith('home');
+  });
+
+  it('validates required fields and the email format', () => {
+    const ok = { name: 'A', email: 'a@b.co', subject: 'S', message: 'M' };
+    expect(validate(ok)).toBeNull();
+    expect(validate({ ...ok, subject: '  ' })).toMatch(/required/);
+    expect(validate({ ...ok, email: 'nope' })).toMatch(/valid email/);
   });
 
   it('builds an encoded mailto link', () => {

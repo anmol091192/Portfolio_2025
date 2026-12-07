@@ -1,5 +1,5 @@
 import portfolioData from './portfolioContent.json';
-import { getGalleryImage, getSlotImage } from '../journey/selectors';
+import { getSlotImage } from '../journey/selectors';
 
 /**
  * Custom hook to get portfolio content data
@@ -19,16 +19,14 @@ export const getSectionData = (section) => {
 };
 
 /**
- * The gallery image behind a section: its journey slot if it has one,
- * otherwise (until Phase 2 replaces those backdrops with rendered scenes)
- * its `legacyImage`. Returns {} when nothing resolves.
+ * The gallery image behind a section's journey slot, or {} for sections
+ * whose scenery is rendered (home, certificates, contact).
  * @param {string} section - Section name
  * @returns {Object} Gallery image entry ({ src, title, caption, credit, ... })
  */
 export const getSectionImage = (section) => {
-  const data = getSectionData(section);
-  const image = data.imageSlot ? getSlotImage(data.imageSlot) : getGalleryImage(data.legacyImage);
-  return image || {};
+  const { imageSlot } = getSectionData(section);
+  return (imageSlot && getSlotImage(imageSlot)) || {};
 };
 
 /**
@@ -37,14 +35,6 @@ export const getSectionImage = (section) => {
  */
 export const getPersonalInfo = () => {
   return portfolioData.personal || {};
-};
-
-/**
- * Get UI text and labels
- * @returns {Object} UI text configuration
- */
-export const getUIText = () => {
-  return portfolioData.ui || {};
 };
 
 /**

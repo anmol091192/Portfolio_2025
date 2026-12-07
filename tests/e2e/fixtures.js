@@ -1,4 +1,5 @@
 import { test as base, expect } from '@playwright/test';
+import { JOURNEY } from '../../src/journey/config.js';
 
 /**
  * Shared fixture: every test fails if the page logs a console error/warning
@@ -23,30 +24,43 @@ export const test = base.extend({
 
 export { expect };
 
-/** Narrative order of the sections currently in the DOM (Phase 0 baseline). */
-export const BASELINE_SECTIONS = ['home', 'about', 'experience', 'projects', 'certificates', 'contact'];
+/** Narrative order of the journey stops, straight from the app's config. */
+export const SECTIONS = JOURNEY.map((stop) => stop.id);
 
 export const VIEWPORTS = {
   desktop: { width: 1280, height: 800 },
   mobile: { width: 390, height: 844 },
 };
 
-/** Waits for the app's initial scroll-to-home to settle. */
+/** Document-relative top of the launch pad (where the visitor lands). */
+export const launchPadTop = (page) =>
+  page.evaluate(() => {
+    const el = document.querySelector('#home [data-landing]');
+    return Math.round(el.getBoundingClientRect().top + window.scrollY);
+  });
+
+/** Opens the site and waits for the initial landing on the launch pad. */
 export async function gotoHome(page) {
   await page.goto('/');
-  await page.waitForSelector('#home');
-  // "Lands on home" means the launch pad fills the screen. Under heavy
-  // parallel load the initial anchor can still drift by ~20px (logged in
-  // docs/product-review.md), so allow a small tolerance, then pin the
-  // position exactly so later assertions and screenshots are deterministic.
+  await page.waitForSelector('#home [data-landing]');
+  // Under heavy parallel load the initial anchor can still drift by ~20px
+  // (logged in docs/product-review.md), so allow a small tolerance, then pin
+  // the position exactly so later assertions and screenshots are stable.
   await page.waitForFunction(() => {
-    const home = document.getElementById('home');
-    return home && Math.abs(window.scrollY - home.offsetTop) < 32;
+    const el = document.querySelector('#home [data-landing]');
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    return Math.abs(window.scrollY - top) < 32;
   });
   await page.evaluate(() => {
-    const prev = document.documentElement.style.scrollBehavior;
-    document.documentElement.style.scrollBehavior = 'auto';
-    window.scrollTo(0, document.getElementById('home').offsetTop);
-    document.documentElement.style.scrollBehavior = prev;
+    const el = document.querySelector('#home [data-landing]');
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
   });
+}
+
+/** Jumps (no smooth scroll) so a section's top is at the top of the screen. */
+export async function jumpTo(page, id) {
+  await page.evaluate((sectionId) => {
+    const el = document.getElementById(sectionId);
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
+  }, id);
 }

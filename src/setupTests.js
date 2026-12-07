@@ -34,6 +34,7 @@ if (typeof window !== 'undefined') {
     };
   }
 
-  window.scrollTo = window.scrollTo || (() => {});
+  // jsdom defines scrollTo but only to log "Not implemented"; replace it.
+  window.scrollTo = () => {};
   Element.prototype.scrollIntoView = Element.prototype.scrollIntoView || (() => {});
 }

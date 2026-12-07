@@ -41,3 +41,32 @@ noticed during the build phases (plan §4 rule 8).
   each `sourceUrl` points at the exact file in `public/assets/images/background/`.
 - `navigation.sections` in `portfolioContent.json` was a second, unused copy
   of the section list; removed with its getter (one source of truth).
+
+### Phase 2
+
+- The Phase 0 email note is resolved: the form's address comes from
+  `personal.email` in `portfolioContent.json` (`buildMailto` / EmailJS `to_email`).
+- The `AltitudeGauge` overlap is resolved: the rail sits in its own band
+  (bottom on desktop, top bar on phones), with a fade so long sections never
+  run text under the stop labels.
+- The certificates rocket anchor was moved left (`x 0.5 → 0.3`) after the
+  first desktop baseline showed it crossing the featured card's header.
+- `index.html` preloaded the old Pillars hero image, which the new launch pad
+  doesn't show. WebKit warned about it; removed.
+- **Visual threshold is loose:** `maxDiffPixelRatio: 0.01` means changes to
+  under ~10k pixels (e.g. the rail fade) pass without updating baselines.
+  `--update-snapshots` also skips them; use `--update-snapshots=all` when
+  regenerating. Consider tightening to `0.002` once the 3D layer is stable.
+- **Lighthouse (local, preview build):** accessibility 100 / best practices
+  100 / SEO 100 on mobile and desktop; performance 99 desktop, **85 mobile**.
+  Revisit in Phase 8 (likely the Instrument Serif and JetBrains Mono font files
+  and the first JWST image).
+- On mobile the launch pad's buttons fall below the first screen (390×844);
+  the highlights stack as three full-width cards. Product review: consider a
+  horizontal scroller or two-up highlights on phones.
+- Apps screenshots don't exist yet, so both cards show the styled placeholder.
+  `scripts/capture-app-screenshots.mjs` is written but has **not** been run
+  (it visits the live sites). Owner: run it, or drop your own WebP files at
+  `public/assets/images/apps/{steadfast,hirevo}.webp`.
+- The apps still have `TODO` fields (status, tech stack, highlights); the UI
+  hides them, and data-integrity lists them as a warning.

@@ -12,9 +12,13 @@ describe('App', () => {
     expect(ids.reverse()).toEqual(RENDERED_SECTIONS);
   });
 
-  it('renders every journey stop except the ones still being built', () => {
-    // Phase 2 adds the Apps section; from then on this list must be empty.
-    expect(SECTION_ORDER.filter((id) => !RENDERED_SECTIONS.includes(id))).toEqual(['apps']);
+  it('renders every journey stop, in SECTION_ORDER', () => {
+    expect(RENDERED_SECTIONS).toEqual(SECTION_ORDER);
+  });
+
+  it('replaces the altitude gauge with the mission rail', () => {
+    const { getByRole } = render(<App />);
+    expect(getByRole('navigation', { name: 'Journey' })).toBeInTheDocument();
   });
 
   it('has a skip link to the main content', () => {

@@ -5,13 +5,13 @@
     "email": "anmolk0992@gmail.com",
     "linkedin": "https://linkedin.com/in/anmol09k",
     "github": "https://github.com/anmol091192",
-    "profileImage": "/assets/images/profile-image.webp"
+    "profileImage": "/assets/images/profile-image.webp",
+    "resume": "/assets/resume/Anmol-Khandekar-Resume.pdf"
   },
   "home": {
     "title": "Anmol Khandekar",
     "subtitle": "Technical Lead · Explorer of the Digital Unknown",
     "tagLine": "Inventing new realities through curiosity, code, and cosmic inspiration.",
-    "legacyImage": "pillars-of-creation",
     "highlights": [
       {
         "value": "7+ yrs",
@@ -28,8 +28,15 @@
     ],
     "flightPlan": {
       "title": "Flight plan",
-      "intro": "Seven stops from the launch pad to the Singularity. Scroll up to fly."
-    }
+      "intro": "Six stops from Earth to the beginning of time. Each one is a part of my story, flown past real James Webb Space Telescope images and, at the end, a black hole."
+    },
+    "eyebrow": "AK-01 · Crew of one · T–00:00:10",
+    "ctaIgnite": "Scroll to ignite",
+    "ctaResume": "Download resume",
+    "commander": [
+      "Commander",
+      "A. Khandekar"
+    ]
   },
   "about": {
     "title": "About Me",
@@ -78,7 +85,22 @@
       "Redis"
     ],
     "imageSlot": "about",
-    "headline": "About Me"
+    "headline": "About Me",
+    "summary": "Deep expertise in Agentic AI, RAG, Azure AI Foundry and AWS. I lead technical design reviews, mentor engineers, and build reusable AI platform capabilities that help teams ship.",
+    "metrics": [
+      {
+        "value": "50%+",
+        "label": "lower LLM inference latency"
+      },
+      {
+        "value": "60%",
+        "label": "faster discovery search"
+      },
+      {
+        "value": "2d → 15m",
+        "label": "infrastructure deployment time"
+      }
+    ]
   },
   "experience": {
     "title": "Experience",
@@ -282,7 +304,8 @@
           "TODO"
         ]
       }
-    ]
+    ],
+    "launchLabel": "Launch"
   },
   "certificates": {
     "title": "Certificates",
@@ -297,7 +320,6 @@
         "issuer": "Purdue University Online & Simplilearn",
         "issueDate": "2025-07-29",
         "expiryDate": null,
-        "credentialId": "156461861",
         "credentialUrl": "https://success.simplilearn.com/8c67c4dd-9279-447d-b333-bc2ccce6e197#acc.yL9dPYts",
         "skills": [
           "Python Programming",
@@ -315,14 +337,14 @@
         ],
         "description": "Comprehensive program covering cutting-edge generative AI concepts including prompt engineering, large language models, attention mechanisms, and LLM fine-tuning. Mastered in-demand tools for building intelligent systems and AI applications.",
         "verified": true,
-        "certificatePdf": "/assets/certificates/Purdue_CourseCompletion_Certificate.pdf"
+        "certificatePdf": "/assets/certificates/Purdue_CourseCompletion_Certificate.pdf",
+        "featured": true
       },
       {
         "name": "Building Large Language Models",
         "issuer": "Purdue University Online & Simplilearn",
         "issueDate": "2025-07-29",
         "expiryDate": null,
-        "credentialId": "PU-LLM-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
           "Large Language Models",
@@ -339,14 +361,14 @@
         ],
         "description": "Advanced course focused on building and training large language models from scratch. Covered architectural design, training methodologies, optimization techniques, and deployment strategies for enterprise-scale LLM applications.",
         "verified": true,
-        "certificatePdf": "/assets/certificates/Purdue_BuildingLLM_certificate.pdf"
+        "certificatePdf": "/assets/certificates/Purdue_BuildingLLM_certificate.pdf",
+        "featured": false
       },
       {
         "name": "GenAI Capstone Project",
         "issuer": "Purdue University Online & Simplilearn",
         "issueDate": "2025-07-29",
         "expiryDate": null,
-        "credentialId": "PU-CAPSTONE-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
           "End-to-End AI Development",
@@ -363,14 +385,14 @@
         ],
         "description": "Culminating capstone project demonstrating practical application of generative AI concepts through a comprehensive real-world solution. Integrated multiple AI technologies to solve complex business challenges with measurable impact.",
         "verified": true,
-        "certificatePdf": "/assets/certificates/Purdue_Capstone_Certificate.pdf"
+        "certificatePdf": "/assets/certificates/Purdue_Capstone_Certificate.pdf",
+        "featured": false
       },
       {
         "name": "AI Models and Architecture",
         "issuer": "Purdue University Online & Simplilearn",
         "issueDate": "2025-07-29",
         "expiryDate": null,
-        "credentialId": "PU-MODELS-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
           "AI Model Architecture",
@@ -385,14 +407,14 @@
         ],
         "description": "Comprehensive study of AI model architectures covering design principles, performance optimization, and scalability considerations. Explored various architectural patterns and their applications in real-world AI systems.",
         "verified": true,
-        "certificatePdf": "/assets/certificates/Purdue_ModelAndArchitecture_Certificate.pdf"
+        "certificatePdf": "/assets/certificates/Purdue_ModelAndArchitecture_Certificate.pdf",
+        "featured": false
       },
       {
         "name": "Python Programming Basics",
         "issuer": "Purdue University Online & Simplilearn",
         "issueDate": "2025-07-29",
         "expiryDate": null,
-        "credentialId": "PU-PYTHON-2025",
         "credentialUrl": "https://success.simplilearn.com/profile/anmolkhandekar321974/wallet",
         "skills": [
           "Python Programming",
@@ -405,82 +427,26 @@
         ],
         "description": "Foundational course covering Python programming fundamentals, data structures, OOP concepts, and essential libraries for AI/ML development as part of the Applied Generative AI Specialization.",
         "verified": true,
-        "certificatePdf": "/assets/certificates/Purdue_PythonBasics_Certificate.pdf"
+        "certificatePdf": "/assets/certificates/Purdue_PythonBasics_Certificate.pdf",
+        "featured": false
       }
     ],
-    "legacyImage": "ngc-4254",
-    "headline": "Pulled in by learning"
+    "headline": "Pulled in by learning",
+    "sceneCaption": {
+      "eyebrow": "Rendered live — not a JWST image",
+      "title": "A spinning black hole",
+      "text": "Gravity bends light from the far side of the disk up and over the shadow, so you see the ring top and bottom at once."
+    }
   },
   "contact": {
     "title": "Let's Connect",
     "subtitle": "Ready to collaborate or discuss opportunities? I'd love to hear from you!",
-    "socialLinks": {
-      "linkedin": "https://linkedin.com/in/anmol09k",
-      "github": "https://github.com/anmol091192"
+    "headline": "Where it all begins",
+    "form": {
+      "title": "Send Me a Message",
+      "submitButton": "Send Message",
+      "successMessage": "Thank you for your message! I'll get back to you soon."
     },
-    "sections": {
-      "email": {
-        "title": "Email",
-        "icon": "email"
-      },
-      "resume": {
-        "title": "Resume",
-        "buttonText": "Download Resume",
-        "icon": "download"
-      },
-      "social": {
-        "title": "Connect",
-        "links": [
-          {
-            "name": "LinkedIn",
-            "url": "https://linkedin.com/in/anmol09k",
-            "color": "blue"
-          },
-          {
-            "name": "GitHub",
-            "url": "https://github.com/anmol091192",
-            "color": "gray"
-          }
-        ]
-      },
-      "form": {
-        "title": "Send Me a Message",
-        "fields": {
-          "name": "Your Name",
-          "email": "Your Email",
-          "subject": "Subject",
-          "message": "Your message...",
-          "rating": "Rate your experience (optional)",
-          "review": "Share your thoughts about working with me (optional)"
-        },
-        "submitButton": "Send Message",
-        "successMessage": "Thank you for your message! I'll get back to you soon."
-      }
-    },
-    "legacyImage": "ring-nebula",
-    "headline": "Where it all begins"
-  },
-  "ui": {
-    "buttons": {
-      "showMore": "Show More",
-      "showLess": "Show Less",
-      "viewDemo": "View Demo",
-      "viewCode": "View Code",
-      "viewCredential": "View Credential"
-    },
-    "labels": {
-      "skills": "Skills",
-      "technologies": "Technologies",
-      "issued": "Issued",
-      "expires": "Expires",
-      "active": "Active",
-      "expired": "Expired",
-      "verified": "Verified",
-      "totalCerts": "Total Certs"
-    },
-    "placeholders": {
-      "searchProjects": "Search projects...",
-      "filterByTech": "Filter by technology..."
-    }
+    "relaunch": "Relaunch from Earth"
   }
 }

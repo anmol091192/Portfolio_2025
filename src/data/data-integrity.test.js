@@ -73,11 +73,6 @@ describe('gallery', () => {
     for (const slot of used) expect(Object.keys(gallery.slots), slot).toContain(slot);
   });
 
-  it('resolves every legacyImage id in the content', () => {
-    for (const [name, section] of Object.entries(content)) {
-      if (section?.legacyImage) expect(imageIds, name).toContain(section.legacyImage);
-    }
-  });
 
   it('has a file on disk for every image src and srcMobile', () => {
     for (const img of gallery.images) {

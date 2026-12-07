@@ -1,0 +1,95 @@
+import RocketSvg from '../RocketSvg/RocketSvg';
+import { getStop } from '../../journey/selectors';
+import { getPersonalInfo } from '../../data/usePortfolioData';
+
+/**
+ * Layout primitives every stop shares (plan §2): a full-viewport stage with
+ * its scenery behind a legibility scrim, the rocket zone on the left and the
+ * content panel on the right. The DOM scenery and rocket are the static
+ * journey; once the WebGL canvas takes over (Phase 3) CSS hides them via
+ * html[data-webgl="on"], so this layout is also the permanent fallback.
+ */
+
+/** Static scenery for a stop: a JWST photo or a CSS-drawn scene. */
+export const Backdrop = ({ scene, image, eager = false }) => (
+  <div className="stage__backdrop" aria-hidden="true" data-backdrop={scene}>
+    {scene === 'jwst' && image?.src && (
+      <img
+        className="stage__img"
+        src={image.src}
+        alt=""
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        style={{ objectPosition: `${(image.focal?.x ?? 0.5) * 100}% ${(image.focal?.y ?? 0.5) * 100}%` }}
+      />
+    )}
+    {scene === 'blackhole' && (
+      <div className="scene--blackhole" style={{ position: 'absolute', inset: 0 }}>
+        <div className="scene-stars" />
+        <div className="blackhole">
+          <div className="blackhole__halo" />
+          <div className="blackhole__disk" />
+          <div className="blackhole__shadow" />
+          <div className="blackhole__band" />
+        </div>
+      </div>
+    )}
+    {scene === 'singularity' && (
+      <div className="scene--singularity" style={{ position: 'absolute', inset: 0 }}>
+        <div className="singularity__rays" />
+        <div className="singularity__core" />
+      </div>
+    )}
+  </div>
+);
+
+/**
+ * The static rocket at a stop's anchor. Desktop uses JOURNEY[stop].rocket,
+ * narrower screens the `mobile` anchor (via CSS custom properties, so the
+ * switch needs no JS and is right on first paint).
+ */
+export const StageRocket = ({ anchor, mobile, flame = 'deep' }) => {
+  const { profileImage } = getPersonalInfo();
+  const m = mobile || anchor;
+  return (
+    <div
+      className="stage__rocket"
+      data-rocket
+      style={{
+        '--x': anchor.x,
+        '--y': anchor.y,
+        '--h': anchor.h,
+        '--roll': `${anchor.roll}deg`,
+        '--mh': m.h,
+        '--mroll': `${m.roll}deg`,
+      }}
+    >
+      <RocketSvg flame={flame} photo={profileImage} />
+    </div>
+  );
+};
+
+/**
+ * One stop of the journey. `aside` is the bottom-left caption card
+ * (Now passing / rendered-scene note).
+ */
+export const StageSection = ({ id, image, flame, aside, children, labelledBy }) => {
+  const stop = getStop(id);
+  return (
+    <section
+      id={id}
+      className="stage"
+      data-scene={stop.scene}
+      data-accent={stop.accent}
+      aria-labelledby={labelledBy || `${id}-title`}
+    >
+      <Backdrop scene={stop.scene} image={image} />
+      <div className="stage__scrim" aria-hidden="true" />
+      <StageRocket anchor={stop.rocket} mobile={stop.mobile} flame={flame} />
+      <div className="stage__panel">{children}</div>
+      {aside && <div className="stage__aside">{aside}</div>}
+    </section>
+  );
+};
+
+export default StageSection;

@@ -1,288 +1,81 @@
-import React, { useState, useRef } from 'react';
-import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
-import CertificationCard from '../../components/CertificationCard/CertificationCard';
-import TelescopeIcon from '../../components/icons/TelescopeIcon';
-import { getSectionData, getSectionImage, getCertificateStats } from '../../data/usePortfolioData';
-import useLazyBackground from '../../hooks/useLazyBackground';
-import useScrollProgress from '../../hooks/useScrollProgress';
+import { getSectionData } from '../../data/usePortfolioData';
+import { stageEyebrow } from '../../journey/flightPlan';
+import StageSection from '../../components/Stage/Stage';
 
-const Certifications = () => {
-  const [showOverlay, setShowOverlay] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [touchStart, setTouchStart] = useState(null);
-  const [touchEnd, setTouchEnd] = useState(null);
-  const sectionRef = useRef(null);
-  const carouselRef = useRef(null);
-  const certificatesData = getSectionData('certificates');
-  const image = getSectionImage('certificates');
-  const stats = getCertificateStats();
+/** Featured first, otherwise the content order. */
+export const orderCertificates = (certs = []) => [...certs].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
-  const handleInfoClick = () => setShowOverlay(true);
-  const handleClose = () => setShowOverlay(false);
+const formatIssued = (date) =>
+  date ? new Date(`${date}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' }) : '';
 
-  const scrollY = useScrollProgress(sectionRef);
+const CertActions = ({ cert }) => (
+  <div className="card__actions">
+    {cert.certificatePdf && (
+      <a className="btn btn--ghost btn--small" href={cert.certificatePdf} target="_blank" rel="noopener noreferrer">
+        View PDF<span className="sr-only">: {cert.name}</span>
+      </a>
+    )}
+    {cert.credentialUrl && (
+      <a className="btn btn--ghost btn--small" href={cert.credentialUrl} target="_blank" rel="noopener noreferrer">
+        Credential<span className="sr-only">: {cert.name}</span>
+      </a>
+    )}
+  </div>
+);
 
-  const bgLoaded = useLazyBackground(sectionRef, image.src);
+const SceneCaption = ({ caption }) => (
+  <aside className="now-passing glass glass--strong" aria-label={caption.eyebrow}>
+    <p className="eyebrow">{caption.eyebrow}</p>
+    <p className="now-passing__title" style={{ margin: '6px 0 0' }}>
+      {caption.title}
+    </p>
+    <p className="now-passing__caption">{caption.text}</p>
+  </aside>
+);
 
-  const sectionStyle = {
-    ...(bgLoaded ? { backgroundImage: `url('${image.src}')` } : {}),
-    backgroundSize: 'cover',
-    backgroundPosition: 'center',
-    backgroundRepeat: 'no-repeat'
-  };
-
-  const certifications = certificatesData.certifications || [];
-
-  // Carousel functionality
-  const getCardsPerSlide = () => {
-    // Responsive: 1 card on mobile, 2 on tablet, 3 on desktop
-    if (typeof window !== 'undefined') {
-      if (window.innerWidth < 640) return 1; // Mobile (sm breakpoint)
-      if (window.innerWidth < 1024) return 2; // Tablet (lg breakpoint)
-    }
-    return 3; // Desktop
-  };
-
-  const cardsPerSlide = getCardsPerSlide();
-  const totalSlides = Math.ceil(certifications.length / cardsPerSlide);
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % totalSlides);
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
-  };
-
-  const goToSlide = (slideIndex) => {
-    setCurrentSlide(slideIndex);
-  };
-
-  // Touch handling for swipe gestures
-  const minSwipeDistance = 50;
-
-  const onTouchStart = (e) => {
-    setTouchEnd(null); // otherwise the swipe is fired even with usual touch events
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe && currentSlide < totalSlides - 1) {
-      nextSlide();
-    }
-    if (isRightSwipe && currentSlide > 0) {
-      prevSlide();
-    }
-  };
-
-  // Handle window resize for responsive carousel
-  React.useEffect(() => {
-    const handleResize = () => {
-      const newCardsPerSlide = getCardsPerSlide();
-      const newTotalSlides = Math.ceil(certifications.length / newCardsPerSlide);
-      if (currentSlide >= newTotalSlides) {
-        setCurrentSlide(0);
-      }
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, [currentSlide, certifications.length]);
+const Certificates = () => {
+  const data = getSectionData('certificates');
+  const certs = orderCertificates(data.certifications);
 
   return (
-    <section 
-      ref={sectionRef}
-      id="certificates" 
-      className="relative min-h-screen flex flex-col justify-center items-center text-white py-8 sm:py-12 px-4 sm:px-6 lg:px-12 w-full"
-      style={sectionStyle}
-    >
-      {/* Background Overlay */}
-      <div className="absolute inset-0 bg-black/45 z-0"></div>
-      
-      {/* Info Button */}
-      <button 
-        className="absolute top-4 right-4 sm:top-6 sm:right-6 z-20 p-2 sm:p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 transition-all duration-300 border border-white/20 hover:border-white/40 group" 
-        onClick={handleInfoClick}
-        aria-label="Learn more about this background image"
-        style={{
-          transform: `translateY(${scrollY * 0.3}px)` // Subtle movement for button
-        }}
-      >
-        <TelescopeIcon className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" />
-      </button>
-      
-      {/* Content Container */}
-      <div 
-        className="relative z-10 max-w-7xl mx-auto w-full"
-        style={{
-          transform: `translateY(${scrollY * 0.5}px)` // Content moves faster than background
-        }}
-      >
-        {/* Section Header */}
-        <div className="text-center mb-2 sm:mb-3">
-          <h2 className="font-display text-display-xl mx-auto mb-1 sm:mb-2 text-space-blue-100">
-            {certificatesData.title}
-          </h2>
-          <div className="w-16 sm:w-20 h-1 bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 mx-auto mb-2 sm:mb-3 rounded-full"></div>
-          <p className="text-sm sm:text-base text-gray-300 max-w-2xl mx-auto mb-2 sm:mb-3 px-4">
-            {certificatesData.description}
-          </p>
-          
-          {/* Statistics */}
-          <div className="flex justify-center space-x-4 sm:space-x-6 mb-3 sm:mb-4">
-            <div className="text-center">
-              <div className="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400">
-                {stats.total}
+    <StageSection id="certificates" flame="deep" aside={<SceneCaption caption={data.sceneCaption} />}>
+      <p className="eyebrow">{stageEyebrow('certificates')}</p>
+      <h2 className="stage__title" id="certificates-title">
+        {data.headline}
+      </h2>
+      <p className="stage__body">{data.description}</p>
+      <ul className="stack" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {certs.map((cert) =>
+          cert.featured ? (
+            <li key={cert.name} className="card glass card--featured" data-featured>
+              <div className="card__meta mono">
+                <span>Specialization · {cert.issuer}</span>
               </div>
-              <div className="text-xs text-gray-400">{certificatesData.statsLabels.total}</div>
-            </div>
-            <div className="text-center">
-              <div className="text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-emerald-400">
-                {stats.active}
+              <h3 className="card__title">{cert.name}</h3>
+              <p className="card__text">{cert.description}</p>
+              <ul className="chips" aria-label={`${cert.name} skills`} style={{ marginTop: 12 }}>
+                {cert.skills.slice(0, 8).map((s) => (
+                  <li key={s} className="chip">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <CertActions cert={cert} />
+            </li>
+          ) : (
+            <li key={cert.name} className="card glass">
+              <div className="card__meta mono">
+                <span>{cert.issuer}</span>
+                <span>{formatIssued(cert.issueDate)}</span>
               </div>
-              <div className="text-xs text-gray-400">{certificatesData.statsLabels.active}</div>
-            </div>
-          </div>
-        </div>
-        
-        {/* Carousel Container */}
-        <div className="relative">
-          {/* Navigation Arrows */}
-          {totalSlides > 1 && (
-            <>
-              <button
-                onClick={prevSlide}
-                className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 active:from-space-blue-500/60 active:to-cosmic-purple-500/60 transition-all duration-300 border border-white/20 hover:border-white/40 group touch-manipulation"
-                aria-label="Previous certificates"
-              >
-                <svg className="w-6 h-6 text-white group-hover:scale-110 group-active:scale-95 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              
-              <button
-                onClick={nextSlide}
-                className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 p-3 bg-gradient-to-r from-space-blue-500/20 to-cosmic-purple-500/20 backdrop-blur-sm rounded-full hover:from-space-blue-500/40 hover:to-cosmic-purple-500/40 active:from-space-blue-500/60 active:to-cosmic-purple-500/60 transition-all duration-300 border border-white/20 hover:border-white/40 group touch-manipulation"
-                aria-label="Next certificates"
-              >
-                <svg className="w-6 h-6 text-white group-hover:scale-110 group-active:scale-95 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </>
-          )}
-
-          {/* Carousel Cards */}
-          <div 
-            ref={carouselRef}
-            className="overflow-hidden rounded-xl max-h-96 touch-pan-y"
-            onTouchStart={onTouchStart}
-            onTouchMove={onTouchMove}
-            onTouchEnd={onTouchEnd}
-          >
-            <div 
-              className={`flex transition-transform duration-500 ease-in-out gap-4 lg:gap-6 h-96 select-none`}
-              style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-            >
-              {Array.from({ length: totalSlides }, (_, slideIndex) => (
-                <div
-                  key={slideIndex}
-                  inert={slideIndex !== currentSlide}
-                  aria-hidden={slideIndex !== currentSlide}
-                  className={`flex-none w-full grid gap-4 lg:gap-6 h-full ${
-                    cardsPerSlide === 1 ? 'grid-cols-1' :
-                    cardsPerSlide === 2 ? 'grid-cols-1 sm:grid-cols-2' :
-                    'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                  }`}
-                >
-                  {certifications
-                    .slice(slideIndex * cardsPerSlide, (slideIndex + 1) * cardsPerSlide)
-                    .map((cert, cardIndex) => (
-                      <div 
-                        key={`${slideIndex}-${cardIndex}`}
-                        className="animate-fade-in-up h-full"
-                        style={{
-                          animationDelay: `${cardIndex * 0.15}s`,
-                          animationFillMode: 'both'
-                        }}
-                      >
-                        <CertificationCard 
-                          name={cert.name}
-                          issuer={cert.issuer}
-                          issueDate={cert.issueDate}
-                          expiryDate={cert.expiryDate}
-                          credentialId={cert.credentialId}
-                          credentialUrl={cert.credentialUrl}
-                          skills={cert.skills}
-                          description={cert.description}
-                          logoUrl={cert.logoUrl}
-                          verified={cert.verified}
-                          certificatePdf={cert.certificatePdf}
-                        />
-                      </div>
-                    ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Carousel Indicators */}
-          {totalSlides > 1 && (
-            <div className="flex justify-center mt-2 space-x-2">
-              {Array.from({ length: totalSlides }, (_, index) => (
-                <button
-                  key={index}
-                  onClick={() => goToSlide(index)}
-                  className={`w-3 h-3 sm:w-2 sm:h-2 rounded-full transition-all duration-300 touch-manipulation ${
-                    index === currentSlide
-                      ? 'bg-gradient-to-r from-space-blue-400 to-cosmic-purple-400 scale-125'
-                      : 'bg-white/30 hover:bg-white/50 active:bg-white/70'
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Progress Indicator */}
-        {totalSlides > 1 && (
-          <div className="text-center mt-1">
-            <span className="text-xs text-gray-400">
-              {currentSlide + 1} of {totalSlides}
-            </span>
-            {/* Touch hint for mobile users */}
-            <div className="block sm:hidden mt-1">
-              <span className="text-xs text-gray-500 italic">
-                👈 Swipe to navigate 👉
-              </span>
-            </div>
-          </div>
+              <h3 className="card__title">{cert.name}</h3>
+              <CertActions cert={cert} />
+            </li>
+          )
         )}
-
-
-      </div>
-      
-      {/* Overlay Component */}
-      {showOverlay && (
-        <ImageInfoOverlay
-          title={image.title}
-          description={image.caption}
-          onClose={handleClose}
-        />
-      )}
-    </section>
+      </ul>
+    </StageSection>
   );
 };
 
-export default Certifications;
+export default Certificates;
