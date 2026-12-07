@@ -29,7 +29,7 @@ export const JOURNEY = [
     rocket: { x: 0.74, y: 0.62, h: 0.38, roll: 0 },
     mobile: { x: 0.5, y: 0.16, h: 0.22, roll: 0 },
     // Upper screen of Home: where the rocket is by the end of lift-off.
-    liftoff: { x: 0.36, y: 0.46, h: 0.4, roll: 0 },
+    liftoff: { x: 0.34, y: 0.46, h: 0.4, roll: 0 },
   },
   {
     id: 'about',
@@ -50,7 +50,7 @@ export const JOURNEY = [
     accent: 'blue',
     imageSlot: 'experience',
     weight: 1,
-    rocket: { x: 0.18, y: 0.44, h: 0.34, roll: 36 },
+    rocket: { x: 0.18, y: 0.42, h: 0.34, roll: 36 },
     mobile: { x: 0.5, y: 0.14, h: 0.2, roll: 20 },
   },
   {
@@ -72,7 +72,7 @@ export const JOURNEY = [
     accent: 'blue',
     imageSlot: 'apps',
     weight: 1,
-    rocket: { x: 0.18, y: 0.45, h: 0.32, roll: 25 },
+    rocket: { x: 0.18, y: 0.42, h: 0.32, roll: 25 },
     mobile: { x: 0.5, y: 0.14, h: 0.2, roll: 14 },
   },
   {

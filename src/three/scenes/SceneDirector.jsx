@@ -4,6 +4,7 @@ import { useJourney } from '../hooks/useJourneyProgress';
 import { activeLayers } from '../lib/layers';
 import Starfield from './Starfield';
 import JwstBackdrop from './JwstBackdrop';
+import RocketRig from '../rocket/RocketRig';
 
 /**
  * Mounts only the scene layers near the current stop (activeLayers). The
@@ -29,6 +30,7 @@ const SceneDirector = () => {
     <>
       <Starfield />
       {layers.includes('jwst') && <JwstBackdrop />}
+      <RocketRig />
     </>
   );
 };

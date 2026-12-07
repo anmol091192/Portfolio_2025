@@ -42,10 +42,14 @@ export const useJourney = () => useJourneyContext().journey;
 /** The quality tier's render settings. */
 export const useRenderSettings = () => useJourneyContext().settings;
 
+/** Test hooks and tier: { freeze, debug, tier }. */
+export const useJourneyFlags = () => useJourneyContext().flags;
+
 /** For scene tests: a provider with a fixed progress and no DOM reads. */
-export const StaticJourney = ({ p = 0, settings = DEFAULT_SETTINGS, children }) => {
+const STATIC_FLAGS = { freeze: true, debug: false, tier: 'medium' };
+export const StaticJourney = ({ p = 0, settings = DEFAULT_SETTINGS, flags = STATIC_FLAGS, children }) => {
   const [journey] = useState(() => createProgressStore(p));
-  const value = useMemo(() => ({ journey, settings }), [journey, settings]);
+  const value = useMemo(() => ({ journey, settings, flags }), [journey, settings, flags]);
   return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;
 };
 
@@ -53,6 +57,8 @@ const SMOOTHING = 6; // 1/s; inertial but settles within ~0.5 s
 
 export const JourneyProgressProvider = ({
   freeze = false,
+  debug = false,
+  tier = 'medium',
   settings = DEFAULT_SETTINGS,
   reportFrame,
   onFirstFrame,
@@ -116,6 +122,7 @@ export const JourneyProgressProvider = ({
     }
   }, -1);
 
-  const value = useMemo(() => ({ journey, settings }), [journey, settings]);
+  const flags = useMemo(() => ({ freeze, debug, tier }), [freeze, debug, tier]);
+  const value = useMemo(() => ({ journey, settings, flags }), [journey, settings, flags]);
   return <JourneyContext.Provider value={value}>{children}</JourneyContext.Provider>;
 };

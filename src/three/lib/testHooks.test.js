@@ -3,8 +3,9 @@ import { readTestHooks } from './testHooks';
 
 describe('readTestHooks', () => {
   it('reads ?p= and ?freeze when enabled', () => {
-    expect(readTestHooks('?p=0.42&freeze', true)).toEqual({ p: 0.42, freeze: true });
-    expect(readTestHooks('?freeze=1', true)).toEqual({ p: null, freeze: true });
+    expect(readTestHooks('?p=0.42&freeze', true)).toEqual({ p: 0.42, freeze: true, debug: false });
+    expect(readTestHooks('?debug', true).debug).toBe(true);
+    expect(readTestHooks('?freeze=1', true)).toEqual({ p: null, freeze: true, debug: false });
   });
 
   it('clamps p and ignores junk', () => {
@@ -15,6 +16,6 @@ describe('readTestHooks', () => {
   });
 
   it('is inert in production builds', () => {
-    expect(readTestHooks('?p=0.5&freeze', false)).toEqual({ p: null, freeze: false });
+    expect(readTestHooks('?p=0.5&freeze&debug', false)).toEqual({ p: null, freeze: false, debug: false });
   });
 });

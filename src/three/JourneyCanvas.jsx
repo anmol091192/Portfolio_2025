@@ -38,6 +38,8 @@ const JourneyCanvas = ({ onReady }) => {
       >
         <JourneyProgressProvider
           freeze={hooks.freeze}
+          debug={hooks.debug}
+          tier={tier}
           settings={settings}
           reportFrame={hooks.freeze ? undefined : reportFrame}
           onFirstFrame={onReady}

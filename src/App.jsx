@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import './styles/journey.css';
 
 import Contact from './sections/Contact/Contact';
@@ -16,6 +16,7 @@ import { measureLayout } from './journey/layout';
 import { scrollForProgress, stopSpans } from './three/lib/progress';
 import { readTestHooks, TEST_HOOKS_ENABLED } from './three/lib/testHooks';
 import JourneyCanvasMount from './three/JourneyCanvasMount';
+import DebugOverlay from './components/DebugOverlay/DebugOverlay';
 
 /** Section component per journey stop. Every SECTION_ORDER id must have one. */
 const SECTIONS = {
@@ -77,6 +78,7 @@ function useLandOnLaunchPad() {
 
 function App() {
   useLandOnLaunchPad();
+  const [debug] = useState(() => readTestHooks(window.location.search, TEST_HOOKS_ENABLED).debug);
   const personalInfo = getPersonalInfo();
 
   return (
@@ -86,6 +88,7 @@ function App() {
       </a>
 
       <JourneyCanvasMount />
+      {debug && <DebugOverlay />}
       <MissionRail />
 
       {/* Bottom-up: the DOM runs top-to-bottom, the reverse of the journey. */}

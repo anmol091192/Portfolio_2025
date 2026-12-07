@@ -1,0 +1,144 @@
+import { useEffect, useMemo } from 'react';
+import { Color, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, LatheGeometry, Shape, Vector2 } from 'three';
+import { NOSE_END, profileSlice, radiusAtSvg, SVG_HEIGHT } from './rocketProfile';
+import { bandTexture } from './textures';
+
+/**
+ * AK-01, procedural (plan §3: no model file). Built in svg units divided by
+ * SVG_HEIGHT, origin at the middle of the rocket (svg y 235), +y toward the
+ * nose, +z toward the camera. Every part mirrors a shape in RocketSvg.jsx.
+ */
+
+const u = (v) => v / SVG_HEIGHT;
+const ym = (ySvg) => (235 - ySvg) / SVG_HEIGHT;
+
+// Lathe points must run bottom-up for outward-facing normals.
+const lathe = (pts, segments = 48) =>
+  new LatheGeometry(
+    pts
+      .slice()
+      .reverse()
+      .map((p) => new Vector2(u(p.r), ym(p.y))),
+    segments
+  );
+
+const finGeometry = () => {
+  // RocketSvg fin (right side), x as distance from the axis: (48,330)
+  // (94,440) (96,452)->(84,450) (44,420), slightly tucked into the hull.
+  const s = new Shape();
+  s.moveTo(u(44), ym(330));
+  s.lineTo(u(94), ym(440));
+  s.quadraticCurveTo(u(96), ym(452), u(84), ym(450));
+  s.lineTo(u(44), ym(420));
+  s.closePath();
+  const g = new ExtrudeGeometry(s, { depth: u(6), bevelEnabled: false });
+  g.translate(0, 0, -u(3));
+  // Gradient from the deep blue root to the bright blue tip (vertex colours).
+  const pos = g.attributes.position;
+  const deep = new Color('#14427c');
+  const tip = new Color('#4da6ff');
+  const colors = [];
+  for (let i = 0; i < pos.count; i += 1) {
+    const t = Math.min(1, Math.max(0, (pos.getX(i) - u(44)) / u(52)));
+    const c = deep.clone().lerp(tip, t);
+    colors.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new Float32BufferAttribute(colors, 3));
+  return g;
+};
+
+const engineProfile = [
+  { r: 36, y: 424 },
+  { r: 30, y: 446 },
+  { r: 28, y: 446 },
+  { r: 40, y: 470 },
+  { r: 34, y: 470 },
+];
+
+const PORT_Y = ym(230);
+const PORT_Z = u(52) + u(2); // just proud of the widest hull radius
+
+/**
+ * Hand-made geometries and textures are disposed on unmount; declarative
+ * children are disposed by react-three-fiber itself.
+ */
+const useOwned = (factory) => {
+  const owned = useMemo(() => factory(), [factory]);
+  useEffect(
+    () => () => Object.values(owned).forEach((o) => o?.dispose?.()),
+    [owned]
+  );
+  return owned;
+};
+
+const buildParts = () => ({
+  hull: lathe(profileSlice(NOSE_END, 424)),
+  nose: lathe(profileSlice(0, NOSE_END)),
+  engine: lathe(engineProfile, 32),
+  fin: finGeometry(),
+  band: bandTexture(),
+});
+
+const Rocket = ({ photo }) => {
+  const parts = useOwned(buildParts);
+
+  return (
+    <group name="rocket">
+      <mesh name="hull" geometry={parts.hull}>
+        <meshStandardMaterial color="#f4f7fc" metalness={0.15} roughness={0.38} side={DoubleSide} />
+      </mesh>
+      <mesh name="nose" geometry={parts.nose}>
+        <meshStandardMaterial color="#e8935a" metalness={0.2} roughness={0.45} side={DoubleSide} />
+      </mesh>
+      <mesh name="nose-ring" position={[0, ym(NOSE_END), 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[u(radiusAtSvg(NOSE_END)), u(1.6), 8, 48]} />
+        <meshStandardMaterial color="#9c5a33" roughness={0.6} />
+      </mesh>
+      {/* Faint panel seams, as in the SVG (y 180, 300, 380). */}
+      {[180, 300, 380].map((y) => (
+        <mesh key={y} name="panel-line" position={[0, ym(y), 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[u(radiusAtSvg(y)) + u(0.2), u(0.6), 6, 48]} />
+          <meshStandardMaterial color="#7d8aa6" roughness={0.8} />
+        </mesh>
+      ))}
+      <mesh name="band" position={[0, ym(329), 0]}>
+        <cylinderGeometry args={[u(53.5), u(53.5), u(22), 48, 1, true]} />
+        <meshStandardMaterial map={parts.band} color="#ffffff" roughness={0.5} metalness={0.1} />
+      </mesh>
+
+      <group name="porthole" position={[0, PORT_Y, PORT_Z]}>
+        <mesh name="porthole-rim">
+          <torusGeometry args={[u(40.5), u(3.2), 12, 48]} />
+          <meshStandardMaterial color="#c8d3e6" metalness={0.6} roughness={0.3} />
+        </mesh>
+        <mesh name="porthole-photo" position={[0, 0, -u(0.5)]}>
+          <circleGeometry args={[u(39), 48]} />
+          {/* Unlit and a touch over-bright, as if lit from the cockpit. Keyed
+              on the photo: a material compiled without a map needs a new
+              shader once the texture arrives. */}
+          <meshBasicMaterial key={photo ? 'photo' : 'empty'} map={photo || null} color={photo ? new Color(1.12, 1.12, 1.12) : '#1b263b'} toneMapped={false} />
+        </mesh>
+        <mesh name="porthole-glass" position={[0, 0, u(1)]}>
+          <circleGeometry args={[u(39), 48]} />
+          <meshPhysicalMaterial transparent opacity={0.14} roughness={0.05} metalness={0} clearcoat={1} clearcoatRoughness={0.05} />
+        </mesh>
+      </group>
+
+      {[0, 1, 2, 3].map((k) => (
+        <mesh key={k} name="fin" geometry={parts.fin} rotation={[0, (k * Math.PI) / 2, 0]}>
+          <meshStandardMaterial vertexColors metalness={0.25} roughness={0.4} side={DoubleSide} />
+        </mesh>
+      ))}
+
+      <mesh name="engine" geometry={parts.engine}>
+        <meshStandardMaterial color="#556079" metalness={0.5} roughness={0.45} side={DoubleSide} />
+      </mesh>
+      <mesh name="engine-rim" position={[0, ym(468), 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <torusGeometry args={[u(36), u(2), 8, 32]} />
+        <meshStandardMaterial color="#ffb070" emissive="#ff8a3d" emissiveIntensity={2} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+
+export default Rocket;

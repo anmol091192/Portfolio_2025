@@ -1,0 +1,110 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { SRGBColorSpace, TextureLoader } from 'three';
+import { getPersonalInfo } from '../../data/usePortfolioData';
+import { useJourney, useJourneyFlags } from '../hooks/useJourneyProgress';
+import { flameAt } from '../lib/flame';
+import { damp } from '../lib/progress';
+import { anchorAt, DESKTOP_MIN_WIDTH, rocketKeyframes, rocketScreenBox, screenToWorld, worldHeight } from '../lib/placement';
+import Rocket from './Rocket';
+import Flame from './Flame';
+import { SVG_HEIGHT } from './rocketProfile';
+
+const DEG = Math.PI / 180;
+// The rocket model is SVG_HEIGHT svg units tall; the anchor box is 700
+// (hull plus flame), with the nose at its top edge.
+const MODEL_SCALE = SVG_HEIGHT / 700;
+const MODEL_OFFSET = (350 - 235) / 700;
+const NOZZLE_Y = (350 - 468) / 700;
+
+/**
+ * Places AK-01 every frame: the anchor for the current progress
+ * (placement.js), turned into world space at the rocket's depth, plus a
+ * gentle bob and yaw (still under ?freeze) and, on the high tier, a small
+ * tilt toward the pointer. Desktop only: below 1024px the layout stacks
+ * and the static SVG rocket scrolls with the content instead, so a fixed
+ * rocket never sits behind a column of text.
+ */
+const RocketRig = ({ loadTexture = (src, onLoad) => new TextureLoader().load(src, onLoad) }) => {
+  const journey = useJourney();
+  const { freeze, debug, tier } = useJourneyFlags();
+  const { camera, size, invalidate } = useThree();
+  const frames = useMemo(() => rocketKeyframes(), []);
+  const box = useRef();
+  const yaw = useRef();
+  const flame = useRef(flameAt(0));
+  const time = useRef(0);
+  const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const [photo, setPhoto] = useState(null);
+  const desktop = size.width >= DESKTOP_MIN_WIDTH;
+
+  useEffect(() => {
+    if (!desktop) return undefined;
+    let texture = null;
+    let alive = true;
+    texture = loadTexture(getPersonalInfo().profileImage, (t) => {
+      t.colorSpace = SRGBColorSpace;
+      if (alive) setPhoto(t);
+      invalidate();
+    });
+    return () => {
+      alive = false;
+      texture?.dispose?.();
+    };
+  }, [desktop, loadTexture, invalidate]);
+
+  useEffect(() => {
+    if (tier !== 'high' || freeze) return undefined;
+    const move = (e) => {
+      pointer.current.tx = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.current.ty = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener('pointermove', move, { passive: true });
+    return () => window.removeEventListener('pointermove', move);
+  }, [tier, freeze]);
+
+  useFrame((_, dt) => {
+    if (!desktop || document.hidden || !box.current) return;
+    if (!freeze) time.current += dt;
+    const t = time.current;
+    const a = anchorAt(journey.current, frames);
+    const D = camera.position.z; // the rocket lives on the z = 0 plane
+    const H = worldHeight(camera.fov, D);
+    const { wx, wy } = screenToWorld(a, size.width / size.height, camera.fov, D);
+    const bob = Math.sin(t * 1.4) * 0.004 * H;
+    box.current.position.set(wx, wy + bob, 0);
+    box.current.scale.setScalar(a.h * H);
+
+    const ptr = pointer.current;
+    ptr.x = damp(ptr.x, ptr.tx, 3, dt);
+    ptr.y = damp(ptr.y, ptr.ty, 3, dt);
+    box.current.rotation.z = -a.roll * DEG + Math.sin(t * 0.9) * 0.012 - ptr.x * 0.04;
+    if (yaw.current) {
+      yaw.current.rotation.y = Math.sin(t * 0.6) * 0.12 + ptr.x * 0.15;
+      yaw.current.rotation.x = ptr.y * 0.08;
+    }
+    flame.current = flameAt(journey.current);
+    if (debug) document.documentElement.dataset.rocketBox = JSON.stringify(rocketScreenBox(a, size));
+    // Idle bob and flame flicker are continuous; frozen frames are not.
+    if (!freeze) invalidate();
+  });
+
+  if (!desktop) return null;
+  return (
+    <group ref={box} name="rocket-rig">
+      <ambientLight intensity={1.1} />
+      <directionalLight position={[-3, 4, 5]} intensity={2.6} />
+      <directionalLight position={[4, -2, 2]} intensity={0.9} color="#4da6ff" />
+      <group ref={yaw}>
+        <group scale={MODEL_SCALE} position={[0, MODEL_OFFSET, 0]}>
+          <Rocket photo={photo} />
+        </group>
+      </group>
+      <group position={[0, NOZZLE_Y, 0]}>
+        <Flame state={flame} time={time} />
+      </group>
+    </group>
+  );
+};
+
+export default RocketRig;

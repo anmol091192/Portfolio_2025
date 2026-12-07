@@ -38,13 +38,16 @@ test.describe('visual @visual', () => {
 test.describe('webgl @visual', () => {
   test.beforeEach(() => test.skip(test.info().project.name !== 'chromium', 'WebGL baselines use the chromium project'));
 
-  for (const stop of JOURNEY.filter((s) => s.scene === 'jwst')) {
-    test(`webgl frame at ${stop.id}`, async ({ page }) => {
-      const [a, b] = stopRange(stop.id);
-      await page.goto(`/?freeze&p=${((a + b) / 2).toFixed(4)}`);
-      await page.waitForFunction(() => document.documentElement.dataset.webgl === 'on');
-      await page.waitForTimeout(1500); // textures decode and upload
-      await expect(page).toHaveScreenshot(`webgl-${stop.id}.png`, { maxDiffPixelRatio: 0.02 });
-    });
+  for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+    for (const stop of JOURNEY.filter((s) => s.scene === 'jwst')) {
+      test(`webgl frame at ${stop.id} (${name})`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        const [a, b] = stopRange(stop.id);
+        await page.goto(`/?freeze&p=${((a + b) / 2).toFixed(4)}`);
+        await page.waitForFunction(() => document.documentElement.dataset.webgl === 'on');
+        await page.waitForTimeout(1500); // textures decode and upload
+        await expect(page).toHaveScreenshot(`webgl-${stop.id}-${name}.png`, { maxDiffPixelRatio: 0.02 });
+      });
+    }
   }
 });

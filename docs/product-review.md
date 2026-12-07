@@ -104,3 +104,29 @@ noticed during the build phases (plan §4 rule 8).
   10-minute `globalTimeout` so a hang fails fast.
 - CI also runs the `chromium-no-webgl` project, so the static fallback is
   checked on every PR.
+
+### Phase 4
+
+- **The 3D rocket is desktop-only (≥ 1024px).** Below that the layout
+  stacks, and a rocket fixed to the screen would sit behind scrolling text.
+  Phones and tablets keep the static SVG rocket, which scrolls with each
+  section (the plan's "heavy effects off" on mobile).
+- **No postprocessing Bloom.** An additive glow sprite at the nozzle gives
+  the glow; the bloom pass would push the 3D chunk over its 250 KB budget
+  (now 236.6 KB). `@react-three/postprocessing` and `postprocessing` are
+  unused; removed in Phase 8's dependency clean-up.
+- **"Never covers text", made precise.** The canvas sits behind the DOM, so
+  the rocket can never draw over text; the real risk is text on the bare
+  scrim sitting over a bright hull. The unit test checks every keyframe at
+  four desktop sizes, and every point between keyframes against the text
+  actually on screen (both sections, slid by the scroll). Glass caption
+  cards may slide over the rocket while scrolling (their backgrounds keep
+  text readable). The test caught three real overlaps, all fixed: lift-off
+  anchor x 0.36 → 0.34, experience and apps y → 0.42 (they grazed the
+  caption at 1024×768), and the launch-pad panel now caps at 62vw on desktop
+  (at 1024px it reached under the rocket).
+- Until Phases 5–6, Home, Certificates and Contact still use their opaque
+  CSS scenes, which hide the 3D rocket; the static rocket shows there.
+- Panel seams are thin rings rather than a generated roughness texture:
+  same look in the SVG, no texture memory.
+- fps (soft): 42.5 fps at About in headless Chromium under parallel e2e load.
