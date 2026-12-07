@@ -123,7 +123,9 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='jwst'] {
    scrolling with its section. The scrim also lightens on the rocket side,
    because the 3D rocket sits under it while the static one sat above. */
 @media (min-width: 1024px) {
-  html[data-webgl='on'] .stage[data-scene='jwst'] .stage__rocket {
+  html[data-webgl='on'] .stage[data-scene='jwst'] .stage__rocket,
+  html[data-webgl='on'] .stage--home .stage__rocket,
+  html[data-webgl='on'] .stage--home [data-backdrop='earth'] {
     visibility: hidden;
   }
 
@@ -137,10 +139,18 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='jwst'] {
     );
   }
 
+  html[data-webgl='on'] .home__scrim {
+    display: block;
+  }
+
   /* Keeps the launch-pad text clear of the rocket at 1024px. */
   .home__pad-panel {
     max-width: min(760px, 62vw);
   }
+}
+
+.home__scrim {
+  display: none;
 }
 
 .debug-overlay {
@@ -719,6 +729,10 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='jwst'] {
   font-size: 13px;
   line-height: 1.9;
   color: #dbe4f3;
+}
+
+.telemetry dd {
+  white-space: pre; /* the readings are padded to a fixed width */
 }
 
 .telemetry dl {

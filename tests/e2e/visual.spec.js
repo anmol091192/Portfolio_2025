@@ -51,3 +51,18 @@ test.describe('webgl @visual', () => {
     }
   }
 });
+
+/** The launch pad and lift-off, scrubbed: Home stop progress 0, 0.6, 0.8, 1. */
+test.describe('liftoff @visual', () => {
+  test.beforeEach(() => test.skip(test.info().project.name !== 'chromium', 'WebGL baselines use the chromium project'));
+
+  for (const sp of [0, 0.6, 0.8, 1]) {
+    test(`webgl lift-off at home ${sp}`, async ({ page }) => {
+      const [a, b] = stopRange('home');
+      await page.goto(`/?freeze&p=${(a + (b - a) * sp).toFixed(4)}`);
+      await page.waitForFunction(() => document.documentElement.dataset.webgl === 'on');
+      await page.waitForTimeout(1500);
+      await expect(page).toHaveScreenshot(`webgl-liftoff-${sp}.png`, { maxDiffPixelRatio: 0.02 });
+    });
+  }
+});

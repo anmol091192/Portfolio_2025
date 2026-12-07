@@ -57,8 +57,9 @@ describe('anchorAt', () => {
     expect(anchorAt(1, frames).x).toBe(frames[frames.length - 1].anchor.x);
   });
 
-  it('has a pad and a lift-off keyframe, then one per stop', () => {
-    expect(frames.map((f) => f.key)).toEqual(['pad', 'liftoff', ...JOURNEY.slice(1).map((s) => s.id)]);
+  it('holds on the pad until ignition, lifts off, then has one keyframe per stop', () => {
+    expect(frames.map((f) => f.key)).toEqual(['pad', 'pad-hold', 'liftoff', ...JOURNEY.slice(1).map((s) => s.id)]);
+    expect(anchorAt(frames[1].p * 0.9, frames).x).toBe(frames[0].anchor.x);
   });
 });
 
@@ -97,7 +98,7 @@ describe('the rocket never covers text', () => {
         }
       };
       frames.forEach((f) => check(f.anchor, contentBoxes(f.key, vp), f.key));
-      for (let i = 2; i < frames.length; i += 1) {
+      for (let i = frames.findIndex((f) => f.key === 'liftoff') + 1; i < frames.length; i += 1) {
         const a = frames[i - 1];
         const b = frames[i];
         for (let s = 1; s < 40; s += 1) {

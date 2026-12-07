@@ -77,3 +77,23 @@ test('on a phone the launch pad fits name, highlights and both buttons', async (
   await expect(page.getByRole('button', { name: /Scroll to ignite/ })).toBeInViewport({ ratio: 1 });
   await expect(page.getByRole('link', { name: /Download resume/ })).toBeInViewport({ ratio: 1 });
 });
+
+test('lift-off and landing: HUD climbs, then everything returns to zero on the pad', async ({ page }) => {
+  await gotoHome(page);
+  const hud = page.locator('[data-telemetry] [data-field="t"]');
+  await expect(hud).toHaveText('T+ 00:00');
+  await jumpTo(page, 'about');
+  await jumpTo(page, 'liftoff');
+  await expect(hud).not.toHaveText('T+ 00:00');
+  const mid = await page.locator('[data-telemetry] [data-field="alt"]').textContent();
+  expect(parseFloat(mid)).toBeGreaterThan(0);
+  await page.evaluate(() => {
+    const el = document.querySelector('#home [data-landing]');
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY, behavior: 'auto' });
+  });
+  await expect(hud).toHaveText('T+ 00:00');
+  await expect(page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'EARTH' })).toHaveAttribute(
+    'aria-current',
+    'step'
+  );
+});

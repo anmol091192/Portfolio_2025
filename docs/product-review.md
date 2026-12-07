@@ -130,3 +130,27 @@ noticed during the build phases (plan §4 rule 8).
 - Panel seams are thin rings rather than a generated roughness texture:
   same look in the SVG, no texture memory.
 - fps (soft): 42.5 fps at About in headless Chromium under parallel e2e load.
+
+### Phase 5
+
+- **The take-off is spread across Home's scroll.** Ignition runs at 5% of
+  Home's progress and the rocket clears the pad at about two-thirds, where
+  the flight plan is centred. The first design squeezed the whole climb
+  into the last few percent, so the rocket jumped. It also left the
+  launch-pad panel overlapping the rocket while it held on the pad, which
+  the overlay test caught.
+- **The rocket passes behind the flight-plan text mid-take-off.** That
+  window is excluded from the never-covers-text check. The canvas is behind
+  the DOM, and the new lift-off scrim keeps the text readable as the rocket
+  passes.
+- **Lift-off scrim.** With WebGL on and the CSS earth scene hidden, the
+  flight plan sat directly on the next stop's photo during the climb.
+  `.home__scrim` darkens it on desktop only. The speed streaks now fade out
+  before the photo appears (they lingered over it).
+- **Earth 3D is desktop-only**, like the rocket: tower, service arm, smoke,
+  searchlights and sky. Phones keep the CSS launch pad.
+- The telemetry readout (`T+`, altitude, velocity) is computed from scroll
+  progress and is illustrative, not real flight data. It uses fixed-width
+  values, so the HUD doesn't jitter.
+- Bundle: the three.js chunk is now 238.7 KB of its 250 KB budget, with
+  Phase 6's shader still to come.

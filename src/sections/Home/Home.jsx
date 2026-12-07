@@ -46,6 +46,9 @@ const Home = () => {
     <section id="home" className="stage--home" data-scene="earth" data-accent="blue" aria-labelledby="home-title">
       <div id="liftoff" className="home__screen">
         <LiftoffScenery />
+        {/* Only shown over the 3D scene (journey.css): it keeps the flight
+            plan readable when the next stop's photo fades in behind it. */}
+        <div className="stage__scrim home__scrim" aria-hidden="true" />
         <StageRocket anchor={stop.liftoff} mobile={stop.mobile} flame="liftoff" />
         <TelemetryHud />
         <div className="home__liftoff-panel">

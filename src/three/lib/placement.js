@@ -40,6 +40,7 @@ const smooth = (t) => t * t * (3 - 2 * t);
  * each stop and glides between them.
  */
 export const LIFTOFF_AT = 2 / 3; // of Home's range: its upper screen is centred there
+export const IGNITION_AT = 0.05; // of Home's range: liftoff.js TAKEOFF.start
 export const rocketKeyframes = (journey = JOURNEY, mode = 'desktop') => {
   const pick = (stop) => (mode === 'mobile' ? stop.mobile || stop.rocket : stop.rocket);
   const frames = [];
@@ -47,6 +48,8 @@ export const rocketKeyframes = (journey = JOURNEY, mode = 'desktop') => {
     const [a, b] = stopRange(stop.id, journey);
     if (stop.id === 'home') {
       frames.push({ key: 'pad', p: 0, anchor: pick(stop) });
+      // On the pad until ignition (liftoff.js TAKEOFF.start).
+      frames.push({ key: 'pad-hold', p: a + (b - a) * IGNITION_AT, anchor: pick(stop) });
       if (stop.liftoff) frames.push({ key: 'liftoff', p: a + (b - a) * LIFTOFF_AT, anchor: stop.liftoff });
     } else {
       frames.push({ key: stop.id, p: (a + b) / 2, anchor: pick(stop) });
@@ -100,7 +103,7 @@ export const rocketScreenBox = (anchor, { width, height }) => {
  */
 const RAIL = 72;
 export const contentBoxes = (key, { width: vw, height: vh }) => {
-  if (key === 'pad') {
+  if (key === 'pad' || key === 'pad-hold') {
     return [
       { name: 'pad panel', left: 48, right: Math.min(760, 0.62 * vw), top: 0, bottom: vh },
       { name: 'commander', left: 0.84 * vw, right: 0.84 * vw + 130, top: 0.61 * vh, bottom: 0.61 * vh + 40 },

@@ -33,7 +33,9 @@ const ramp = (x, from, to) => {
 export const flameState = (stopId, sp, journey = JOURNEY) => {
   const scene = journey.find((s) => s.id === stopId)?.scene;
   if (stopId === 'home') {
-    if (sp < 2 / 3) return mix(FLAMES.idle, FLAMES.liftoff, ramp(sp, 0.3, 2 / 3));
+    // Ignition follows the take-off window (liftoff.js TAKEOFF): the plume
+    // reaches full lift-off a fifth of the way in.
+    if (sp < 2 / 3) return mix(FLAMES.idle, FLAMES.liftoff, ramp(sp, 0.05, 0.17));
     return mix(FLAMES.liftoff, FLAMES.deep, ramp(sp, 2 / 3, 1));
   }
   if (scene === 'blackhole') return mix(FLAMES.deep, FLAMES.stretched, ramp(sp, 0, 1));
