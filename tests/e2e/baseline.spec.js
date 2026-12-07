@@ -32,15 +32,14 @@ test('every local asset referenced by the page resolves', async ({ page, request
   await gotoHome(page);
   const urls = await page.evaluate(() => {
     const found = new Set();
-    document.querySelectorAll('[href^="/assets/"], [src^="/assets/"]').forEach((el) => {
-      found.add(el.getAttribute('href') || el.getAttribute('src'));
+    // data-src: backdrop photos that are not loaded yet (deferred) still count.
+    document.querySelectorAll('[href^="/assets/"], [src^="/assets/"], [data-src^="/assets/"]').forEach((el) => {
+      found.add(el.getAttribute('href') || el.getAttribute('src') || el.getAttribute('data-src'));
     });
     return [...found];
   });
   expect(urls.length).toBeGreaterThan(0);
   for (const url of urls) {
-    // App screenshots may not exist yet: the card shows a placeholder.
-    if (url.startsWith('/assets/images/apps/')) continue;
     const res = await request.get(url);
     expect(res.status(), url).toBe(200);
   }

@@ -35,17 +35,15 @@
     "test:size": "node scripts/check-bundle-size.mjs",
     "test:e2e:gallery": "JWST_GALLERY=tests/e2e/fixtures/gallery-12.json PW_PORT=4174 playwright test --project=chromium --project=chromium-no-webgl --grep-invert @visual",
     "jwst:update": "node scripts/jwst/update-gallery.mjs",
-    "jwst:dry": "node scripts/jwst/update-gallery.mjs --dry-run"
+    "jwst:dry": "node scripts/jwst/update-gallery.mjs --dry-run",
+    "test:lighthouse": "vite build && lhci autorun"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "@fontsource/instrument-serif": "^5.3.0",
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
-    "@react-three/postprocessing": "^3.2.2",
-    "gsap": "^3.15.1",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
     "three": "^0.182.0"
@@ -72,7 +70,6 @@
     "globals": "^17.15.0",
     "jsdom": "^31.0.1",
     "postcss": "^8.5.6",
-    "serve": "^14.2.8",
     "sharp": "^0.34.5",
     "tailwindcss": "^3.4.17",
     "vite": "^8.4.1",

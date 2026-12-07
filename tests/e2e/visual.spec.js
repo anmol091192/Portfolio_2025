@@ -1,6 +1,6 @@
 import { JOURNEY } from '../../src/journey/config.js';
 import { stopRange } from '../../src/journey/ranges.js';
-import { test, expect, SECTIONS, VIEWPORTS, gotoHome, jumpTo } from './fixtures.js';
+import { test, expect, SECTIONS, VIEWPORTS, gotoHome, jumpTo, photosReady } from './fixtures.js';
 
 /**
  * One screenshot per screen of the journey. Home is two screens, so it is
@@ -23,7 +23,7 @@ test.describe('visual @visual', () => {
       await gotoHome(page);
       for (const id of SHOTS) {
         await jumpTo(page, id);
-        await page.waitForFunction(() => [...document.images].filter((i) => i.getBoundingClientRect().top < innerHeight && i.getBoundingClientRect().bottom > 0).every((i) => i.complete));
+        await photosReady(page);
         await page.waitForTimeout(300);
         await expect(page).toHaveScreenshot(`${id}-${name}.png`);
       }

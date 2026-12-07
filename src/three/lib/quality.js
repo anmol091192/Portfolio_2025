@@ -20,10 +20,12 @@ export const pickTier = ({ cores, memory, width, fps } = {}) => {
   return 'medium';
 };
 
+// Star counts per tier. The black hole's resolution and detail come from
+// blackHoleUniforms(…, tier); there is no postprocessing pass (budget).
 const SETTINGS = {
-  high: { particleScale: 1, postprocessing: true, blackHoleScale: 1, blur: true },
-  medium: { particleScale: 0.75, postprocessing: true, blackHoleScale: 1, blur: false },
-  low: { particleScale: 0.5, postprocessing: false, blackHoleScale: 0.5, blur: false },
+  high: { particleScale: 1 },
+  medium: { particleScale: 0.75 },
+  low: { particleScale: 0.5 },
 };
 
 export const tierSettings = (tier) => SETTINGS[tier] || SETTINGS.medium;

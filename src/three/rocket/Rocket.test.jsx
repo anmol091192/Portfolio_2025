@@ -1,4 +1,5 @@
 import ReactThreeTestRenderer from '@react-three/test-renderer';
+import { TextureLoader } from 'three';
 import { describe, expect, it, vi } from 'vitest';
 import { StaticJourney } from '../hooks/useJourneyProgress';
 import Rocket from './Rocket';
@@ -49,6 +50,26 @@ describe('RocketRig', () => {
     expect(load).toHaveBeenCalledWith('/assets/images/profile-image.webp', expect.any(Function));
     await r.unmount();
     expect(texture.dispose).toHaveBeenCalled();
+  });
+
+  it('loads the photo once with the default loader (no reload loop on re-render)', async () => {
+    // Regression: the default loader used to be a new function each render,
+    // so every load re-rendered, re-ran the effect and loaded it again,
+    // ~35 times a second, even in a hidden tab.
+    const texture = { isTexture: true, dispose: vi.fn() };
+    const spy = vi.spyOn(TextureLoader.prototype, 'load').mockImplementation((src, onLoad) => {
+      onLoad(texture);
+      return texture;
+    });
+    const r = await ReactThreeTestRenderer.create(
+      <StaticJourney p={0.3}>
+        <RocketRig />
+      </StaticJourney>,
+      { width: 1280, height: 800 }
+    );
+    await r.advanceFrames(5, 16);
+    expect(spy).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
   });
 
   it('draws nothing below the desktop width (the static rocket is used there)', async () => {

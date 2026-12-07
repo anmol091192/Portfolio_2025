@@ -1,299 +1,130 @@
-# Anmol Khandekar Portfolio 🚀
+# Anmol Khandekar — Portfolio
 
-A modern, space-themed portfolio website showcasing Full Stack Development & AI expertise. Built with React and Tailwind CSS, featuring beautiful JWST imagery, parallax scrolling, and professional certifications.
+**Live: [anmolk.dev](https://anmolk.dev/)**
 
-## 🌐 Live Portfolio
+A one-page portfolio told as a rocket flight. The visitor lands on the launch pad at the bottom of the page and scrolls **up**. The rocket lifts off and flies past real James Webb Space Telescope images (About, Experience, Projects, Live Apps). It is then pulled into a black hole rendered live (Certificates) and ends at the Singularity (Contact).
 
-**🚀 [anmolk.dev](https://anmolk.dev/)**
+## What's in it
 
-Experience the full portfolio with interactive parallax effects, space-themed animations, mobile-optimized touch interactions, and comprehensive project showcase.
+- **Bottom-up journey.** The DOM is in reverse narrative order (Contact at the top, Home at the bottom), and the page lands on the launch pad. A mission rail (`<nav aria-label="Journey">`) shows every stop and the current one.
+- **One WebGL canvas behind the page** (three.js via React Three Fiber, lazy-loaded after the page has loaded):
+  - starfield with parallax
+  - JWST photo backdrops that cross-fade between stops
+  - a procedural AK-01 rocket with the owner's photo in the porthole and a flame shader
+  - the launch pad and lift-off (tower, service arm, smoke, telemetry HUD)
+  - the black hole and Singularity shaders, with a white flash between them
+- **A static journey that is always there.** Every stop has a DOM version (CSS scenes and an SVG rocket). It is what you see with reduced motion, without WebGL, after a lost WebGL context, and under the canvas on phones.
+- **Live Apps** section for the owner's deployed side projects.
+- **Monthly JWST images**: a GitHub workflow proposes the newest suitable ESA/Webb Picture of the Month as a pull request. See below.
+- **Contact form** via EmailJS, with a `mailto:` fallback when EmailJS is not configured or fails.
 
-## ✨ Features
+## Getting started
 
-### 🎨 **Visual & Design**
-- **Space-themed Design**: Stunning JWST (James Webb Space Telescope) background images
-- **Parallax Scrolling**: Immersive depth effects with background and content moving at different speeds
-- **Glass-morphism UI**: Modern translucent design elements with backdrop blur
-- **Responsive Design**: Optimized for all screen sizes (mobile, tablet, desktop)
-- **Custom Animations**: Smooth fade-in transitions and hover effects
+Requires Node 22 (`.nvmrc`).
 
-### 🧭 **Navigation & UX**
-- **Collapsible Navigation**: Toggle-able left sidebar navigation with smooth animations
-- **Rocket Navigation**: Unique bottom-right rocket for section scrolling
-- **ScrollSpy**: Active section highlighting with smooth transitions
-- **Mobile-First**: Touch-friendly interface with swipe gestures and responsive breakpoints
-- **Touch Optimization**: Carousel swipe support and enhanced mobile interactions
-
-### 📊 **Professional Content**
-- **Real Experience Data**: Authentic work history from AWS, Linqia, and Egen Solutions
-- **AI Certifications**: Purdue University Applied Generative AI Specialization showcase
-- **Interactive Projects**: Portfolio with live demos and GitHub links
-- **Resume Download**: Professional PDF resume with one-click download
-
-### 💬 **Contact & Communication**
-- **EmailJS Integration**: Functional contact form with Gmail integration
-- **Social Links**: Direct links to LinkedIn and GitHub
-- **Fallback Systems**: Mailto backup for contact form reliability
-
-## 🛠️ Tech Stack
-
-### **Frontend**
-- **React 19**: Latest React with hooks and modern patterns
-- **Tailwind CSS 3.4.17**: Utility-first CSS framework with custom space theme
-- **EmailJS**: Client-side email service integration
-- **JavaScript ES6+**: Modern JavaScript features and syntax
-
-### **Development & Build**
-- **Vite**: Dev server and production build (`dist/`)
-- **PostCSS & Autoprefixer**: CSS processing and vendor prefixes
-- **ESLint**: Code quality and consistency
-- **Vitest + Playwright**: Unit, component and end-to-end tests
-
-### **Assets & Media**
-- **NASA JWST Images**: Official high-resolution space imagery (locally optimized)
-- **Custom Rocket Favicon**: Space-themed black rocket icon for browser tabs
-- **Image Preloading**: Optimized loading system for background images
-- **Icons8**: Professional icon library
-- **PDF.js Support**: Resume and certificate viewing
-- **Responsive Images**: Optimized loading and performance
-
-## 📁 Project Structure
-
-```
-src/
-├── components/
-│   ├── ScrollSpyNav/          # Collapsible left sidebar navigation
-│   ├── ExperienceCard/        # Professional experience components
-│   ├── ProjectCard/           # Portfolio project showcase
-│   ├── CertificationCard/     # Interactive certificate display
-│   └── ImageInfoOverlay/      # JWST image information overlay
-├── sections/
-│   ├── Home/                  # Landing section with parallax
-│   ├── About/                 # Professional background
-│   ├── Experience/            # Work history with real data
-│   ├── Projects/              # Portfolio showcase
-│   ├── Certificates/          # AI certifications carousel
-│   └── Contact/               # EmailJS contact form + resume download
-├── data/
-│   ├── portfolioContent.json  # Centralized content management
-│   └── usePortfolioData.js    # Custom data hooks
-
-public/
-├── assets/
-│   ├── certificates/         # PDF certificates collection
-│   ├── resume/               # Professional resume PDF
-│   └── images/               # JWST background imagery (locally stored)
-├── rocket favicon files     # Custom black rocket icons (multiple sizes)
-├── sitemap.xml               # SEO sitemap
-└── manifest.json             # PWA configuration with rocket icons
-```
-
-## 🚀 Getting Started
-
-### **Prerequisites**
-- Node.js 22 (see `.nvmrc`) and npm
-- Git for version control
-
-### **Installation**
-
-1. **Clone the repository**
-```bash
-git clone https://github.com/anmol091192/Portfolio_2025.git
-cd Portfolio_2025/bottom-up-portfolio
-```
-
-2. **Install dependencies**
 ```bash
 npm install
+cp .env.example .env   # optional: EmailJS keys for the contact form
+npm run dev            # http://localhost:3000
 ```
 
-3. **Set up environment variables** (optional for contact form)
+## Where things live
+
+| What | Where |
+| --- | --- |
+| All copy (sections, apps, certificates, contact) | `src/data/portfolioContent.json` |
+| JWST gallery: images, credits, which image fills which stop | `src/data/jwstGallery.json` |
+| The journey: stop order, scenes, accents, rocket anchors | `src/journey/config.js` (`JOURNEY`) |
+| Section order in the DOM | `src/hooks/useActiveSection.js` (`SECTION_ORDER`) |
+| Sections and shared components | `src/sections/*`, `src/components/*` |
+| 3D: canvas, scenes, rocket, shaders | `src/three/*` (pure maths in `src/three/lib/`) |
+| Monthly image robot | `scripts/jwst/` and `.github/workflows/jwst-monthly.yml` |
+
+A data-integrity test (`src/data/data-integrity.test.js`) keeps these files consistent.
+
+## Common edits
+
+### Add a live app
+
+1. Add an entry to `apps.items` in `src/data/portfolioContent.json`:
+   ```json
+   {
+     "id": "myapp",
+     "name": "My App",
+     "tagline": "One line about it.",
+     "description": "Shown only when there are no highlights.",
+     "url": "https://myapp.anmolk.dev",
+     "screenshot": "/assets/images/apps/myapp.webp",
+     "status": "Live",
+     "techStack": ["React", "Vite"],
+     "highlights": ["Up to three short points"]
+   }
+   ```
+   The URL must be `https://<name>.anmolk.dev`; the integrity test enforces this.
+2. Capture its screenshot from the live site: `node scripts/capture-app-screenshots.mjs myapp`.
+3. Run `npm test` and `npm run test:e2e`.
+
+### Pin a JWST image
+
+`src/data/jwstGallery.json` has `slots` (which image fills each stop: `about`, `experience`, `projects`, `apps`), `pinned` and `images`. To keep an image in place:
+
+1. Set the slot to its id, for example `"slots": { "about": "cosmic-cliffs", … }`.
+2. Add the id to `"pinned"`.
+
+The monthly robot never replaces or prunes a pinned image. The ‹ › arrows on each "Now passing" card still step through every image.
+
+### The monthly JWST image
+
+`.github/workflows/jwst-monthly.yml` runs every Monday (and on demand from the Actions tab). The robot (`scripts/jwst/update-gallery.mjs`):
+
+1. Reads the ESA/Webb Picture of the Month feed.
+2. Rejects unsuitable images: narrower than 1920px, aspect outside 1.2–2.4, annotated, compass, scale-bar or comparison variants, or too bright for text (mean luminance > 0.35).
+3. Picks the most colourful of the rest.
+4. Writes `public/assets/images/jwst/<id>-1920.webp` and `-960.webp`.
+5. Puts the image in the oldest unpinned slot and keeps at most 12 images.
+6. Opens a pull request with the credit line verbatim.
+
+Nothing is merged automatically: look at the image, then merge (merging deploys).
+
+- Preview locally without writing anything: `npm run jwst:dry`. Apply locally: `npm run jwst:update`.
+- One-time setup on GitHub: Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests".
+
+### Change the social preview image
+
+`public/og-image.jpg` is cut from the launch-pad screenshot baseline: `node scripts/make-og-image.mjs`.
+
+## Tests
+
+| Command | What it runs |
+| --- | --- |
+| `npm run lint` | ESLint (flat config) |
+| `npm test` | Vitest: unit, component, 3D scene (React Three test renderer), data integrity, JWST robot (offline, against saved fixtures) |
+| `npm run build` then `npm run test:size` | Bundle budgets: entry < +20 KB over the Phase 0 baseline; three.js chunk < 250 KB gzip and never in the entry |
+| `npm run test:e2e` | Playwright in Chromium (WebGL via SwiftShader), Chromium without WebGL, WebKit and Firefox. Every test fails on any console error or warning. |
+| `npm run test:e2e:gallery` | The e2e suite against a 12-image fixture gallery (`JWST_GALLERY` build switch) |
+| `npm run test:visual` | Screenshot tests only |
+| `npm run test:lighthouse` | Lighthouse CI on a mobile profile: Performance ≥ 85, Accessibility ≥ 95, SEO 100, LCP < 2.5 s. Local only; too noisy for CI. |
+| `npm run verify` | The regression gate: lint, unit, build, size, e2e |
+
+**Updating screenshot baselines.** Baselines are rendered on macOS, so CI skips `@visual` tests. After an intended visual change:
+
 ```bash
-cp .env.example .env
-# Edit .env with your EmailJS credentials
+npx playwright test --grep @visual --project=chromium --project=chromium-no-webgl --update-snapshots=all
 ```
 
-4. **Start development server**
-```bash
-npm run dev
-```
-Open [http://localhost:3000](http://localhost:3000) to view in browser (port set in `vite.config.js`).
+Then review every changed image in `tests/e2e/__screenshots__/` before committing. The plain `--update-snapshots` flag skips images whose diff is under the tolerance.
 
-### **Available Scripts**
+**Test-only URL hooks** (dev and e2e builds, never production):
 
-#### `npm run dev`
-Runs the Vite dev server with hot reloading.
+- `?p=0..1` pins journey progress.
+- `?freeze` stops every clock.
+- `?debug` outlines the rocket's box and the text boxes it must avoid.
+- `?tier=low|medium|high` pins the render quality.
 
-#### `npm run build`
-Creates an optimized production build in the `dist` folder.
-- JavaScript bundle: ~75KB (gzipped)
-- CSS bundle: ~6KB (gzipped)
-- Performance optimized for fast loading
+## Deployment
 
-#### `npm test`
-Runs the Vitest unit and component tests once (`npm run test:watch` to watch).
+Netlify builds `main` with Node 22 (`netlify.toml`). See [DEPLOYMENT.md](DEPLOYMENT.md) for environment variables and checks.
 
-#### `npm run lint`
-Runs ESLint (flat config in `eslint.config.js`).
+## Credits
 
-#### `npm run test:e2e`
-Builds an e2e bundle into `dist-e2e/` and runs the Playwright suite in Chromium, WebKit and Firefox.
-`npm run test:visual` runs only the screenshot tests; refresh baselines with
-`npx playwright test --grep @visual --update-snapshots` and review every changed image.
-
-#### `npm run verify`
-The regression gate: lint, unit tests, build and e2e.
-
-#### `npm run preview`
-Serves the production build locally for testing.
-
-## 🎨 Design & Features
-
-### **Visual Design**
-- **Custom Color Palette**: Space-blue (#1e3a8a) and cosmic-purple (#7c3aed) gradients
-- **Parallax Effects**: Multi-layer scrolling with fixed backgrounds and moving content
-- **Glass-morphism**: Translucent cards with backdrop blur and border effects
-- **Responsive Grid**: Adaptive layouts with mobile-first approach
-- **Custom Animations**: Staggered fade-ins, scale effects, and smooth transitions
-
-### **Background Imagery**
-High-quality JWST imagery featuring:
-- **Pillars of Creation** (Home section)
-- **Herbig-Haro 211** (Experience section)  
-- **NGC 4254 Galaxy** (Contact section)
-- **Stellar nurseries** and cosmic phenomena
-
-### **Interactive Elements**
-- **Hover Effects**: Scale animations and color transitions
-- **Expandable Cards**: Experience and project detail expansion
-- **Carousel Navigation**: Certificate showcase with indicators
-- **Form Validation**: Real-time input validation and feedback
-- **Download Actions**: One-click resume and certificate downloads
-
-## 🔧 Architecture & Development
-
-### **Component Architecture**
-- **Functional Components**: Modern React hooks pattern throughout
-- **Custom Hooks**: Centralized data management with `usePortfolioData`
-- **Responsive Design**: Mobile-first with Tailwind breakpoints
-- **Performance Optimized**: Lazy loading and optimized re-renders
-- **Clean Code**: Proper separation of concerns and modular structure
-
-### **Data Management**
-- **Centralized Content**: Single JSON file for all portfolio data
-- **Type Safety**: Consistent data structures and validation
-- **Easy Updates**: Edit content without touching component code
-- **Dynamic Rendering**: Components automatically adapt to data changes
-
-### **State Management**
-- **React Hooks**: useState, useEffect, useRef for local state
-- **Session Storage**: Navigation state persistence across reloads
-- **Form State**: Controlled inputs with validation and error handling
-- **Scroll State**: Parallax and navigation position tracking
-
-## 📱 Portfolio Sections
-
-### 1. **🏠 Home**
-- Hero section with animated title and tagline
-- Parallax background with Pillars of Creation imagery
-- Professional introduction and call-to-action
-
-### 2. **👨‍💻 About** 
-- Professional background and expertise
-- AI specialization from Purdue University
-- Skills showcase with technology icons
-- Personal story and career journey
-
-### 3. **💼 Experience**
-- Real work history: AWS, Linqia, Egen Solutions
-- Interactive experience cards with achievements
-- Technology stacks and responsibilities
-- Professional growth timeline
-
-### 4. **🚀 Projects**
-- Portfolio of real applications and tools
-- Live demo links and GitHub repositories
-- Technology stacks and project highlights
-- Full-stack and AI project showcases
-
-### 5. **🎓 Certificates**
-- Purdue University AI Specialization certificates
-- Interactive carousel with touch/swipe support
-- PDF downloads and verification links
-- Verification links and credential details
-- Skills breakdown for each certification
-
-### 6. **📞 Contact**
-- Functional EmailJS contact form
-- Professional resume download
-- Social media links (LinkedIn, GitHub)
-- Direct email and networking options
-
-## 🌟 Navigation Features
-
-### **Multi-Modal Navigation**
-- **Collapsible Sidebar**: Left navigation with show/hide toggle
-- **Rocket Navigation**: Bottom-right black rocket for sequential scrolling  
-- **ScrollSpy**: Active section highlighting with smooth indicators
-- **Touch Gestures**: Swipe support for mobile carousel navigation
-- **Direct Links**: Section-specific URLs for bookmarking
-
-### **User Experience**
-- **Smooth Transitions**: Hardware-accelerated CSS animations
-- **Mobile Optimization**: Touch-friendly interface with swipe gestures
-- **Enhanced Mobile Scroll**: Simplified section navigation for mobile devices
-- **Keyboard Accessible**: Full keyboard navigation support
-- **Visual Feedback**: Hover states and active indicators
-
-### **Performance Features**  
-- **Image Preloading**: Background images preloaded for instant transitions
-- **Parallax Optimization**: Only calculates when sections are visible
-- **Efficient Scrolling**: Throttled scroll event handling
-- **Memory Management**: Proper cleanup of event listeners
-- **Cross-Browser**: Tested on Chrome, Firefox, Safari, Edge
-- **Local Assets**: All background images stored locally for reliability
-
-## 🎯 Production Features
-
-### **Complete & Optimized**
-The portfolio is production-ready with:
-- **SEO Optimization**: Meta tags, sitemap, Open Graph, Twitter Cards
-- **Performance**: ~76KB total bundle size (gzipped)
-- **PWA Support**: Installable web app with custom rocket favicon
-- **Security**: Clean production build with optimized assets
-- **Mobile Excellence**: Touch-optimized interactions and responsive design
-
-## 🎯 Key Highlights
-
-### **Professional Showcase**
-- **Real Industry Experience**: 5+ years at top companies (AWS, Linqia, Egen)
-- **AI Expertise**: Purdue University Applied Generative AI Specialization
-- **Full-Stack Proficiency**: React, Node.js, Python, AWS, databases
-- **Modern Development**: Latest React patterns, responsive design, performance optimization
-
-### **Technical Excellence**
-- **Production Quality**: Enterprise-level code standards and best practices
-- **Performance Optimized**: Fast loading with image preloading and optimized bundles
-- **SEO Ready**: Complete meta tags, sitemap, and social media integration
-- **Accessible Design**: WCAG compliant with keyboard and screen reader support
-- **Mobile Mastery**: Advanced touch interactions and responsive design
-
-### **Unique Features**
-- **Parallax Scrolling**: Immersive depth effects throughout
-- **Interactive Certificates**: PDF viewing with verification links and touch navigation
-- **Functional Contact**: Real email integration with fallback systems
-- **Professional Downloads**: Resume and certificates with one-click access
-- **Custom Favicon**: Space-themed black rocket icon for professional branding
-- **Touch-Optimized**: Advanced mobile interactions with swipe gestures
-
-## 🙏 Acknowledgments
-
-- **NASA JWST Team**: For the breathtaking space imagery that powers the visual design
-- **Purdue University**: For the world-class AI education and certification program  
-- **Open Source Community**: React, Tailwind CSS, and the amazing ecosystem
-- **Icons8**: For the professional icon library used throughout
-- **EmailJS**: For enabling client-side email functionality
-
-**Built with 🚀 passion and ⭐ precision by [Anmol Khandekar](https://linkedin.com/in/anmol-khandekar)**
-
-*Technical Lead | AI Platforms & Distributed Systems | AWS Certified*
+JWST images: ESA/Webb, NASA, CSA and STScI. The credit line shown under each image is reproduced as published. Fonts: Inter, Instrument Serif and JetBrains Mono (Fontsource).

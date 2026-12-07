@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { existsSync } from 'node:fs';
+import sharp from 'sharp';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -65,6 +66,16 @@ describe('gallery', () => {
       ...Object.values(content).map((section) => section?.imageSlot),
     ].filter(Boolean);
     for (const slot of used) expect(Object.keys(gallery.slots), slot).toContain(slot);
+  });
+
+  // Plan budget: textures ≤ 2048px. Every gallery image becomes a WebGL
+  // texture, and so does the profile photo (the rocket's porthole).
+  it('keeps every texture at or under 2048px', async () => {
+    const files = [...gallery.images.flatMap((img) => [img.src, img.srcMobile]), content.personal.profileImage].filter(Boolean);
+    for (const src of new Set(files)) {
+      const { width, height } = await sharp(path.join(PUBLIC, src)).metadata();
+      expect(Math.max(width, height), src).toBeLessThanOrEqual(2048);
+    }
   });
 
   it('flags credits still marked TODO', () => {

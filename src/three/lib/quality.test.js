@@ -23,9 +23,9 @@ describe('pickTier', () => {
 });
 
 describe('tierSettings', () => {
-  it('halves the particles and drops effects on low', () => {
-    expect(tierSettings('low')).toMatchObject({ particleScale: 0.5, postprocessing: false, blackHoleScale: 0.5 });
-    expect(tierSettings('high')).toMatchObject({ particleScale: 1, postprocessing: true, blur: true });
+  it('halves the stars on low', () => {
+    expect(tierSettings('low')).toEqual({ particleScale: 0.5 });
+    expect(tierSettings('high')).toEqual({ particleScale: 1 });
   });
 
   it('falls back to medium for an unknown tier', () => {

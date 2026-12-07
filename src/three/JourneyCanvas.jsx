@@ -1,10 +1,21 @@
 import { useMemo } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { JourneyProgressProvider } from './hooks/useJourneyProgress';
 import useQualityTier from './quality/useQualityTier';
 import { readTestHooks, TEST_HOOKS_ENABLED } from './lib/testHooks';
 import { setWebglState } from './env';
 import SceneDirector from './scenes/SceneDirector';
+
+/**
+ * Test hook (dev and e2e builds only): counts drawn frames on
+ * window.__journeyFrames, so e2e can prove a hidden tab draws nothing.
+ */
+const FrameCounter = () => {
+  useFrame(() => {
+    window.__journeyFrames = (window.__journeyFrames ?? 0) + 1;
+  });
+  return null;
+};
 
 /**
  * The one fixed, full-screen WebGL canvas behind the DOM (plan §3).
@@ -45,6 +56,7 @@ const JourneyCanvas = ({ onReady }) => {
           onFirstFrame={onReady}
         >
           <SceneDirector />
+          {TEST_HOOKS_ENABLED && <FrameCounter />}
         </JourneyProgressProvider>
       </Canvas>
     </div>

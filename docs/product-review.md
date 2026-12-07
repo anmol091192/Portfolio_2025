@@ -230,3 +230,51 @@ noticed during the build phases (plan §4 rule 8).
   - Enable Settings → Actions → General → "Allow GitHub Actions to create
     and approve pull requests".
   - Run "JWST monthly image" once from the Actions tab (workflow_dispatch).
+
+### Phase 8
+
+- **Bug found and fixed: the porthole photo reloaded about 35 times a
+  second, forever.** RocketRig's default texture loader was an inline arrow
+  function, so it was new on every render. The photo effect depended on it,
+  and each load re-rendered the rig, which reloaded the photo. It kept the
+  canvas drawing even in a hidden tab. The new hidden-tab test caught it.
+  The loader is now module-level; a regression test (written first, failing
+  first) proves it loads once. Headless fps at About rose from ~19 to ~37.
+- **Lighthouse (mobile, median of 3):** Performance 0.95, Accessibility 1,
+  Best practices 1, SEO 1, LCP 2.3 s, TBT 50 ms. LCP was 2.8 s at first.
+  The cause was not three.js: about 1 MB of off-screen JWST photos started
+  downloading during the first render, because the bottom-up page puts
+  them inside Chrome's lazy-load distance. Backdrop photos now get their
+  src only after load, once within 1.5 screens (`useNearViewport`). The
+  canvas also mounts only after load and idle.
+- **CLS 0.101 (not a plan budget, just over the 0.1 "good" line).** Web
+  fonts swapping in reflow the sections above the launch pad.
+  - Font preloads fixed it in Chromium (CLS 0) but can't be written for
+    every engine: WebKit only reuses a preload without `crossorigin`, while
+    Chromium and Firefox need it, so one engine always downloads the fonts
+    twice.
+  - Browser scroll anchoring didn't help.
+  - Left as is. An option for the owner: `font-display: optional` (no
+    reflow, but first-time visitors may see fallback fonts).
+- **Context loss:** losing the WebGL context switches to the static journey
+  without a reload and warns exactly once. Tested in all three engines;
+  the fixture now takes an allow-list for the warning a test provokes on
+  purpose.
+- **Hidden tab:** no frames are drawn while `document.hidden` (a frame
+  counter on `window.__journeyFrames` in dev and e2e builds only).
+- **Removed** unused dependencies: `@react-three/drei`,
+  `@react-three/postprocessing`, `gsap` and `serve`, plus the tier
+  settings nothing read. `PRODUCTION.md` (stale and duplicating
+  DEPLOYMENT.md) is gone; README and DEPLOYMENT are rewritten.
+- **SEO:** new 1200×630 `og-image.jpg`, cut from the launch-pad baseline by
+  `scripts/make-og-image.mjs`; a journey description in og/twitter tags;
+  sitemap lastmod updated. Tests check one h1, a heading for every section,
+  canonical, OG and Twitter tags, the image being served, and the sitemap
+  and robots files.
+- **Textures:** a data test keeps every gallery image and the profile photo
+  at or under 2048px.
+- **e2e flake noted:** under four parallel workers WebKit once timed out on
+  a click in a test that passes alone (twice in a row). Also once, in an
+  ad-hoc probe outside the fixture, Chromium/SwiftShader printed "GL Driver
+  Message (… Performance …)" warnings; not seen in any gated run. If either
+  shows up in CI, CI retries once.

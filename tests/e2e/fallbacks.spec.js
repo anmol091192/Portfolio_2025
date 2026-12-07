@@ -1,3 +1,4 @@
+import { stopRange } from '../../src/journey/ranges.js';
 import { test, expect, gotoHome, jumpTo } from './fixtures.js';
 
 /** The WebGL layer, and the static journey whenever it can't or shouldn't run. */
@@ -68,4 +69,53 @@ test('every browser ends in a consistent state', async ({ page }) => {
     await expect(page.locator('canvas')).toHaveCount(0);
     expect(await jwstBackdropVisibility(page)).toBe('visible');
   }
+});
+
+test.describe('lost WebGL context', () => {
+  // Our one warning, plus Firefox's own note about the lost context.
+  test.use({ allowConsole: /WebGL context lost; showing the static version|WebGL context was lost/ });
+
+  test('switches to the static version without a reload and warns exactly once', async ({ page }, info) => {
+    const warnings = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'warning' && /\[journey\] WebGL context lost/.test(msg.text())) warnings.push(msg.text());
+    });
+    await gotoHome(page);
+    test.skip((await webglState(page)) !== 'on', `${info.project.name}: no WebGL here`);
+    await page.waitForSelector('.journey-canvas canvas');
+    await page.evaluate(() => {
+      window.__sameDocument = true;
+      const canvas = document.querySelector('.journey-canvas canvas');
+      const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+      gl.getExtension('WEBGL_lose_context').loseContext();
+    });
+    await expect(page.locator('html')).toHaveAttribute('data-webgl', 'off');
+    expect(await jwstBackdropVisibility(page)).toBe('visible');
+    expect(await page.evaluate(() => window.__sameDocument)).toBe(true);
+    await page.waitForTimeout(500);
+    expect(warnings).toHaveLength(1);
+  });
+});
+
+test('hidden tab: no frames are drawn while document.hidden', async ({ page }, info) => {
+  // At the black hole the canvas animates continuously, so frames would
+  // keep coming if anything ignored the hidden state.
+  const [start, end] = stopRange('certificates');
+  await page.goto(`/?p=${((start + end) / 2).toFixed(4)}`);
+  test.skip((await webglState(page)) !== 'on', `${info.project.name}: no WebGL here`);
+  const frames = () => page.evaluate(() => window.__journeyFrames ?? 0);
+  await expect.poll(frames, { timeout: 10_000 }).toBeGreaterThan(5);
+  const before = await frames();
+  await page.waitForTimeout(500);
+  expect(await frames(), 'animating while visible').toBeGreaterThan(before);
+
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });
+    Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await page.waitForTimeout(300); // a frame already queued may still land
+  const hidden = await frames();
+  await page.waitForTimeout(1000);
+  expect(await frames()).toBe(hidden);
 });

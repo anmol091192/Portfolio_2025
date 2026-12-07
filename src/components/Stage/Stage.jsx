@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import RocketSvg from '../RocketSvg/RocketSvg';
+import useNearViewport from '../../hooks/useNearViewport';
 import { getStop } from '../../journey/selectors';
 import { getPersonalInfo } from '../../data/usePortfolioData';
 
@@ -11,47 +13,58 @@ import { getPersonalInfo } from '../../data/usePortfolioData';
  * also the permanent fallback.
  */
 
-/** Static scenery for a stop: a JWST photo or a CSS-drawn scene. */
-export const Backdrop = ({ scene, image, eager = false }) => (
-  // data-src tells the WebGL backdrop which photo this stop shows right now
-  // (the Now passing arrows change it), so 3D and DOM always agree.
-  <div
-    className="stage__backdrop"
-    aria-hidden="true"
-    data-backdrop={scene}
-    data-src={scene === 'jwst' ? image?.src : undefined}
-  >
-    {scene === 'jwst' && image?.src && (
-      <img
-        className="stage__img"
-        src={image.src}
-        srcSet={image.srcMobile ? `${image.srcMobile} 960w, ${image.src} 1920w` : undefined}
-        sizes={image.srcMobile ? '100vw' : undefined}
-        alt=""
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        style={{ objectPosition: `${(image.focal?.x ?? 0.5) * 100}% ${(image.focal?.y ?? 0.5) * 100}%` }}
-      />
-    )}
-    {scene === 'blackhole' && (
-      <div className="scene--blackhole" style={{ position: 'absolute', inset: 0 }}>
-        <div className="scene-stars" />
-        <div className="blackhole">
-          <div className="blackhole__halo" />
-          <div className="blackhole__disk" />
-          <div className="blackhole__shadow" />
-          <div className="blackhole__band" />
+/**
+ * Static scenery for a stop: a JWST photo or a CSS-drawn scene. The photo
+ * gets its src only once the stop is near the screen after load
+ * (useNearViewport), so off-screen photos never compete with the first
+ * screen.
+ */
+export const Backdrop = ({ scene, image }) => {
+  const ref = useRef(null);
+  const near = useNearViewport(ref);
+  const show = near && scene === 'jwst' && image?.src;
+  return (
+    // data-src tells the WebGL backdrop which photo this stop shows right now
+    // (the Now passing arrows change it), so 3D and DOM always agree.
+    <div
+      ref={ref}
+      className="stage__backdrop"
+      aria-hidden="true"
+      data-backdrop={scene}
+      data-src={scene === 'jwst' ? image?.src : undefined}
+    >
+      {scene === 'jwst' && image?.src && (
+        <img
+          className="stage__img"
+          src={show ? image.src : undefined}
+          srcSet={show && image.srcMobile ? `${image.srcMobile} 960w, ${image.src} 1920w` : undefined}
+          sizes={show && image.srcMobile ? '100vw' : undefined}
+          alt=""
+          decoding="async"
+          data-deferred={show ? undefined : ''}
+          style={{ objectPosition: `${(image.focal?.x ?? 0.5) * 100}% ${(image.focal?.y ?? 0.5) * 100}%` }}
+        />
+      )}
+      {scene === 'blackhole' && (
+        <div className="scene--blackhole" style={{ position: 'absolute', inset: 0 }}>
+          <div className="scene-stars" />
+          <div className="blackhole">
+            <div className="blackhole__halo" />
+            <div className="blackhole__disk" />
+            <div className="blackhole__shadow" />
+            <div className="blackhole__band" />
+          </div>
         </div>
-      </div>
-    )}
-    {scene === 'singularity' && (
-      <div className="scene--singularity" style={{ position: 'absolute', inset: 0 }}>
-        <div className="singularity__rays" />
-        <div className="singularity__core" />
-      </div>
-    )}
-  </div>
-);
+      )}
+      {scene === 'singularity' && (
+        <div className="scene--singularity" style={{ position: 'absolute', inset: 0 }}>
+          <div className="singularity__rays" />
+          <div className="singularity__core" />
+        </div>
+      )}
+    </div>
+  );
+};
 
 /**
  * The static rocket at a stop's anchor. Desktop uses JOURNEY[stop].rocket,

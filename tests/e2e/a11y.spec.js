@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect, SECTIONS, gotoHome, jumpTo } from './fixtures.js';
+import { test, expect, SECTIONS, gotoHome, jumpTo, photosReady } from './fixtures.js';
 
 const blocking = (violations) =>
   violations
@@ -19,10 +19,7 @@ test('axe: colour contrast holds over every backdrop', async ({ page }) => {
   await gotoHome(page);
   for (const id of SECTIONS) {
     await jumpTo(page, id);
-    await page.waitForFunction(
-      (sid) => [...document.querySelectorAll(`#${sid} img`)].every((img) => img.complete),
-      id
-    );
+    await photosReady(page, `#${id}`);
     const { violations } = await new AxeBuilder({ page }).include(`#${id}`).withRules(['color-contrast']).analyze();
     expect(blocking(violations), id).toEqual([]);
   }

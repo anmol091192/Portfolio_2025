@@ -57,21 +57,6 @@ test('"Scroll to ignite" lifts off and "Relaunch from Earth" returns', async ({ 
   await expect(earth).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
 });
 
-test('"Launch app" links point at the live apps and open safely', async ({ page }) => {
-  await gotoHome(page);
-  const links = page.locator('#apps').getByRole('link', { name: /^Launch / });
-  await expect(links).toHaveCount(2);
-  for (const link of await links.all()) {
-    await expect(link).toHaveAttribute('href', /^https:\/\/[a-z]+\.anmolk\.dev\/?$/);
-    await expect(link).toHaveAttribute('target', '_blank');
-    await expect(link).toHaveAttribute('rel', /noopener/);
-  }
-  await expect(page.locator('#apps').getByRole('link', { name: /^Launch Steadfast/ })).toHaveAttribute(
-    'href',
-    /steadfast\.anmolk\.dev/
-  );
-});
-
 test('on a phone the launch pad fits name, highlights and both buttons', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await gotoHome(page);

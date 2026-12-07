@@ -26,7 +26,12 @@ const NOZZLE_Y = (350 - 468) / 700;
  * and the static SVG rocket scrolls with the content instead, so a fixed
  * rocket never sits behind a column of text.
  */
-const RocketRig = ({ loadTexture = (src, onLoad) => new TextureLoader().load(src, onLoad) }) => {
+// Module-level so the photo effect's dependency is stable: an inline default
+// was a new function each render, and every load re-rendered and reloaded.
+const loader = new TextureLoader();
+const defaultLoad = (src, onLoad) => loader.load(src, onLoad);
+
+const RocketRig = ({ loadTexture = defaultLoad }) => {
   const journey = useJourney();
   const { freeze, debug, tier } = useJourneyFlags();
   const { camera, size, invalidate } = useThree();

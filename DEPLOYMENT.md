@@ -1,127 +1,45 @@
-# Deployment Guide for Anmol Khandekar Portfolio
+# Deployment
 
-## 🚀 Production Build
+The site is a static Vite build hosted on Netlify at https://anmolk.dev.
 
-### 1. Build the Project
+## Netlify
+
+`netlify.toml` holds the build settings:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` (Vite) |
+| Publish directory | `dist` |
+| Node | 22 (`NODE_VERSION`, matches `.nvmrc`) |
+
+Every push to `main` deploys. Pull requests run CI (`.github/workflows/ci.yml`): lint, unit tests, build, bundle budgets, and the e2e suite in Chromium with and without WebGL, plus a run against a 12-image fixture gallery.
+
+## Environment variables
+
+Set these in Netlify → Site configuration → Environment variables, and in a local `.env` (copy `.env.example`; never commit `.env`):
+
+| Name | Purpose |
+| --- | --- |
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS service for the contact form |
+| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |
+
+Vite only exposes `VITE_`-prefixed variables to the browser. The old `REACT_APP_*` names from the Create React App build are no longer read, so rename them in Netlify. Without these variables the form still works: it offers a pre-filled `mailto:` link instead.
+
+## Before merging to main
+
 ```bash
-npm run build
+npm run verify            # lint, unit, build, bundle budgets, e2e (all browsers)
+npm run test:visual       # screenshot baselines (macOS)
+npm run test:lighthouse   # mobile budgets: Performance ≥ 85, Accessibility ≥ 95, SEO 100, LCP < 2.5 s
 ```
 
-### 2. Test Production Build Locally
-```bash
-# Serve the production build from dist/ (Vite preview)
-npm run preview
-```
+## After a deploy
 
-## 🌐 Deployment Options
+- Open https://anmolk.dev on a phone and a desktop. Land on the launch pad, scroll to the end and press "Relaunch from Earth".
+- Send a test message through the contact form.
+- Check the social preview with a link-preview tool. It uses `og-image.jpg`, which must be served at https://anmolk.dev/og-image.jpg.
 
-### Option 1: Netlify (Recommended)
-1. Connect your GitHub repository to Netlify
-2. Set build command: `npm run build`
-3. Set publish directory: `dist` (already in `netlify.toml`, which also pins Node 22)
-4. Add environment variables in Netlify dashboard:
-   - `VITE_EMAILJS_SERVICE_ID`
-   - `VITE_EMAILJS_TEMPLATE_ID`
-   - `VITE_EMAILJS_PUBLIC_KEY`
+## Monthly JWST pull requests
 
-### Option 2: Vercel
-1. Connect your GitHub repository to Vercel
-2. Vercel will auto-detect React and configure build settings
-3. Add environment variables in Vercel dashboard
-
-### Option 3: AWS S3 + CloudFront
-1. Build the project: `npm run build`
-2. Upload dist folder contents to S3 bucket
-3. Configure S3 for static website hosting
-4. Set up CloudFront for CDN
-
-### Option 4: GitHub Pages
-1. Install gh-pages: `npm install --save-dev gh-pages`
-2. Add to package.json scripts: `"deploy": "gh-pages -d dist"`
-3. Add homepage: `"homepage": "https://yourusername.github.io/portfolio"`
-4. Run: `npm run deploy`
-
-## ⚙️ Environment Variables
-
-### Required for EmailJS functionality:
-```
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-## 🔧 Performance Optimizations
-
-### Already Implemented:
-- ✅ Lazy loading with React.lazy()
-- ✅ Image optimization and compression
-- ✅ Console logs removed in production
-- ✅ SEO meta tags and structured data
-- ✅ Responsive design for all devices
-- ✅ Tailwind CSS purging unused styles
-- ✅ Professional favicon and manifest
-
-### Build Optimizations:
-- ✅ React production build optimizations
-- ✅ CSS and JS minification
-- ✅ Asset compression
-- ✅ Tree shaking for unused code
-
-## 📊 SEO & Analytics
-
-### SEO Features:
-- ✅ Professional meta tags
-- ✅ Open Graph and Twitter Card tags
-- ✅ Semantic HTML structure
-- ✅ Sitemap.xml for search engines
-- ✅ Robots.txt for web crawlers
-
-### Analytics Setup (Optional):
-Add Google Analytics 4 to track visitors:
-1. Create GA4 property
-2. Add tracking code to public/index.html
-3. Configure goals and conversions
-
-## 🔒 Security
-
-### Security Headers (for server deployment):
-```
-Content-Security-Policy: default-src 'self'; img-src 'self' https:; font-src 'self' https:;
-X-Frame-Options: DENY
-X-Content-Type-Options: nosniff
-Referrer-Policy: strict-origin-when-cross-origin
-```
-
-## 📱 PWA Features
-
-### Progressive Web App:
-- ✅ Web App Manifest
-- ✅ Responsive design
-- ✅ Installable on mobile devices
-- ✅ Offline-first approach ready
-
-## 🎯 Post-Deployment Checklist
-
-- [ ] Test all sections and navigation
-- [ ] Verify EmailJS contact form works
-- [ ] Test resume download functionality
-- [ ] Check mobile responsiveness
-- [ ] Verify certificate PDF downloads
-- [ ] Test parallax scrolling effects
-- [ ] Validate all external links
-- [ ] Check browser compatibility
-- [ ] Test loading performance
-- [ ] Verify SEO meta tags
-
-## 🛠️ Troubleshooting
-
-### Common Issues:
-1. **Email not sending**: Check environment variables
-2. **Broken links**: Verify all asset paths use PUBLIC_URL
-3. **Performance issues**: Optimize images and enable compression
-4. **Mobile issues**: Test on real devices
-
-### Support:
-- Check browser console for errors
-- Verify network requests in DevTools
-- Test on multiple browsers and devices
+`.github/workflows/jwst-monthly.yml` opens a PR when ESA/Webb publishes a suitable Picture of the Month. It needs Settings → Actions → General → "Allow GitHub Actions to create and approve pull requests". Merging the PR deploys the new image like any other change. See the README for how the image is chosen and how to pin one.
