@@ -279,14 +279,21 @@
         "id": "steadfast",
         "name": "Steadfast",
         "tagline": "A free, private journal for becoming someone you can trust.",
+        "description": "A calm journal for noticing your patterns, keeping small promises to yourself and acting with courage, one honest day at a time.",
         "url": "https://steadfast.anmolk.dev",
         "screenshot": "/assets/images/apps/steadfast.webp",
-        "status": "TODO: Live / Beta",
+        "status": "Live",
         "techStack": [
-          "TODO"
+          "React",
+          "Vite",
+          "Supabase",
+          "PWA",
+          "Netlify"
         ],
         "highlights": [
-          "TODO: 2–3 one-line features"
+          "One-minute morning check-in and a short evening reflection",
+          "Log overthinking or avoidance and see the triggers over weeks",
+          "Private by design: database-enforced, no ads, export or delete anytime"
         ]
       },
       {
@@ -296,12 +303,15 @@
         "description": "Finds fresh roles at your target companies every day, tailors an honest ATS-safe resume for each one, fills the application form for you to review, and helps you practise for the interview.",
         "url": "https://hirevo.anmolk.dev",
         "screenshot": "/assets/images/apps/hirevo.webp",
-        "status": "TODO: Live / Beta",
+        "status": "Beta",
         "techStack": [
-          "TODO"
+          "Next.js",
+          "Railway"
         ],
         "highlights": [
-          "TODO"
+          "Daily matches from your target companies, with a fit score and the gaps",
+          "Tailored ATS-safe resumes built only from experience you confirmed",
+          "Assisted apply: it fills the form, you review and submit"
         ]
       }
     ],

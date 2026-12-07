@@ -36,6 +36,14 @@ describe('AppCard', () => {
     expect(screen.getByText('Fast')).toBeInTheDocument();
   });
 
+  it('shows the description only when there are no highlights', () => {
+    const base = { id: 'x', name: 'X', tagline: 't', url: 'https://x.anmolk.dev', description: 'Long description' };
+    const { rerender } = render(<AppCard app={{ ...base, highlights: ['One'] }} />);
+    expect(screen.queryByText('Long description')).not.toBeInTheDocument();
+    rerender(<AppCard app={{ ...base, highlights: [] }} />);
+    expect(screen.getByText('Long description')).toBeInTheDocument();
+  });
+
   it('swaps in a placeholder when the screenshot fails to load', () => {
     const { container } = render(<AppCard app={todoApp} />);
     fireEvent.error(screen.getByRole('img', { name: 'Screenshot of Steadfast' }));

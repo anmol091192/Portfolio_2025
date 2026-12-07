@@ -39,7 +39,9 @@ const AppCard = ({ app, launchLabel = 'Launch' }) => {
           {status && <span className="badge mono">{status}</span>}
         </div>
         <p className="card__text">{app.tagline}</p>
-        {shown(app.description) && <p className="card__text">{app.description}</p>}
+        {/* The longer description only fills in when there are no highlights;
+            with both, the card repeats itself and runs under the rail. */}
+        {highlights.length === 0 && shown(app.description) && <p className="card__text">{app.description}</p>}
         {highlights.length > 0 && (
           <ul className="card__list">
             {highlights.map((h) => (

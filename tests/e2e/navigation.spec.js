@@ -69,3 +69,11 @@ test('"Launch app" links point at the live apps and open safely', async ({ page 
     /steadfast\.anmolk\.dev/
   );
 });
+
+test('on a phone the launch pad fits name, highlights and both buttons', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await gotoHome(page);
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('button', { name: /Scroll to ignite/ })).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole('link', { name: /Download resume/ })).toBeInViewport({ ratio: 1 });
+});

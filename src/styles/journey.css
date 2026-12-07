@@ -1144,6 +1144,31 @@ html[data-webgl='on'] .stage__rocket {
   .home__name {
     font-size: clamp(2.5rem, 1.6rem + 6vw, 3.5rem);
   }
+
+  /* Launch pad: the highlights stay three-across as a compact row so the
+     name, highlights and both buttons fit on the first phone screen. */
+  .home__pad-panel .metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .home__pad-panel .metric {
+    padding: 10px;
+  }
+
+  .home__pad-panel .metric__value {
+    font-size: 20px;
+  }
+
+  .home__pad-panel .metric__label {
+    font-size: 11px;
+    line-height: 1.35;
+  }
+
+  .home__pad-panel .stage__rocket,
+  #launch-pad .stage__rocket {
+    margin: 8px 0 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

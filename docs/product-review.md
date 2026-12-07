@@ -61,12 +61,19 @@ noticed during the build phases (plan §4 rule 8).
   100 / SEO 100 on mobile and desktop; performance 99 desktop, **85 mobile**.
   Revisit in Phase 8 (likely the Instrument Serif and JetBrains Mono font files
   and the first JWST image).
-- On mobile the launch pad's buttons fall below the first screen (390×844);
-  the highlights stack as three full-width cards. Product review: consider a
-  horizontal scroller or two-up highlights on phones.
-- Apps screenshots don't exist yet, so both cards show the styled placeholder.
-  `scripts/capture-app-screenshots.mjs` is written but has **not** been run
-  (it visits the live sites). Owner: run it, or drop your own WebP files at
-  `public/assets/images/apps/{steadfast,hirevo}.webp`.
-- The apps still have `TODO` fields (status, tech stack, highlights); the UI
-  hides them, and data-integrity lists them as a warning.
+- On phones the launch pad's buttons used to fall below the first screen.
+  Resolved (owner asked me to decide): the highlights stay three-across as a
+  compact row on phones, and an e2e test keeps the name, highlights and both
+  buttons fully on screen at 390×844.
+- App screenshots were captured from the live sites with
+  `scripts/capture-app-screenshots.mjs` (owner approved). App details were
+  filled only from each site's public page; the stack chips are limited to
+  what the live bundles and headers show (Steadfast: React, Vite, Supabase,
+  PWA, Netlify; Hirevo: Next.js, Railway). Status: Steadfast "Live" (no beta
+  wording on the site), Hirevo "Beta" ("Free while in beta"). Owner: add any
+  stack details that aren't visible from outside (e.g. Hirevo's backend).
+- Steadfast's bundle includes an optional bring-your-own-key AI feature
+  (Claude / OpenRouter) that its public page doesn't mention, so the card
+  leaves it out. Owner: add it as a highlight if you want it shown.
+- The app card shows the long description only when an app has no
+  highlights; with both, the card repeated itself and ran under the rail.

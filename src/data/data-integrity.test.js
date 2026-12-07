@@ -98,4 +98,12 @@ describe('apps', () => {
     expect(new Set(items.map((a) => a.id)).size).toBe(items.length);
     for (const app of items) expect(app.url, app.id).toMatch(/^https:\/\/[a-z0-9-]+\.anmolk\.dev\/?$/);
   });
+
+  it('has no TODO left in any app field', () => {
+    expect(JSON.stringify(items)).not.toMatch(/TODO/);
+  });
+
+  it('has a screenshot on disk for every app', () => {
+    for (const app of items) expect(existsSync(path.join(PUBLIC, app.screenshot)), app.id).toBe(true);
+  });
 });
