@@ -173,6 +173,22 @@ listed for the owner.
   Tab by default). `fallbacks.spec.js` and `ending.spec.js` cover reduced
   motion: the static journey, and no flash.
 
+## After launch
+
+- **Fixed: the porthole photo looked stuck on** (owner feedback). It was a
+  flat disc floating in front of the curved hull, as wide as the hull
+  allowed and drawn unlit, so it glowed brighter than the rocket. Now
+  (`Rocket.jsx`, `wrapOntoHull`):
+  - a smaller window (svg r 29, was 39) wrapped onto the hull's curve;
+  - layered as a dark seal ring, the photo, tinted glass and a metal rim
+    standing proudest, so the photo reads as set in;
+  - the photo is lit with the scene, plus a faint cabin glow;
+  - polygonOffset and wider layer gaps stop the hull showing through
+    where the surface turns away from the camera.
+  - Tests: `Rocket.test.jsx` "wraps the window onto the curved hull…" and
+    "lights the photo with the scene…".
+  - Baselines: the desktop WebGL frames with the rocket in view.
+
 ## Owner actions
 
 1. Rename the EmailJS variables `REACT_APP_*` → `VITE_*` in Netlify and in

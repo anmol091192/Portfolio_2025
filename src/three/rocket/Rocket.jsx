@@ -1,5 +1,16 @@
 import { useEffect, useMemo } from 'react';
-import { Color, DoubleSide, ExtrudeGeometry, Float32BufferAttribute, LatheGeometry, Shape, Vector2 } from 'three';
+import {
+  CircleGeometry,
+  Color,
+  DoubleSide,
+  ExtrudeGeometry,
+  Float32BufferAttribute,
+  LatheGeometry,
+  RingGeometry,
+  Shape,
+  TorusGeometry,
+  Vector2,
+} from 'three';
 import { NOSE_END, profileSlice, radiusAtSvg, SVG_HEIGHT } from './rocketProfile';
 import { bandTexture } from './textures';
 
@@ -56,7 +67,26 @@ const engineProfile = [
 ];
 
 const PORT_Y = ym(230);
-const PORT_Z = u(52) + u(2); // just proud of the widest hull radius
+/** Hull radius where the porthole sits (the straight section, svg r 52). */
+export const HULL_R = u(52);
+const PORT_R = u(29); // the window; smaller than the hull is wide, so it reads as a window
+
+/**
+ * Wraps a flat part (built in the XY plane, facing +z) onto the hull's
+ * cylinder: x becomes arc length around the axis, z an offset from the
+ * surface. A flat disc in front of a curved hull is what made the photo
+ * look stuck on.
+ */
+const wrapOntoHull = (geometry, offset) => {
+  const pos = geometry.attributes.position;
+  for (let i = 0; i < pos.count; i += 1) {
+    const angle = pos.getX(i) / HULL_R;
+    const r = HULL_R + offset + pos.getZ(i);
+    pos.setXYZ(i, r * Math.sin(angle), pos.getY(i), r * Math.cos(angle));
+  }
+  geometry.computeVertexNormals();
+  return geometry;
+};
 
 /**
  * Hand-made geometries and textures are disposed on unmount; declarative
@@ -77,6 +107,15 @@ const buildParts = () => ({
   engine: lathe(engineProfile, 32),
   fin: finGeometry(),
   band: bandTexture(),
+  // Layered just above the hull (anything below it is hidden by the hull):
+  // a dark seal ring, the photo, the glass, and a metal rim standing
+  // proudest, so the photo reads as set in behind it. The gaps (with
+  // polygonOffset below) keep the hull from bleeding through where the
+  // surface turns away from the camera.
+  portGasket: wrapOntoHull(new RingGeometry(PORT_R - u(0.5), PORT_R + u(2.5), 48, 2), u(0.6)),
+  portPhoto: wrapOntoHull(new CircleGeometry(PORT_R, 48), u(0.9)),
+  portGlass: wrapOntoHull(new CircleGeometry(PORT_R, 48), u(1.4)),
+  portRim: wrapOntoHull(new TorusGeometry(PORT_R + u(1.5), u(2.2), 12, 64), u(1.8)),
 });
 
 const Rocket = ({ photo }) => {
@@ -106,21 +145,49 @@ const Rocket = ({ photo }) => {
         <meshStandardMaterial map={parts.band} color="#ffffff" roughness={0.5} metalness={0.1} />
       </mesh>
 
-      <group name="porthole" position={[0, PORT_Y, PORT_Z]}>
-        <mesh name="porthole-rim">
-          <torusGeometry args={[u(40.5), u(3.2), 12, 48]} />
-          <meshStandardMaterial color="#c8d3e6" metalness={0.6} roughness={0.3} />
+      <group name="porthole" position={[0, PORT_Y, 0]}>
+        <mesh name="porthole-photo" geometry={parts.portPhoto}>
+          {/* Lit like the hull, with a faint cabin glow so the face stays
+              readable. Keyed on the photo: a material compiled without a
+              map needs a new shader once the texture arrives. */}
+          <meshStandardMaterial
+            key={photo ? 'photo' : 'empty'}
+            map={photo || null}
+            emissiveMap={photo || null}
+            emissive={photo ? '#ffffff' : '#000000'}
+            emissiveIntensity={0.28}
+            color={photo ? '#ffffff' : '#1b263b'}
+            roughness={0.6}
+            metalness={0}
+            polygonOffset
+            polygonOffsetFactor={-4}
+            polygonOffsetUnits={-4}
+          />
         </mesh>
-        <mesh name="porthole-photo" position={[0, 0, -u(0.5)]}>
-          <circleGeometry args={[u(39), 48]} />
-          {/* Unlit and a touch over-bright, as if lit from the cockpit. Keyed
-              on the photo: a material compiled without a map needs a new
-              shader once the texture arrives. */}
-          <meshBasicMaterial key={photo ? 'photo' : 'empty'} map={photo || null} color={photo ? new Color(1.12, 1.12, 1.12) : '#1b263b'} toneMapped={false} />
+        <mesh name="porthole-gasket" geometry={parts.portGasket}>
+          <meshStandardMaterial
+            color="#1a2131"
+            roughness={0.9}
+            metalness={0.1}
+            polygonOffset
+            polygonOffsetFactor={-2}
+            polygonOffsetUnits={-2}
+          />
         </mesh>
-        <mesh name="porthole-glass" position={[0, 0, u(1)]}>
-          <circleGeometry args={[u(39), 48]} />
-          <meshPhysicalMaterial transparent opacity={0.14} roughness={0.05} metalness={0} clearcoat={1} clearcoatRoughness={0.05} />
+        <mesh name="porthole-glass" geometry={parts.portGlass}>
+          <meshPhysicalMaterial
+            color="#bcd6ff"
+            transparent
+            opacity={0.2}
+            depthWrite={false}
+            roughness={0.04}
+            metalness={0}
+            clearcoat={1}
+            clearcoatRoughness={0.03}
+          />
+        </mesh>
+        <mesh name="porthole-rim" geometry={parts.portRim}>
+          <meshStandardMaterial color="#b4bfd2" metalness={0.7} roughness={0.28} />
         </mesh>
       </group>
 
