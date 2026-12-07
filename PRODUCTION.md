@@ -31,20 +31,20 @@
 
 ## 🌐 Current Deployment
 
-**Live URL**: [anmolkhandekar.netlify.app](https://anmolkhandekar.netlify.app)
+**Live URL**: [anmolk.dev](https://anmolk.dev)
 
 ### Deployment Platform: Netlify
 - **Build Command**: `npm run build`
-- **Publish Directory**: `build`
+- **Publish Directory**: `dist` (set in `netlify.toml`, Node 22)
 - **Auto-deploy**: Enabled on main branch commits
 
 ## 🔧 Environment Setup
 
 ### Required Environment Variables (Optional - for contact form):
 ```bash
-REACT_APP_EMAILJS_SERVICE_ID=your_service_id
-REACT_APP_EMAILJS_TEMPLATE_ID=your_template_id  
-REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id  
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
 ### Local Development:
@@ -53,13 +53,13 @@ REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
 npm install
 
 # Start development server
-npm start
+npm run dev
 
 # Build for production
 npm run build
 
 # Serve production build locally
-npx serve -s build
+npm run preview
 ```
 
 ## 📊 Production Metrics

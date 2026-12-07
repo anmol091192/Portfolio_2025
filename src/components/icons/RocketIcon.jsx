@@ -1,5 +1,4 @@
 // File: src/components/icons/RocketIcon.js
-import React from 'react';
 
 /**
  * Simple inline-SVG rocket silhouette used for the scroll-between-sections

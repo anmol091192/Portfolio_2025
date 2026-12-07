@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import ExperienceCard from '../../components/ExperienceCard/ExperienceCard';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';

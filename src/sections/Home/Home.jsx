@@ -1,5 +1,5 @@
 // File: src/sections/Home/Home.js
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
 import { getSectionData } from '../../data/usePortfolioData';

@@ -1,5 +1,4 @@
 // File: src/components/icons/TelescopeIcon.js
-import React from 'react';
 
 /**
  * Simple inline-SVG telescope icon used for the "info" buttons across

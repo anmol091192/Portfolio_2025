@@ -7,9 +7,14 @@
 
 # testing
 /coverage
+/playwright-report
+/test-results
+/.lighthouseci
 
 # production
 /build
+/dist
+/dist-e2e
 
 # misc
 .DS_Store

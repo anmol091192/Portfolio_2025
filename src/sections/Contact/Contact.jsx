@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import { useState, useRef } from 'react';
 import emailjs from '@emailjs/browser';
 import ImageInfoOverlay from '../../components/ImageInfoOverlay/ImageInfoOverlay';
 import TelescopeIcon from '../../components/icons/TelescopeIcon';
@@ -6,6 +6,17 @@ import { getSectionData } from '../../data/usePortfolioData';
 import useLazyBackground from '../../hooks/useLazyBackground';
 import useScrollProgress from '../../hooks/useScrollProgress';
 import './Contact.css';
+
+const CONTACT_EMAIL = 'anmolk0992@gmail.com';
+
+/** Pre-filled mailto link: the fallback when EmailJS is unavailable. */
+export const buildMailto = ({ name, email, subject, message }) => {
+  const s = encodeURIComponent(`Portfolio Contact: ${subject}`);
+  const body = encodeURIComponent(
+    `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`
+  );
+  return `mailto:${CONTACT_EMAIL}?subject=${s}&body=${body}`;
+};
 
 const Contact = () => {
   const [showOverlay, setShowOverlay] = useState(false);
@@ -58,13 +69,22 @@ const Contact = () => {
       return;
     }
 
+    // Vite only exposes VITE_-prefixed variables to the browser bundle.
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      // A deploy without the env vars must still let visitors reach out:
+      // go straight to the mailto fallback instead of a doomed request.
+      console.warn('EmailJS is not configured (VITE_EMAILJS_* missing); offering mailto instead.');
+      setMailtoFallback(buildMailto(formData));
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
-      // EmailJS Configuration
-      const SERVICE_ID = process.env.REACT_APP_EMAILJS_SERVICE_ID;
-      const TEMPLATE_ID = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
-      const PUBLIC_KEY = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
 
       // Prepare template parameters for EmailJS
       const templateParams = {
@@ -92,18 +112,7 @@ const Contact = () => {
 
     } catch (error) {
       console.error('Error sending email:', error);
-
-      // Fallback: mailto link for direct email
-      const subject = encodeURIComponent(`Portfolio Contact: ${formData.subject}`);
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\n` +
-        `Email: ${formData.email}\n` +
-        `Subject: ${formData.subject}\n\n` +
-        `Message:\n${formData.message}`
-      );
-      const mailtoLink = `mailto:anmolk0992@gmail.com?subject=${subject}&body=${body}`;
-
-      setMailtoFallback(mailtoLink);
+      setMailtoFallback(buildMailto(formData));
     } finally {
       setIsSubmitting(false);
     }

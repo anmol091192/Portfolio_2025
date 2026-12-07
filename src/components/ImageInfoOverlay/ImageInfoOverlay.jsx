@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const ImageInfoOverlay = ({ title, description, onClose }) => {
   const closeButtonRef = useRef(null);
@@ -24,6 +24,9 @@ const ImageInfoOverlay = ({ title, description, onClose }) => {
   }, []);
 
   return (
+    // Backdrop click is a mouse convenience; keyboard users close with Escape
+    // (document listener above) or the focused Close button.
+    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions
     <div
       className="fixed inset-0 bg-black bg-opacity-85 w-full h-full text-white p-8 z-50 flex flex-col items-center justify-center"
       role="dialog"
@@ -39,6 +42,7 @@ const ImageInfoOverlay = ({ title, description, onClose }) => {
       >
         ✕
       </button>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions -- stops backdrop dismissal */}
       <div className="text-center max-w-2xl" onClick={(e) => e.stopPropagation()}>
         <h2 id="image-overlay-title" className="text-2xl md:text-3xl font-bold mb-4 text-space-blue-200">{title}</h2>
         <p className="text-lg md:text-xl leading-relaxed text-gray-300">{description}</p>

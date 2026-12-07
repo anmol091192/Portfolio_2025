@@ -9,11 +9,8 @@ npm run build
 
 ### 2. Test Production Build Locally
 ```bash
-# Install serve globally if not already installed
-npm install -g serve
-
-# Serve the production build
-serve -s build -l 3000
+# Serve the production build from dist/ (Vite preview)
+npm run preview
 ```
 
 ## 🌐 Deployment Options
@@ -21,11 +18,11 @@ serve -s build -l 3000
 ### Option 1: Netlify (Recommended)
 1. Connect your GitHub repository to Netlify
 2. Set build command: `npm run build`
-3. Set publish directory: `build`
+3. Set publish directory: `dist` (already in `netlify.toml`, which also pins Node 22)
 4. Add environment variables in Netlify dashboard:
-   - `REACT_APP_EMAILJS_SERVICE_ID`
-   - `REACT_APP_EMAILJS_TEMPLATE_ID`
-   - `REACT_APP_EMAILJS_PUBLIC_KEY`
+   - `VITE_EMAILJS_SERVICE_ID`
+   - `VITE_EMAILJS_TEMPLATE_ID`
+   - `VITE_EMAILJS_PUBLIC_KEY`
 
 ### Option 2: Vercel
 1. Connect your GitHub repository to Vercel
@@ -34,13 +31,13 @@ serve -s build -l 3000
 
 ### Option 3: AWS S3 + CloudFront
 1. Build the project: `npm run build`
-2. Upload build folder contents to S3 bucket
+2. Upload dist folder contents to S3 bucket
 3. Configure S3 for static website hosting
 4. Set up CloudFront for CDN
 
 ### Option 4: GitHub Pages
 1. Install gh-pages: `npm install --save-dev gh-pages`
-2. Add to package.json scripts: `"deploy": "gh-pages -d build"`
+2. Add to package.json scripts: `"deploy": "gh-pages -d dist"`
 3. Add homepage: `"homepage": "https://yourusername.github.io/portfolio"`
 4. Run: `npm run deploy`
 
@@ -48,9 +45,9 @@ serve -s build -l 3000
 
 ### Required for EmailJS functionality:
 ```
-REACT_APP_EMAILJS_SERVICE_ID=your_service_id
-REACT_APP_EMAILJS_TEMPLATE_ID=your_template_id
-REACT_APP_EMAILJS_PUBLIC_KEY=your_public_key
+VITE_EMAILJS_SERVICE_ID=your_service_id
+VITE_EMAILJS_TEMPLATE_ID=your_template_id
+VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
 ## 🔧 Performance Optimizations

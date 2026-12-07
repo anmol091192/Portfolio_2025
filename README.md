@@ -4,7 +4,7 @@ A modern, space-themed portfolio website showcasing Full Stack Development & AI 
 
 ## 🌐 Live Portfolio
 
-**🚀 [anmolkhandekar.netlify.app](https://anmolkhandekar.netlify.app/)**
+**🚀 [anmolk.dev](https://anmolk.dev/)**
 
 Experience the full portfolio with interactive parallax effects, space-themed animations, mobile-optimized touch interactions, and comprehensive project showcase.
 
@@ -44,10 +44,10 @@ Experience the full portfolio with interactive parallax effects, space-themed an
 - **JavaScript ES6+**: Modern JavaScript features and syntax
 
 ### **Development & Build**
-- **Create React App**: Zero-config React build setup
+- **Vite**: Dev server and production build (`dist/`)
 - **PostCSS & Autoprefixer**: CSS processing and vendor prefixes
 - **ESLint**: Code quality and consistency
-- **React Scripts**: Development and build tooling
+- **Vitest + Playwright**: Unit, component and end-to-end tests
 
 ### **Assets & Media**
 - **NASA JWST Images**: Official high-resolution space imagery (locally optimized)
@@ -91,7 +91,7 @@ public/
 ## 🚀 Getting Started
 
 ### **Prerequisites**
-- Node.js 16+ and npm
+- Node.js 22 (see `.nvmrc`) and npm
 - Git for version control
 
 ### **Installation**
@@ -115,25 +115,36 @@ cp .env.example .env
 
 4. **Start development server**
 ```bash
-npm start
+npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) to view in browser.
+Open [http://localhost:3000](http://localhost:3000) to view in browser (port set in `vite.config.js`).
 
 ### **Available Scripts**
 
-#### `npm start`
-Runs the app in development mode with hot reloading and lint error display.
+#### `npm run dev`
+Runs the Vite dev server with hot reloading.
 
 #### `npm run build`
-Creates optimized production build in the `build` folder.
+Creates an optimized production build in the `dist` folder.
 - JavaScript bundle: ~75KB (gzipped)
 - CSS bundle: ~6KB (gzipped)
 - Performance optimized for fast loading
 
 #### `npm test`
-Launches the test runner in interactive watch mode.
+Runs the Vitest unit and component tests once (`npm run test:watch` to watch).
 
-#### `npx serve -s build`
+#### `npm run lint`
+Runs ESLint (flat config in `eslint.config.js`).
+
+#### `npm run test:e2e`
+Builds an e2e bundle into `dist-e2e/` and runs the Playwright suite in Chromium, WebKit and Firefox.
+`npm run test:visual` runs only the screenshot tests; refresh baselines with
+`npx playwright test --grep @visual --update-snapshots` and review every changed image.
+
+#### `npm run verify`
+The regression gate: lint, unit tests, build and e2e.
+
+#### `npm run preview`
 Serves the production build locally for testing.
 
 ## 🎨 Design & Features

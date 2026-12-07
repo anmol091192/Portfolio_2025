@@ -1,5 +1,5 @@
 // File: src/App.js
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import './App.css';
 
 import Contact from './sections/Contact/Contact';
@@ -16,7 +16,7 @@ function App() {
     // Wait for all sections to render and then scroll to home
     const scrollToHome = () => {
       // Force a reflow to ensure all sections are rendered
-      // eslint-disable-next-line no-unused-expressions
+       
       document.body.offsetHeight; // Force reflow
       
       const home = document.getElementById('home');
@@ -41,7 +41,35 @@ function App() {
 
     // Call immediately and also with a small delay to ensure it works
     scrollToHome();
-    setTimeout(scrollToHome, 100); // Backup call with shorter delay
+    const backup = setTimeout(scrollToHome, 100); // Backup call with shorter delay
+
+    // Web fonts swap in after first paint and change the sections' heights,
+    // which moves #home. On a slow device that happens after both calls
+    // above, leaving the visitor parked part-way up the page (e2e caught it
+    // 20px off under load, even after document.fonts.ready had resolved).
+    // So, while the page settles, re-anchor whenever <main> changes size,
+    // and stop as soon as the visitor does anything or after a few seconds.
+    const SETTLE_MS = 15000;
+    const events = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    const main = document.getElementById('main-content');
+    let observer = null;
+    const stop = () => {
+      observer?.disconnect();
+      observer = null;
+      events.forEach((e) => window.removeEventListener(e, stop));
+    };
+    if (main && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(() => scrollToHome());
+      observer.observe(main);
+      events.forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    }
+    const settleTimer = setTimeout(stop, SETTLE_MS);
+
+    return () => {
+      clearTimeout(backup);
+      clearTimeout(settleTimer);
+      stop();
+    };
   }, []);
 
   const personalInfo = getPersonalInfo();
@@ -66,7 +94,9 @@ function App() {
         <Home />
       </main>
 
-      <footer className="bg-black/40 backdrop-blur-md text-gray-300 py-6 px-4 text-center border-t border-white/10">
+      {/* Solid navy, not translucent black: the footer sits on the bare
+          (white) body, so bg-black/40 rendered as #999 and failed contrast. */}
+      <footer className="bg-[#05080F] text-gray-300 py-6 px-4 text-center border-t border-white/10">
         <p className="text-sm">
           © {new Date().getFullYear()} {personalInfo.name}
         </p>

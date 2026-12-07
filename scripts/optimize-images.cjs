@@ -3,7 +3,7 @@
  * One-off dev utility to convert the site's raster background/profile images
  * to WebP. Not part of the build — run manually with:
  *
- *   node scripts/optimize-images.js
+ *   node scripts/optimize-images.cjs
  *
  * Background images (PNG/JPG photographs) are resized to a max width of
  * 1920px (only downscaled, never upscaled) and encoded to WebP quality 78.
@@ -80,7 +80,7 @@ async function convertProfileImage() {
 
 async function main() {
   for (const file of BACKGROUND_FILES) {
-    // eslint-disable-next-line no-await-in-loop
+     
     await convertBackground(file);
   }
   await convertProfileImage();

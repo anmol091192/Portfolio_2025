@@ -1,5 +1,5 @@
 // File: src/components/AltitudeGauge/AltitudeGauge.js
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import useActiveSection, { SECTION_ORDER } from '../../hooks/useActiveSection';
 import { subscribe } from '../../hooks/useScrollProgress';
 import RocketIcon from '../icons/RocketIcon';
@@ -138,14 +138,14 @@ const AltitudeGauge = () => {
                 setIsScrolling(false);
               }, 100);
             }
-          } catch (error) {
+          } catch {
             fallbackScroll();
           }
         };
 
         try {
           requestAnimationFrame(scroll);
-        } catch (error) {
+        } catch {
           fallbackScroll();
         }
       } else {
@@ -153,7 +153,7 @@ const AltitudeGauge = () => {
           targetSection.scrollIntoView({ behavior: 'smooth', block: 'start', inline: 'nearest' });
           clearTimeout(safetyTimeout);
           setTimeout(() => setIsScrolling(false), 1000);
-        } catch (error) {
+        } catch {
           fallbackScroll();
         }
       }

@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Browser scroll anchoring fights the app's own anchoring to #home (App.js):
+   the sections' parallax transforms move with scroll, so Chrome's anchor
+   corrections drifted the initial position by ~20px under load. The app
+   re-anchors itself while the page settles, so the browser must not. */
+html {
+  overflow-anchor: none;
+}
+
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;

@@ -1,11 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const CertificationCard = ({ 
   name, 
   issuer, 
   issueDate, 
   expiryDate,
-  credentialId,
   credentialUrl,
   skills,
   description,

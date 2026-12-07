@@ -118,7 +118,7 @@
         ],
         "techStack": ["React 19", "Tailwind CSS", "EmailJS", "JavaScript", "HTML5", "CSS3", "Netlify"],
         "githubUrl": "https://github.com/anmol091192/Portfolio_2025",
-        "deploymentUrl": "https://anmolkhandekar.netlify.app/"
+        "deploymentUrl": "https://anmolk.dev/"
       },
       {
         "name": "InsightForge: AI Business Intelligence Q&A",
@@ -199,7 +199,6 @@
           "LLM Benchmarking", "Stable Diffusion"
         ],
         "description": "Comprehensive program covering cutting-edge generative AI concepts including prompt engineering, large language models, attention mechanisms, and LLM fine-tuning. Mastered in-demand tools for building intelligent systems and AI applications.",
-        "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Purdue_Boilermakers_logo.svg/512px-Purdue_Boilermakers_logo.svg.png",
         "verified": true,
         "certificatePdf": "/assets/certificates/Purdue_CourseCompletion_Certificate.pdf"
       },
@@ -216,7 +215,6 @@
           "Fine-tuning Strategies", "Model Evaluation", "LLM Deployment"
         ],
         "description": "Advanced course focused on building and training large language models from scratch. Covered architectural design, training methodologies, optimization techniques, and deployment strategies for enterprise-scale LLM applications.",
-        "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Purdue_Boilermakers_logo.svg/512px-Purdue_Boilermakers_logo.svg.png",
         "verified": true,
         "certificatePdf": "/assets/certificates/Purdue_BuildingLLM_certificate.pdf"
       },
@@ -233,7 +231,6 @@
           "Technical Documentation", "User Experience Design", "AI Ethics Implementation"
         ],
         "description": "Culminating capstone project demonstrating practical application of generative AI concepts through a comprehensive real-world solution. Integrated multiple AI technologies to solve complex business challenges with measurable impact.",
-        "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Purdue_Boilermakers_logo.svg/512px-Purdue_Boilermakers_logo.svg.png",
         "verified": true,
         "certificatePdf": "/assets/certificates/Purdue_Capstone_Certificate.pdf"
       },
@@ -250,7 +247,6 @@
           "Performance Benchmarking", "Architecture Optimization", "Multi-modal Systems"
         ],
         "description": "Comprehensive study of AI model architectures covering design principles, performance optimization, and scalability considerations. Explored various architectural patterns and their applications in real-world AI systems.",
-        "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Purdue_Boilermakers_logo.svg/512px-Purdue_Boilermakers_logo.svg.png",
         "verified": true,
         "certificatePdf": "/assets/certificates/Purdue_ModelAndArchitecture_Certificate.pdf"
       },
@@ -266,7 +262,6 @@
           "File Operations", "Libraries and Modules", "Python for AI/ML"
         ],
         "description": "Foundational course covering Python programming fundamentals, data structures, OOP concepts, and essential libraries for AI/ML development as part of the Applied Generative AI Specialization.",
-        "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Purdue_Boilermakers_logo.svg/512px-Purdue_Boilermakers_logo.svg.png",
         "verified": true,
         "certificatePdf": "/assets/certificates/Purdue_PythonBasics_Certificate.pdf"
       }

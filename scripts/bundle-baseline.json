@@ -1,0 +1,6 @@
+{
+  "_note": "Phase 0 bundle sizes in KB gzip. check-bundle-size.mjs (Phase 3) budgets growth of the main entry against vite.entryJs.",
+  "measuredAt": "2026-12-07",
+  "cra": { "entryJs": 77.28, "css": 8.72 },
+  "vite": { "entryJs": 76.31, "css": 10.9 }
+}

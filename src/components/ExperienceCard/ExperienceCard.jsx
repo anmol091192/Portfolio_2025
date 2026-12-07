@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 const ExperienceCard = ({ company, position, location, duration, achievements }) => {
   const [isExpanded, setIsExpanded] = useState(false);
