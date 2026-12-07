@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { SRGBColorSpace, TextureLoader } from 'three';
 import { getPersonalInfo } from '../../data/usePortfolioData';
 import { useJourney, useJourneyFlags } from '../hooks/useJourneyProgress';
+import { pullAnchor } from '../lib/blackHole';
 import { flameAt } from '../lib/flame';
 import { damp } from '../lib/progress';
 import { anchorAt, DESKTOP_MIN_WIDTH, rocketKeyframes, rocketScreenBox, screenToWorld, worldHeight } from '../lib/placement';
@@ -32,6 +33,7 @@ const RocketRig = ({ loadTexture = (src, onLoad) => new TextureLoader().load(src
   const frames = useMemo(() => rocketKeyframes(), []);
   const box = useRef();
   const yaw = useRef();
+  const lights = useRef();
   const flame = useRef(flameAt(0));
   const time = useRef(0);
   const pointer = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
@@ -67,13 +69,15 @@ const RocketRig = ({ loadTexture = (src, onLoad) => new TextureLoader().load(src
     if (!desktop || document.hidden || !box.current) return;
     if (!freeze) time.current += dt;
     const t = time.current;
-    const a = anchorAt(journey.current, frames);
+    // The ending pulls the rocket into the black hole, then the light.
+    const a = pullAnchor(anchorAt(journey.current, frames), journey.current);
     const D = camera.position.z; // the rocket lives on the z = 0 plane
     const H = worldHeight(camera.fov, D);
     const { wx, wy } = screenToWorld(a, size.width / size.height, camera.fov, D);
     const bob = Math.sin(t * 1.4) * 0.004 * H;
     box.current.position.set(wx, wy + bob, 0);
-    box.current.scale.setScalar(a.h * H);
+    box.current.scale.set(a.h * H, a.h * H * a.stretch, a.h * H);
+    if (lights.current) lights.current.children.forEach((l) => (l.intensity = l.userData.base * (1 - a.dim)));
 
     const ptr = pointer.current;
     ptr.x = damp(ptr.x, ptr.tx, 3, dt);
@@ -84,7 +88,9 @@ const RocketRig = ({ loadTexture = (src, onLoad) => new TextureLoader().load(src
       yaw.current.rotation.x = ptr.y * 0.08;
     }
     flame.current = flameAt(journey.current);
-    if (debug) document.documentElement.dataset.rocketBox = JSON.stringify(rocketScreenBox(a, size));
+    if (debug) {
+      document.documentElement.dataset.rocketBox = JSON.stringify(rocketScreenBox({ ...a, h: a.h * a.stretch }, size));
+    }
     // Idle bob and flame flicker are continuous; frozen frames are not.
     if (!freeze) invalidate();
   });
@@ -92,9 +98,11 @@ const RocketRig = ({ loadTexture = (src, onLoad) => new TextureLoader().load(src
   if (!desktop) return null;
   return (
     <group ref={box} name="rocket-rig">
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[-3, 4, 5]} intensity={2.6} />
-      <directionalLight position={[4, -2, 2]} intensity={0.9} color="#4da6ff" />
+      <group ref={lights}>
+        <ambientLight intensity={1.1} userData={{ base: 1.1 }} />
+        <directionalLight position={[-3, 4, 5]} intensity={2.6} userData={{ base: 2.6 }} />
+        <directionalLight position={[4, -2, 2]} intensity={0.9} userData={{ base: 0.9 }} color="#4da6ff" />
+      </group>
       <group ref={yaw}>
         <group scale={MODEL_SCALE} position={[0, MODEL_OFFSET, 0]}>
           <Rocket photo={photo} />

@@ -114,8 +114,21 @@ select {
 
 /* While the WebGL canvas draws a layer, its static DOM version steps aside.
    Phase 3 draws the JWST photos; later phases add the rocket and scenes. */
-html[data-webgl='on'] .stage__backdrop[data-backdrop='jwst'] {
+html[data-webgl='on'] .stage__backdrop[data-backdrop='jwst'],
+html[data-webgl='on'] .stage__backdrop[data-backdrop='blackhole'],
+html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
   visibility: hidden;
+}
+
+/* The white flash into the Singularity (SingularityFlash): invisible until
+   it animates, and never in the way of a click. */
+.singularity-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Desktop: the 3D rocket (Phase 4) replaces the static one where the canvas
@@ -124,12 +137,16 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='jwst'] {
    because the 3D rocket sits under it while the static one sat above. */
 @media (min-width: 1024px) {
   html[data-webgl='on'] .stage[data-scene='jwst'] .stage__rocket,
+  html[data-webgl='on'] .stage[data-scene='blackhole'] .stage__rocket,
+  html[data-webgl='on'] .stage[data-scene='singularity'] .stage__rocket,
   html[data-webgl='on'] .stage--home .stage__rocket,
   html[data-webgl='on'] .stage--home [data-backdrop='earth'] {
     visibility: hidden;
   }
 
-  html[data-webgl='on'] .stage[data-scene='jwst'] .stage__scrim {
+  html[data-webgl='on'] .stage[data-scene='jwst'] .stage__scrim,
+  html[data-webgl='on'] .stage[data-scene='blackhole'] .stage__scrim,
+  html[data-webgl='on'] .stage[data-scene='singularity'] .stage__scrim {
     background: linear-gradient(
       90deg,
       rgba(5, 8, 15, 0.05) 0%,

@@ -17,6 +17,7 @@ import { scrollForProgress, stopSpans } from './three/lib/progress';
 import { readTestHooks, TEST_HOOKS_ENABLED } from './three/lib/testHooks';
 import JourneyCanvasMount from './three/JourneyCanvasMount';
 import DebugOverlay from './components/DebugOverlay/DebugOverlay';
+import SingularityFlash from './components/SingularityFlash/SingularityFlash';
 
 /** Section component per journey stop. Every SECTION_ORDER id must have one. */
 const SECTIONS = {
@@ -88,6 +89,7 @@ function App() {
       </a>
 
       <JourneyCanvasMount />
+      <SingularityFlash />
       {debug && <DebugOverlay />}
       <MissionRail />
 

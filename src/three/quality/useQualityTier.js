@@ -10,10 +10,12 @@ const deviceSignals = () => ({
 /**
  * The render quality tier. Picked synchronously from the device on first
  * render; `reportFrame(dt)` feeds measured frame times, and a slow average
- * can only ever lower the tier (never flap back up mid-visit).
+ * can only ever lower the tier (never flap back up mid-visit). `pinned`
+ * (the ?tier= test hook) fixes it.
  */
-const useQualityTier = () => {
-  const [tier, setTier] = useState(() => pickTier(deviceSignals()));
+const useQualityTier = (pinned = null) => {
+  const [measuredTier, setTier] = useState(() => pickTier(deviceSignals()));
+  const tier = pinned || measuredTier;
   const sampler = useRef(fpsSampler(90));
   const rank = { low: 0, medium: 1, high: 2 };
 

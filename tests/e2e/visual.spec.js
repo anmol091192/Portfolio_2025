@@ -66,3 +66,31 @@ test.describe('liftoff @visual', () => {
     });
   }
 });
+
+/**
+ * The ending: the black hole at Certificates stop progress 0.2, 0.6, 0.95
+ * and the Singularity after the flash, at both sizes (compare with the
+ * mock frames). ?freeze stops shader time, so frames are deterministic.
+ */
+test.describe('ending @visual', () => {
+  test.beforeEach(() => test.skip(test.info().project.name !== 'chromium', 'WebGL baselines use the chromium project'));
+
+  const FRAMES = [
+    ['blackhole-0-2', 'certificates', 0.2],
+    ['blackhole-0-6', 'certificates', 0.6],
+    ['blackhole-0-95', 'certificates', 0.95],
+    ['singularity', 'contact', 0.5],
+  ];
+  for (const [name, viewport] of Object.entries(VIEWPORTS)) {
+    for (const [shot, id, sp] of FRAMES) {
+      test(`webgl ${shot} (${name})`, async ({ page }) => {
+        await page.setViewportSize(viewport);
+        const [a, b] = stopRange(id);
+        await page.goto(`/?freeze&p=${(a + (b - a) * sp).toFixed(4)}`);
+        await page.waitForFunction(() => document.documentElement.dataset.webgl === 'on');
+        await page.waitForTimeout(1500);
+        await expect(page).toHaveScreenshot(`webgl-${shot}-${name}.png`, { maxDiffPixelRatio: 0.02 });
+      });
+    }
+  }
+});

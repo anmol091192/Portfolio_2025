@@ -53,6 +53,8 @@ test('"Scroll to ignite" lifts off and "Relaunch from Earth" returns', async ({ 
   await jumpTo(page, 'contact');
   await page.getByRole('button', { name: /Relaunch from Earth/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ timeout: 10_000 });
+  const earth = page.getByRole('navigation', { name: 'Journey' }).getByRole('button', { name: 'EARTH' });
+  await expect(earth).toHaveAttribute('aria-current', 'step', { timeout: 10_000 });
 });
 
 test('"Launch app" links point at the live apps and open safely', async ({ page }) => {

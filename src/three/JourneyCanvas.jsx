@@ -15,7 +15,7 @@ import SceneDirector from './scenes/SceneDirector';
  */
 const JourneyCanvas = ({ onReady }) => {
   const hooks = useMemo(() => readTestHooks(window.location.search, TEST_HOOKS_ENABLED), []);
-  const { tier, settings, reportFrame } = useQualityTier();
+  const { tier, settings, reportFrame } = useQualityTier(hooks.tier);
 
   return (
     <div className="journey-canvas" aria-hidden="true" data-tier={tier}>
@@ -41,7 +41,7 @@ const JourneyCanvas = ({ onReady }) => {
           debug={hooks.debug}
           tier={tier}
           settings={settings}
-          reportFrame={hooks.freeze ? undefined : reportFrame}
+          reportFrame={hooks.freeze || hooks.tier ? undefined : reportFrame}
           onFirstFrame={onReady}
         >
           <SceneDirector />

@@ -154,3 +154,33 @@ noticed during the build phases (plan §4 rule 8).
   values, so the HUD doesn't jitter.
 - Bundle: the three.js chunk is now 238.7 KB of its 250 KB budget, with
   Phase 6's shader still to come.
+
+### Phase 6
+
+- **Frame rate.** On the real GPU (headed Chromium on this Mac, one
+  worker) the black hole holds 60 fps on both the high and low tiers (the
+  vsync cap). In the headless e2e run, Chromium renders with SwiftShader
+  (software) beside three other workers, so the logged 12–30 fps measures
+  the test machine, not the site. A `?tier=low|medium|high` test hook pins
+  the tier for these samples (inert in production).
+- **The black hole and Singularity also run on phones**, centred at the top
+  of the screen, like the JWST photos. The rocket stays the static SVG
+  there (Phase 4).
+- **The flash is a DOM layer**, not part of the shader. It plays only when
+  the visitor scrolls in from the black hole's second half. A jump
+  (instant rail click, deep link, `?p=`) skips it, and it doesn't play
+  without WebGL. "The contact form fades in after the flash" is the white
+  layer fading off the form. The form itself is never hidden or disabled,
+  so it works whether or not the flash has played (e2e checks it just past
+  the boundary).
+- **Lighter scrim for the ending on desktop**, as for the JWST stops: the
+  original left-side scrim greyed the gold disk and the Singularity's core.
+  The text side keeps its dark scrim.
+- The rocket dims by lowering its lights; the porthole photo is unlit, so
+  it stays bright as the rocket falls in. That reads well, so it is kept.
+- The Phase 4 note that Certificates and Contact still use their opaque CSS
+  scenes is resolved: with WebGL on, both CSS scenes and the static rocket
+  step aside.
+- Bundle: the three.js chunk is now 242 of 250 KB. The flash logic lives in
+  `journey/flash.js`, so the main bundle doesn't pull in 3D code (entry
+  73.97 KB).
