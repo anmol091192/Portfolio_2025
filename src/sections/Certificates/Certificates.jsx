@@ -30,6 +30,14 @@ const SceneCaption = ({ caption }) => (
       {caption.title}
     </p>
     <p className="now-passing__caption">{caption.text}</p>
+    {caption.source && (
+      <p className="now-passing__credit">
+        <a href={caption.source.url} target="_blank" rel="noopener noreferrer">
+          {caption.source.label}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </p>
+    )}
   </aside>
 );
 

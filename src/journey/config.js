@@ -78,7 +78,7 @@ export const JOURNEY = [
   {
     id: 'certificates',
     name: 'Certificates',
-    sceneName: 'EVENT HORIZON',
+    sceneName: 'TON 618',
     label: 'CERTIFICATES',
     scene: 'blackhole',
     accent: 'gold',

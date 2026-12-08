@@ -434,6 +434,16 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
   color: #aebbd2;
 }
 
+.now-passing__credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.now-passing__credit a:hover {
+  color: var(--text);
+}
+
 /* ---------- mission rail ---------- */
 
 .rail {

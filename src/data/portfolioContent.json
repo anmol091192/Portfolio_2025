@@ -443,9 +443,13 @@
     ],
     "headline": "Pulled in by learning",
     "sceneCaption": {
-      "eyebrow": "Rendered live — not a JWST image",
-      "title": "A spinning black hole",
-      "text": "Gravity bends light from the far side of the disk up and over the shadow, so you see the ring top and bottom at once."
+      "eyebrow": "Modelled on a real black hole",
+      "title": "TON 618",
+      "text": "One of the most massive black holes known: an estimated 40–66 billion times the mass of the Sun, powering a quasar whose light left it about 10.8 billion years ago. No one has photographed it, so this is a live rendering.",
+      "source": {
+        "label": "About TON 618",
+        "url": "https://en.wikipedia.org/wiki/TON_618"
+      }
     }
   },
   "contact": {

@@ -13,8 +13,9 @@ const UNIFORMS = () => ({
 });
 
 /**
- * The black hole at Certificates (plan Phase 6). Rendered live, not a JWST
- * image: the stop's caption card says so. All values come from
+ * The black hole at Certificates (plan Phase 6), modelled on TON 618.
+ * Rendered live (no photograph of it exists): the stop's caption card says
+ * so and links a source. All values come from
  * blackHoleUniforms / endingWeights (pure).
  */
 const BlackHole = () => {

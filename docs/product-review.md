@@ -189,6 +189,17 @@ listed for the owner.
     "lights the photo with the scene…".
   - Baselines: the desktop WebGL frames with the rocket in view.
 
+- **The black hole is now modelled on TON 618** (owner request: "an actual
+  black hole, the biggest we have"). The Certificates caption names it
+  and gives its estimated mass as 40–66 billion Suns (estimates differ:
+  66 billion is the older, most-quoted figure, 40.7 billion a later
+  revision). The light-travel time is about 10.8 billion years. The
+  caption says no photograph exists, so this is a live rendering, and
+  links a source. The flight plan lists the stop as "TON 618". The 2025
+  Cosmic Horseshoe black hole (about 36 billion Suns, measured more
+  directly) was considered; TON 618 was chosen because it is a quasar
+  with a bright disk, which matches the shader.
+
 ## Owner actions
 
 1. Rename the EmailJS variables `REACT_APP_*` → `VITE_*` in Netlify and in

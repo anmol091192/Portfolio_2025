@@ -21,10 +21,18 @@ describe('Certificates', () => {
     }
   });
 
-  it('says the black hole is rendered, not a JWST image', () => {
+  // The black hole is modelled on a real one (TON 618), but nobody has
+  // photographed it: the caption must say so, and point to a source.
+  it('names the real black hole it is modelled on, says it is a rendering, and links a source', () => {
     render(<Certificates />);
-    const caption = screen.getByRole('complementary', { name: /not a JWST image/i });
-    expect(within(caption).getByText('Rendered live — not a JWST image')).toBeInTheDocument();
+    const { sceneCaption } = content.certificates;
+    const caption = screen.getByRole('complementary', { name: sceneCaption.eyebrow });
+    expect(within(caption).getByText('TON 618')).toBeInTheDocument();
+    expect(caption).toHaveTextContent(/rendering/i);
+    expect(caption).toHaveTextContent(/40–66 billion/);
+    const source = within(caption).getByRole('link', { name: new RegExp(sceneCaption.source.label) });
+    expect(source).toHaveAttribute('href', sceneCaption.source.url);
+    expect(source).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('orders featured certificates first without mutating the input', () => {
