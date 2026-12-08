@@ -120,9 +120,14 @@ listed for the owner.
 
 ### F9. Owner: content differences from the resume
 
-- The resume says "Egen Solution"; the site says "Egen Solutions". Which is right?
-- The M.S. in Computer Science (Texas A&M University–Kingsville, 2016–2018)
-  is on the resume but not on the site. Add an education entry if wanted.
+- Settled: "Egen Solutions" (owner). The site keeps it; the resume PDF's
+  "Egen Solution" is the typo.
+- Done: an Education list now ends Experience, from the resume's
+  Education section: the M.S. in Computer Science (Texas A&M
+  University – Kingsville, Aug 2016 – May 2018, GPA 3.9) and the Applied
+  Generative AI Specialization (Purdue University, May 2025 – Aug 2025).
+  It sits in Experience because About already fills one screen.
+  Test: `Experience.test.jsx`.
 - Everything else matches the resume word for word: roles, dates, locations,
   achievements and the summary metrics (50%+, 60%, 2d → 15m, 7+ yrs).
 
@@ -259,8 +264,8 @@ listed for the owner.
    locally).
 3. Confirm the gallery licence ("CC BY 4.0" for robot picks) on
    https://esawebb.org/copyright. The seed credits are now verified (F3).
-4. Fix or remove the two Streamlit demo links (F8); settle "Egen
-   Solution(s)" and the education entry (F9).
+4. Fix or remove the two Streamlit demo links (F8). Optionally correct
+   "Egen Solution" to "Egen Solutions" in the resume PDF (F9).
 5. Review the mock copy ("Pulled in by learning", "Where it all begins",
    the new "The form can't send messages right now…").
 6. Add app details only you know (Hirevo's backend; whether to mention

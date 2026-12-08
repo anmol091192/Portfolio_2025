@@ -158,7 +158,22 @@
       }
     ],
     "imageSlot": "experience",
-    "headline": "Professional Journey"
+    "headline": "Professional Journey",
+    "educationTitle": "Education",
+    "education": [
+      {
+        "degree": "M.S., Computer Science",
+        "school": "Texas A&M University – Kingsville",
+        "dates": "Aug 2016 – May 2018",
+        "note": "GPA: 3.9"
+      },
+      {
+        "degree": "Applied Generative AI Specialization",
+        "school": "Purdue University",
+        "dates": "May 2025 – Aug 2025",
+        "note": "LLMs, RAG, LangChain, Agentic AI, Prompt Engineering, Generative AI Governance, Azure AI Studio"
+      }
+    ]
   },
   "projects": {
     "title": "Projects",

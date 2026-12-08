@@ -69,6 +69,22 @@ const Experience = () => {
           <Role key={`${role.company}-${role.duration}`} role={role} />
         ))}
       </ol>
+      <h3 className="eyebrow education__title" id="education-title">
+        {experience.educationTitle}
+      </h3>
+      <ul className="stack" aria-labelledby="education-title" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        {experience.education.map((e) => (
+          <li key={e.degree} className="card glass">
+            <div className="card__meta mono">
+              <span>{e.dates}</span>
+            </div>
+            <h4 className="card__title">
+              {e.degree} · {e.school}
+            </h4>
+            <p className="card__text">{e.note}</p>
+          </li>
+        ))}
+      </ul>
     </StageSection>
   );
 };

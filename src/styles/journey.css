@@ -295,6 +295,10 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
   color: var(--muted);
 }
 
+.education__title {
+  margin: 28px 0 12px;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
