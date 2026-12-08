@@ -49,10 +49,11 @@ export const Backdrop = ({ scene, image }) => {
         <div className="scene--blackhole" style={{ position: 'absolute', inset: 0 }}>
           <div className="scene-stars" />
           <div className="blackhole">
-            <div className="blackhole__halo" />
-            <div className="blackhole__disk" />
+            <div className="blackhole__arch" />
+            <div className="blackhole__under" />
+            <div className="blackhole__band blackhole__band--far" />
             <div className="blackhole__shadow" />
-            <div className="blackhole__band" />
+            <div className="blackhole__band blackhole__band--near" />
           </div>
         </div>
       )}

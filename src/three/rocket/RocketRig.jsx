@@ -6,7 +6,7 @@ import { useJourney, useJourneyFlags } from '../hooks/useJourneyProgress';
 import { pullAnchor } from '../lib/blackHole';
 import { flameAt } from '../lib/flame';
 import { damp } from '../lib/progress';
-import { anchorAt, DESKTOP_MIN_WIDTH, rocketKeyframes, rocketScreenBox, screenToWorld, worldHeight } from '../lib/placement';
+import { anchorAt, DESKTOP_MIN_WIDTH, idleMotion, rocketKeyframes, rocketScreenBox, screenToWorld, worldHeight } from '../lib/placement';
 import Rocket from './Rocket';
 import Flame from './Flame';
 import { SVG_HEIGHT } from './rocketProfile';
@@ -79,7 +79,9 @@ const RocketRig = ({ loadTexture = defaultLoad }) => {
     const D = camera.position.z; // the rocket lives on the z = 0 plane
     const H = worldHeight(camera.fov, D);
     const { wx, wy } = screenToWorld(a, size.width / size.height, camera.fov, D);
-    const bob = Math.sin(t * 1.4) * 0.004 * H;
+    // Bolted to the pad until ignition: no bob, sway, spin or tilt there.
+    const m = idleMotion(journey.current);
+    const bob = Math.sin(t * 1.4) * 0.004 * H * m;
     box.current.position.set(wx, wy + bob, 0);
     box.current.scale.set(a.h * H, a.h * H * a.stretch, a.h * H);
     if (lights.current) lights.current.children.forEach((l) => (l.intensity = l.userData.base * (1 - a.dim)));
@@ -87,10 +89,10 @@ const RocketRig = ({ loadTexture = defaultLoad }) => {
     const ptr = pointer.current;
     ptr.x = damp(ptr.x, ptr.tx, 3, dt);
     ptr.y = damp(ptr.y, ptr.ty, 3, dt);
-    box.current.rotation.z = -a.roll * DEG + Math.sin(t * 0.9) * 0.012 - ptr.x * 0.04;
+    box.current.rotation.z = -a.roll * DEG + (Math.sin(t * 0.9) * 0.012 - ptr.x * 0.04) * m;
     if (yaw.current) {
-      yaw.current.rotation.y = Math.sin(t * 0.6) * 0.12 + ptr.x * 0.15;
-      yaw.current.rotation.x = ptr.y * 0.08;
+      yaw.current.rotation.y = (Math.sin(t * 0.6) * 0.12 + ptr.x * 0.15) * m;
+      yaw.current.rotation.x = ptr.y * 0.08 * m;
     }
     flame.current = flameAt(journey.current);
     if (debug) {

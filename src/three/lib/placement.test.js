@@ -3,6 +3,9 @@ import { JOURNEY, ROCKET_MAX_H } from '../../journey/config';
 import {
   anchorAt,
   contentBoxes,
+  idleMotion,
+  IGNITION_AT,
+  LIFTOFF_AT,
   intersects,
   transitionBoxes,
   lerpAngle,
@@ -11,6 +14,7 @@ import {
   screenToWorld,
   worldToScreen,
 } from './placement';
+import { stopRange } from '../../journey/ranges';
 
 describe('screen <-> world', () => {
   it('round-trips within 1px for a fixed camera', () => {
@@ -133,5 +137,22 @@ describe('transitionBoxes', () => {
     expect(bPanel.bottom).toBe(200);
     // b's caption sits at the bottom of b's section, so it enters first.
     expect(boxes.find((b) => b.key === 'experience' && b.name === 'caption').bottom).toBe(96);
+  });
+});
+
+describe('idleMotion', () => {
+  const [a, b] = stopRange('home');
+  const home = (sp) => a + (b - a) * sp;
+
+  it('is 0 on the pad until ignition: the rocket stands still, no bob, sway or tilt', () => {
+    for (const sp of [0, 0.02, IGNITION_AT]) expect(idleMotion(home(sp))).toBe(0);
+  });
+
+  it('eases in during the climb and is full from lift-off on', () => {
+    const mid = idleMotion(home(0.3));
+    expect(mid).toBeGreaterThan(0);
+    expect(mid).toBeLessThan(1);
+    expect(idleMotion(home(LIFTOFF_AT))).toBe(1);
+    expect(idleMotion(0.5)).toBe(1);
   });
 });

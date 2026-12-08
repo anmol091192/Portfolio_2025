@@ -41,6 +41,17 @@ const smooth = (t) => t * t * (3 - 2 * t);
  */
 export const LIFTOFF_AT = 2 / 3; // of Home's range: its upper screen is centred there
 export const IGNITION_AT = 0.05; // of Home's range: liftoff.js TAKEOFF.start
+/**
+ * How much idle motion (bob, sway, slow spin, pointer tilt) the rocket has at
+ * journey progress p, 0..1. A rocket bolted to the pad doesn't drift, so it
+ * is 0 until ignition, eases in during the climb and is full from lift-off on.
+ */
+export const idleMotion = (p, journey = JOURNEY) => {
+  const [a, b] = stopRange('home', journey);
+  const t = Math.min(1, Math.max(0, (p - (a + (b - a) * IGNITION_AT)) / ((b - a) * (LIFTOFF_AT - IGNITION_AT))));
+  return t * t * (3 - 2 * t);
+};
+
 export const rocketKeyframes = (journey = JOURNEY, mode = 'desktop') => {
   const pick = (stop) => (mode === 'mobile' ? stop.mobile || stop.rocket : stop.rocket);
   const frames = [];

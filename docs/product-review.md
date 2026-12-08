@@ -232,6 +232,25 @@ listed for the owner.
     pad inside the ground…".
   - Baselines: `launch-pad-desktop` (no WebGL) and `webgl-liftoff-0`.
 
+- **Fixed: the rocket still bobbed on the pad** (owner feedback). The 3D
+  rocket's idle bob, sway, slow spin and pointer tilt ran on the pad too.
+  `idleMotion(p)` (placement.js) is 0 until ignition and eases to 1 by
+  lift-off; RocketRig scales all four by it.
+  Test: `placement.test.js` "idleMotion".
+
+- **The black hole now looks like the classic lensed-disk renderings**
+  (owner reference image), in the site's gold, orange and ember-red:
+  - a thin, streaked disk nearly edge-on, crossing in front of the shadow;
+  - the far side of the disk bent up into an arch over the top;
+  - the underside bent into a smaller ring below;
+  - a thin gold photon ring.
+  `blackHole.frag` samples one disk function for all three images. The
+  arch is found by bisection on the disk radius. Highlights roll off on
+  the brightest channel, so orange stays orange. The no-WebGL CSS version
+  (`.blackhole__arch/__under/__band`) draws the same shape. Uniforms and
+  framing are unchanged.
+  Baselines: `webgl-blackhole-*` and `certificates-*` (no WebGL).
+
 ## Owner actions
 
 1. Rename the EmailJS variables `REACT_APP_*` → `VITE_*` in Netlify and in
