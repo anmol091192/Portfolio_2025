@@ -200,6 +200,38 @@ listed for the owner.
   directly) was considered; TON 618 was chosen because it is a quasar
   with a bright disk, which matches the shader.
 
+- **Fixed: "Scroll to ignite" skipped the take-off** (owner feedback).
+  Native smooth scrolling covered the screen in a few hundred ms. The
+  button now runs a 4 s launch tween (`scrollToSection(id, { duration })`,
+  easeInOutQuart): it barely moves for the first half second, builds
+  speed, then eases into the lift-off screen. A wheel, touch, key or
+  pointer press hands control back at once. Reduced motion still jumps.
+  Tests: `scrollToSection.test.js` "with a duration".
+
+- **Fixed: the rocket looked like it hovered on the pad** (owner
+  feedback). Before ignition an idle flame and glow burned under it, and
+  it stood on a narrow pillar. Now the engine is cold until ignition
+  (`FLAMES.cold`; the plume, trail and glow fade in from nothing), and
+  the static pad rocket has no flame.
+  Tests: `flame.test.js` "is cold on the pad…" and "ignition".
+
+- **Fixed: the launch pad floated above the ground; redesigned** (owner
+  feedback). The old deck ended at the top of the curved horizon, which is
+  lower at the pad's x, so it hung about 8 px above the ground.
+  - `launchPad.js` (pure) now draws the pad side-on in the site's navy
+    palette: hold-down clamps under the fin tips, a launch table the engine
+    bell rests on, a launch mount with an exhaust opening, and a raised
+    concrete hardstand whose base sinks below the horizon at every aspect.
+  - Small warm deck lights; the tower stands on the hardstand; the cryo fog
+    and smoke start at deck level.
+  - The 3D scene and the static desktop pad both draw from the same layout,
+    so the switch from DOM to 3D stays seamless. The static desktop ground
+    now matches the 3D horizon. Phones keep their old ground; they show no
+    pad and no tower.
+  - Tests: `launchPad.test.js`, and `EarthScene.test.jsx` "builds the launch
+    pad inside the ground…".
+  - Baselines: `launch-pad-desktop` (no WebGL) and `webgl-liftoff-0`.
+
 ## Owner actions
 
 1. Rename the EmailJS variables `REACT_APP_*` → `VITE_*` in Netlify and in

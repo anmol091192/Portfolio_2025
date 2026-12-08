@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
-import { AdditiveBlending, Matrix4, Object3D, Quaternion, ShaderMaterial, Vector3 } from 'three';
+import { AdditiveBlending, Matrix4, Object3D, Quaternion, ShaderMaterial, Shape, Vector2, Vector3 } from 'three';
 import { useJourney, useJourneyFlags } from '../hooks/useJourneyProgress';
 import { liftoffAt } from '../lib/liftoff';
+import { GROUND_RADIUS, GROUND_TOP, PAD_COLORS, padLayout, TOWER } from '../lib/launchPad';
 import { stopProgress } from '../lib/progress';
 import { DESKTOP_MIN_WIDTH, worldHeight } from '../lib/placement';
 import { mulberry32 } from '../lib/stars';
@@ -11,8 +12,8 @@ import { prefersReducedMotion } from '../../utils/scrollToSection';
 
 /**
  * The launch pad and the take-off (plan Phase 5), positioned in the same
- * screen fractions as the static Home scenery (journey.css: tower at 81%,
- * ground ~110px from the bottom), so the switch from DOM to 3D is seamless.
+ * screen fractions as the static Home scenery (launchPad.js is shared by
+ * both), so the switch from DOM to 3D is seamless.
  * Everything the visitor sees comes from liftoffAt(stopProgress) (pure); this
  * component only applies those numbers. Desktop only, like the rocket.
  */
@@ -95,10 +96,26 @@ const EarthScene = () => {
     [skyMaterial, glow, getThree]
   );
 
-  // Lattice tower: two rails and zig-zag braces, one InstancedMesh.
-  const towerX = 0.81 + 15 / size.width;
-  const towerTop = 0.4125;
-  const towerBottom = 0.8625;
+  // The pad, side-on: hardstand on the ground, mount, table, clamps.
+  const pad = useMemo(() => padLayout(aspect), [aspect]);
+  const padShapes = useMemo(() => {
+    const shape = (poly) => new Shape(poly.map(([x, y]) => new Vector2(...at(x, y))));
+    return {
+      hardstand: shape(pad.hardstand),
+      hardstandEdge: shape(pad.hardstandEdge),
+      mount: shape(pad.mount),
+      exhaust: shape(pad.exhaust),
+      table: shape(pad.table),
+      tableEdge: shape(pad.tableEdge),
+      clamps: pad.clamps.map(shape),
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `at` derives from W and H
+  }, [pad, W, H]);
+
+  // Lattice tower: two rails and zig-zag braces, one InstancedMesh, standing on the hardstand.
+  const towerX = TOWER.x + 15 / size.width;
+  const towerTop = TOWER.top;
+  const towerBottom = pad.deckY;
   const railGap = 24 / size.width;
   const towerMatrices = useMemo(() => {
     const out = [];
@@ -132,7 +149,7 @@ const EarthScene = () => {
     const city = [];
     for (let i = 0; i < 70; i += 1) city.push(...at(r(), 0.885 + r() * 0.08));
     const mist = [];
-    for (let i = 0; i < 60; i += 1) mist.push(...at(0.68 + r() * 0.13, 0.83 + r() * 0.05));
+    for (let i = 0; i < 60; i += 1) mist.push(...at(0.69 + r() * 0.1, pad.deckY - 0.03 + r() * 0.03));
     const puffs = Array.from({ length: 14 }, () => [r() * 2 - 1, r(), 0.6 + r() * 0.8]);
     const lines = [];
     for (let i = 0; i < 40; i += 1) {
@@ -142,7 +159,7 @@ const EarthScene = () => {
     }
     return { city: new Float32Array(city), mist: new Float32Array(mist), puffs, lines: new Float32Array(lines) };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `at` derives from W and H
-  }, [W, H]);
+  }, [W, H, pad]);
 
   const towerMesh = useRef();
   useEffect(() => {
@@ -178,7 +195,7 @@ const EarthScene = () => {
       streaks.current.position.y = -((sp * 6) % 1) * H;
     }
     if (smoke.current) {
-      const base = new Vector3(...at(0.74, 0.86));
+      const base = new Vector3(...at(0.74, pad.deckY - 0.01));
       seeded.puffs.forEach(([side, phase, scale], i) => {
         const grow = lo.smoke * (0.5 + phase);
         const s = scale * grow * 0.22 * H;
@@ -208,8 +225,8 @@ const EarthScene = () => {
 
       <group position={[0, 0, Z]}>
         <group ref={ground} name="ground">
-          <mesh name="horizon" position={[0, (0.5 - 0.875) * H - 8 * H, 0]}>
-            <circleGeometry args={[8 * H, 128]} />
+          <mesh name="horizon" position={[0, (0.5 - GROUND_TOP) * H - GROUND_RADIUS * H, 0]}>
+            <circleGeometry args={[GROUND_RADIUS * H, 256]} />
             <meshBasicMaterial color="#05080f" />
           </mesh>
           <points name="city-lights">
@@ -231,14 +248,31 @@ const EarthScene = () => {
               <meshBasicMaterial color="#26344f" />
             </mesh>
           </group>
-          <mesh name="pad-mount" position={at(0.74, (0.685 + 0.875) / 2)}>
-            <boxGeometry args={[(rocketW * 0.7 / size.height) * H, (0.875 - 0.685) * H, 0.01]} />
-            <meshBasicMaterial color="#141d2e" />
+          {/* Behind the horizon, so its base sinks into the ground. */}
+          <mesh name="pad-hardstand" position={[0, 0, -0.02]}>
+            <shapeGeometry args={[padShapes.hardstand]} />
+            <meshBasicMaterial color={PAD_COLORS.hardstand} />
           </mesh>
-          <mesh name="pad-deck" position={at(0.74, 0.865)}>
-            <boxGeometry args={[0.12 * W, 0.02 * H, 0.01]} />
-            <meshBasicMaterial color="#1b263b" />
-          </mesh>
+          <group name="launch-pad" position={[0, 0, 0.01]}>
+            {[
+              ['pad-hardstand-edge', padShapes.hardstandEdge, PAD_COLORS.edge, 0],
+              ['pad-mount', padShapes.mount, PAD_COLORS.mount, 0.01],
+              ['pad-exhaust', padShapes.exhaust, PAD_COLORS.exhaust, 0.02],
+              ['pad-table', padShapes.table, PAD_COLORS.table, 0.02],
+              ['pad-table-edge', padShapes.tableEdge, PAD_COLORS.edge, 0.03],
+              ...padShapes.clamps.map((c, i) => [`pad-clamp-${i}`, c, PAD_COLORS.clamp, 0.01]),
+            ].map(([name, shape, color, z]) => (
+              <mesh key={name} name={name} position={[0, 0, z]}>
+                <shapeGeometry args={[shape]} />
+                <meshBasicMaterial color={color} />
+              </mesh>
+            ))}
+            {pad.lights.map(([x, y]) => (
+              <sprite key={x} position={[at(x, y)[0], at(x, y)[1], 0.04]} scale={[0.014 * H, 0.014 * H, 1]}>
+                <spriteMaterial map={glow} color={PAD_COLORS.light} transparent depthWrite={false} blending={AdditiveBlending} />
+              </sprite>
+            ))}
+          </group>
           <group ref={lights} name="searchlights">
             {[
               [0.6, 0.35],

@@ -588,11 +588,29 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
   background: radial-gradient(ellipse at 50% 100%, rgba(255, 224, 180, 0.3), transparent 70%);
 }
 
+.scene__ground--pad {
+  height: 16svh;
+}
+
+.scene__ground--phone {
+  display: none;
+}
+
+/* launchPad.js: the pad box is 0.8 x 0.4 screen heights, centred on the pad rocket (x 74%). */
+.scene__pad {
+  position: absolute;
+  left: calc(74% - 40svh);
+  top: 60svh;
+  width: 80svh;
+  height: 40svh;
+}
+
+/* Stands on the hardstand: launchPad.js TOWER (top 41.25%) to the deck (76.5%). */
 .scene__tower {
   position: absolute;
   left: 81%;
-  bottom: 110px;
-  height: 45svh;
+  top: 41.25svh;
+  height: 35.25svh;
   width: auto;
 }
 
@@ -1144,8 +1162,14 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
   }
 
   .home__commander,
-  .scene__tower {
+  .scene__tower,
+  .scene__pad,
+  .scene__ground--pad {
     display: none;
+  }
+
+  .scene__ground--phone {
+    display: block;
   }
 
   .telemetry {

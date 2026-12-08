@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { FLAMES, flameAt, flameState } from './flame';
+import { FLAMES, flameAt, flameState, ignition } from './flame';
 
 describe('flameState', () => {
-  it('idles at the start of home and lifts off by its upper screen', () => {
-    expect(flameState('home', 0)).toEqual(FLAMES.idle);
+  it('is cold on the pad before ignition, so the rocket stands on the pad instead of hovering', () => {
+    for (const sp of [0, 0.03, 0.05]) {
+      expect(flameState('home', sp).length).toBe(0);
+      expect(flameState('home', sp).intensity).toBe(0);
+    }
+    expect(flameState('home', 0.08).length).toBeGreaterThan(0); // ignition has started
+  });
+
+  it('lifts off by the upper screen of home', () => {
     expect(flameState('home', 2 / 3)).toEqual(FLAMES.liftoff);
   });
 
@@ -26,5 +33,19 @@ describe('flameState', () => {
       next.edge.forEach((v, k) => expect(Math.abs(v - prev.edge[k])).toBeLessThan(0.03));
       prev = next;
     }
+  });
+});
+
+describe('ignition', () => {
+  it('is 0 for a cold engine, so no plume, trail or glow is drawn on the pad', () => {
+    expect(ignition(FLAMES.cold)).toBe(0);
+    expect(ignition(flameState('home', 0))).toBe(0);
+  });
+
+  it('fades the glow in as the engine lights, and is full once burning', () => {
+    const lighting = ignition(flameState('home', 0.07));
+    expect(lighting).toBeGreaterThan(0);
+    expect(lighting).toBeLessThan(1);
+    for (const k of ['liftoff', 'deep', 'stretched', 'fading']) expect(ignition(FLAMES[k])).toBe(1);
   });
 });

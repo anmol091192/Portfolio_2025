@@ -4,16 +4,53 @@ import { flightPlan, stageEyebrow } from '../../journey/flightPlan';
 import { StageRocket } from '../../components/Stage/Stage';
 import TelemetryHud from '../../components/TelemetryHud/TelemetryHud';
 import { scrollToSection } from '../../utils/scrollToSection';
+import { PAD_COLORS, padLayout } from '../../three/lib/launchPad';
 
-/** Static launch-pad scenery: dusk sky, stars, glow, tower and ground. */
+/** "Scroll to ignite" climbs from the pad to lift-off over this long, so the take-off plays out. */
+const LAUNCH_SCROLL_MS = 4000;
+
+/**
+ * The launch pad drawn as an SVG in screen heights (the same units as the
+ * rocket's box): padLayout(1) gives x in screen heights, so the box below,
+ * centred on the rocket and sized in svh, puts every part exactly where the
+ * 3D pad draws it. The hardstand runs to the bottom; the ground covers it.
+ */
+const PAD_VIEW = { x: 0.74 - 0.4, y: 0.6, w: 0.8, h: 0.4 };
+const padPath = (poly) =>
+  `M${poly.map(([x, y]) => `${((x - PAD_VIEW.x) * 1000).toFixed(1)} ${((y - PAD_VIEW.y) * 1000).toFixed(1)}`).join('L')}Z`;
+const STATIC_PAD = padLayout(1, { toBottom: true });
+
+const StaticPad = () => (
+  <svg className="scene__pad" viewBox={`0 0 ${PAD_VIEW.w * 1000} ${PAD_VIEW.h * 1000}`} preserveAspectRatio="none">
+    <path d={padPath(STATIC_PAD.hardstand)} fill={PAD_COLORS.hardstand} />
+    <path d={padPath(STATIC_PAD.hardstandEdge)} fill={PAD_COLORS.edge} />
+    {STATIC_PAD.clamps.map((c, i) => (
+      <path key={i} d={padPath(c)} fill={PAD_COLORS.clamp} />
+    ))}
+    <path d={padPath(STATIC_PAD.mount)} fill={PAD_COLORS.mount} />
+    <path d={padPath(STATIC_PAD.exhaust)} fill={PAD_COLORS.exhaust} />
+    <path d={padPath(STATIC_PAD.table)} fill={PAD_COLORS.table} />
+    <path d={padPath(STATIC_PAD.tableEdge)} fill={PAD_COLORS.edge} />
+    {STATIC_PAD.lights.map(([x, y]) => (
+      <circle key={x} cx={(x - PAD_VIEW.x) * 1000} cy={(y - PAD_VIEW.y) * 1000} r="2.2" fill={PAD_COLORS.light} />
+    ))}
+  </svg>
+);
+
+/** Static launch-pad scenery: dusk sky, stars, glow, pad, tower and ground. */
 const PadScenery = () => (
   <div className="stage__backdrop scene--pad" aria-hidden="true" data-backdrop="earth">
     <div className="scene-stars" />
     <div className="scene__glow" />
+    <StaticPad />
     <svg className="scene__tower" viewBox="0 0 30 360" preserveAspectRatio="xMidYMax meet">
       <path d="M3 0V360M27 0V360M3 0L27 36L3 72L27 108L3 144L27 180L3 216L27 252L3 288L27 324L3 360" stroke="#1e2a40" strokeWidth="3" fill="none" />
     </svg>
-    <svg className="scene__ground" viewBox="0 0 1280 120" preserveAspectRatio="none">
+    {/* Desktop: matches the 3D horizon, top 87.5% down at the centre (launchPad.js GROUND_TOP). */}
+    <svg className="scene__ground scene__ground--pad" viewBox="0 0 1280 160" preserveAspectRatio="none">
+      <path d="M0 75Q640 -5 1280 75V160H0Z" fill="#05080f" />
+    </svg>
+    <svg className="scene__ground scene__ground--phone" viewBox="0 0 1280 120" preserveAspectRatio="none">
       <path d="M0 22Q640 -6 1280 22V120H0Z" fill="#05080f" />
     </svg>
   </div>
@@ -74,7 +111,7 @@ const Home = () => {
 
       <div id="launch-pad" className="home__screen" data-landing>
         <PadScenery />
-        <StageRocket anchor={stop.rocket} mobile={stop.mobile} flame="idle" />
+        <StageRocket anchor={stop.rocket} mobile={stop.mobile} flame="none" />
         <p className="home__commander mono" aria-hidden="true">
           {home.commander[0].toUpperCase()}
           <br />
@@ -96,7 +133,7 @@ const Home = () => {
             ))}
           </ul>
           <div className="home__actions">
-            <button type="button" className="btn btn--primary" onClick={() => scrollToSection('liftoff')}>
+            <button type="button" className="btn btn--primary" onClick={() => scrollToSection('liftoff', { duration: LAUNCH_SCROLL_MS })}>
               {home.ctaIgnite} <span aria-hidden="true">↑</span>
             </button>
             <a className="btn btn--ghost" href={personal.resume} download>

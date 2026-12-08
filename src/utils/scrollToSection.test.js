@@ -74,3 +74,81 @@ describe('scrollToSection', () => {
     expect(scrollTo).not.toHaveBeenCalled();
   });
 });
+
+describe('scrollToSection with a duration (the launch scroll)', () => {
+  const originalMatchMedia = window.matchMedia;
+  const originalRaf = window.requestAnimationFrame;
+  const originalCancel = window.cancelAnimationFrame;
+  let frames;
+  let now;
+  let scrollTo;
+
+  const step = (ms) => {
+    now += ms;
+    const queue = frames;
+    frames = [];
+    queue.forEach((cb) => cb(now));
+  };
+  const lastTop = () => scrollTo.mock.calls.at(-1)[0].top;
+
+  beforeEach(() => {
+    document.body.innerHTML = `<section id="home"><div id="liftoff"></div><div id="pad" data-landing></div></section>`;
+    window.scrollY = 1000;
+    place(document.getElementById('liftoff'), -1000); // document top 0, a screen-height above the pad
+    now = 0;
+    frames = [];
+    vi.spyOn(performance, 'now').mockImplementation(() => now);
+    window.requestAnimationFrame = (cb) => frames.push(cb);
+    window.cancelAnimationFrame = () => {
+      frames = [];
+    };
+    scrollTo = vi.fn(({ top }) => {
+      window.scrollY = top;
+    });
+    window.scrollTo = scrollTo;
+    mockMotion(false);
+  });
+
+  afterEach(() => {
+    window.matchMedia = originalMatchMedia;
+    window.requestAnimationFrame = originalRaf;
+    window.cancelAnimationFrame = originalCancel;
+    vi.restoreAllMocks();
+    document.body.innerHTML = '';
+  });
+
+  it('takes the whole duration to arrive, instead of a quick native smooth scroll', () => {
+    expect(scrollToSection('liftoff', { duration: 4000 })).toBe(0);
+    step(16);
+    expect(scrollTo).not.toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    step(2000 - 16);
+    expect(lastTop()).toBeGreaterThan(1000 - 1000 * 0.75); // not there yet at the halfway mark
+    expect(lastTop()).toBeLessThan(1000);
+    step(2000);
+    expect(lastTop()).toBe(0);
+    expect(frames).toHaveLength(0); // stops once it arrives
+  });
+
+  it('starts slowly, like a rocket leaving the pad', () => {
+    scrollToSection('liftoff', { duration: 4000 });
+    step(400); // first tenth of the time
+    expect(1000 - lastTop()).toBeLessThan(1000 * 0.02);
+  });
+
+  it('lets the visitor take over: a wheel or touch stops the tween', () => {
+    scrollToSection('liftoff', { duration: 4000 });
+    step(1000);
+    const calls = scrollTo.mock.calls.length;
+    window.dispatchEvent(new Event('wheel'));
+    step(1000);
+    step(1000);
+    expect(scrollTo.mock.calls.length).toBe(calls);
+  });
+
+  it('still jumps straight there when the visitor prefers reduced motion', () => {
+    mockMotion(true);
+    scrollToSection('liftoff', { duration: 4000 });
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'auto' });
+    expect(frames).toHaveLength(0);
+  });
+});

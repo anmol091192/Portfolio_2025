@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { AdditiveBlending, Color, ConeGeometry, DoubleSide, ShaderMaterial } from 'three';
 import { mulberry32 } from '../lib/stars';
 import { glowTexture } from './textures';
+import { ignition } from '../lib/flame';
 
 /**
  * The engine plume: an additive cone with scrolling noise, a short particle
@@ -47,6 +48,7 @@ const FRAG = /* glsl */ `
 const TRAIL = 24;
 
 const Flame = ({ state, time = 0 }) => {
+  const root = useRef();
   const cone = useRef();
   const trail = useRef();
   const glow = useRef();
@@ -98,6 +100,10 @@ const Flame = ({ state, time = 0 }) => {
   useFrame(() => {
     const s = state.current;
     if (!s) return;
+    // A cold engine (on the pad, before ignition) draws nothing at all.
+    const lit = ignition(s);
+    if (root.current) root.current.visible = lit > 0;
+    if (lit === 0) return;
     const u = cone.current?.material.uniforms;
     if (!u) return;
     u.uTime.value = time.current ?? time;
@@ -113,7 +119,7 @@ const Flame = ({ state, time = 0 }) => {
       const g = 0.1 + s.intensity * 0.06;
       glow.current.scale.set(g, g, 1);
       glow.current.material.color.setRGB(...s.edge);
-      glow.current.material.opacity = Math.min(1, 0.35 + s.intensity * 0.3);
+      glow.current.material.opacity = Math.min(1, 0.35 + s.intensity * 0.3) * lit;
     }
     const t = time.current ?? time;
     const geom = trail.current?.geometry;
@@ -131,7 +137,7 @@ const Flame = ({ state, time = 0 }) => {
   });
 
   return (
-    <group name="flame">
+    <group name="flame" ref={root}>
       <mesh name="flame-cone" ref={cone} material={material} geometry={coneGeometry} />
       <points name="flame-trail" ref={trail}>
         <bufferGeometry>

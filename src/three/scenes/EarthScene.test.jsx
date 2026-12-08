@@ -19,8 +19,23 @@ describe('EarthScene', () => {
     expect(tower).toHaveLength(1);
     expect(tower[0].instance.isInstancedMesh).toBe(true);
     expect(tower[0].instance.count).toBe(12);
-    for (const part of ['sky', 'ground', 'service-arm', 'smoke', 'ignition-flash', 'speed-streaks']) {
+    for (const part of ['sky', 'ground', 'service-arm', 'smoke', 'ignition-flash', 'speed-streaks', 'pad-hardstand', 'pad-mount', 'pad-table']) {
       expect(find(r, part), part).toHaveLength(1);
+    }
+  });
+
+  it('builds the launch pad inside the ground, so it falls away with it at lift-off', async () => {
+    const r = await ReactThreeTestRenderer.create(
+      <StaticJourney p={0}>
+        <EarthScene />
+      </StaticJourney>,
+      desktop
+    );
+    const ground = find(r, 'ground')[0].instance;
+    for (const part of ['pad-hardstand', 'launch-pad', 'pad-clamp-0', 'pad-clamp-1']) {
+      let n = find(r, part)[0].instance;
+      while (n && n !== ground) n = n.parent;
+      expect(n, part).toBe(ground);
     }
   });
 

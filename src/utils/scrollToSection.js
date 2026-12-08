@@ -7,9 +7,12 @@
  * screens tall and the visitor lands on the launch pad at its bottom, not on
  * its top). Any element id works, not only section ids.
  *
- * Replaces AltitudeGauge's mobile rAF tween: native smooth scrollTo is
- * supported on every browser the site targets, and one code path means one
- * set of bugs. Reduced motion (or `instant`) jumps without animation.
+ * Native smooth scrollTo is used by default. "Scroll to ignite" passes a
+ * `duration` instead: native smooth scrolling covers a screen in a few
+ * hundred ms, which skips the whole take-off, so the launch is a timed tween
+ * that starts slowly and builds speed like a rocket. Any wheel, touch, key or
+ * pointer press hands control back to the visitor. Reduced motion (or
+ * `instant`) always jumps without animation.
  */
 
 export const prefersReducedMotion = () =>
@@ -29,15 +32,44 @@ export const landingTop = (id) => {
   return Math.round(el.getBoundingClientRect().top + window.scrollY);
 };
 
+/** Slow off the pad, building speed, then easing into place (easeInOutQuart). */
+export const launchEase = (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2);
+
+const TAKEOVER_EVENTS = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+let stopTween = null;
+
+const tweenTo = (top, duration) => {
+  const from = window.scrollY;
+  const start = performance.now();
+  let raf = 0;
+  const stop = () => {
+    cancelAnimationFrame(raf);
+    TAKEOVER_EVENTS.forEach((type) => window.removeEventListener(type, stop));
+    if (stopTween === stop) stopTween = null;
+  };
+  const frame = () => {
+    const t = Math.min(1, (performance.now() - start) / duration);
+    window.scrollTo({ top: Math.round(from + (top - from) * launchEase(t)), left: 0, behavior: 'instant' });
+    if (t < 1) raf = requestAnimationFrame(frame);
+    else stop();
+  };
+  TAKEOVER_EVENTS.forEach((type) => window.addEventListener(type, stop, { passive: true }));
+  stopTween = stop;
+  raf = requestAnimationFrame(frame);
+};
+
 /**
  * Scroll to the landing point of `id`. Returns the target top, or null when
- * the id isn't in the DOM (nothing happens).
+ * the id isn't in the DOM (nothing happens). With `duration` (ms) the scroll
+ * is a timed launch tween rather than native smooth scrolling.
  */
-export const scrollToSection = (id, { instant = false } = {}) => {
+export const scrollToSection = (id, { instant = false, duration = 0 } = {}) => {
   const top = landingTop(id);
   if (top === null) return null;
-  const behavior = instant || prefersReducedMotion() ? 'auto' : 'smooth';
-  window.scrollTo({ top, left: 0, behavior });
+  stopTween?.();
+  const jump = instant || prefersReducedMotion();
+  if (duration > 0 && !jump) tweenTo(top, duration);
+  else window.scrollTo({ top, left: 0, behavior: jump ? 'auto' : 'smooth' });
   return top;
 };
 
