@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-11",
   "slots": {
-    "about": "cosmic-cliffs",
+    "about": "hubble-potm2610a",
     "experience": "hh-211",
     "projects": "cats-paw",
     "apps": "roman-carina-nebula-complex"
@@ -134,6 +134,28 @@
         "y": 0.59
       },
       "source": "manual"
+    },
+    {
+      "id": "hubble-potm2610a",
+      "title": "Lessons from a stellar instructor",
+      "caption": "This sparkling collection of stars is named Messier 30 (M30) after Charles Messier, the French astronomer who catalogued M30 and other diffuse objects that might be mistaken for comets.",
+      "credit": "ESA/Hubble & NASA, M. Libralato, G. Piotto, A. Sarajedini",
+      "license": "CC BY 4.0",
+      "sourceUrl": "https://esahubble.org/images/potm2610a/",
+      "telescope": "hubble",
+      "src": "/assets/images/gallery/hubble-potm2610a.webp",
+      "srcMobile": "/assets/images/gallery/hubble-potm2610a-portrait.webp",
+      "addedAt": "2026-12-11",
+      "publishedAt": "2026-11-05T09:00:00.000Z",
+      "focal": {
+        "x": 0.44,
+        "y": 0.62
+      },
+      "focalMobile": {
+        "x": 0.5,
+        "y": 0.62
+      },
+      "source": "hubble-potm"
     }
   ]
 }
