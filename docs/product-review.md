@@ -256,6 +256,71 @@ listed for the owner.
   framing are unchanged.
   Baselines: `webgl-blackhole-*` and `certificates-*` (no WebGL).
 
+- **Images from more telescopes: Webb, Hubble and Roman** (owner request:
+  more telescopes, without changing the look much).
+  - Why the robot never opened a PR: the dedicated ESA/Webb Picture of the
+    Month feed it read is empty (the run succeeded in 27 s with nothing to
+    add). The robot now reads the general image feeds of ESA/Webb and
+    ESA/Hubble (which also publishes a monthly picture) and keeps the
+    `potmNNNNx` entries, taking at most one image from each site. A live
+    dry run on 12 Dec 2026 (5 min, the servers are slow) proposed
+    Hubble's M30 for About (≤1.25× on every layout) and rejected 4 Webb
+    and 3 Hubble pictures as soft, dull or too bright. Ids get a telescope prefix (`webb-potm…`,
+    `hubble-potm…`) because both sites use the same `potmNNNNa` ids.
+  - Roman has no feed. `npm run gallery:add -- --url <page>` adds any image
+    from an esawebb.org, esahubble.org or science.nasa.gov asset page, with
+    `--slot`, `--pin`, `--dry-run` and `--force`.
+  - Renamed: `scripts/jwst` → `scripts/gallery`, `jwstGallery.json` →
+    `spaceGallery.json`, workflow "JWST monthly image" → "Space images",
+    npm scripts `jwst:*` → `gallery:*`.
+  - UI, kept deliberately small: the card's eyebrow drops "JWST" ("Now
+    passing · 02 / 07") and one mono line under the title names the
+    telescope and the light it sees ("Roman · Near-infrared"; the full
+    telescope name is in the tooltip). Same font, size and colour as the
+    other labels. The flight plan intro names the three telescopes.
+  - Gallery now: the 6 seeds plus Roman's Carina Nebula Complex on Live
+    Apps, replacing Pillars of Creation there (Pillars stays reachable
+    with the ‹ › arrows).
+- **Image quality review, every layout.** Each image is a full-screen
+  `object-fit: cover` backdrop, so a file looks soft when the screen it
+  covers needs it enlarged. Problems found in the old pipeline, all fixed:
+  - **Phones got a 3× upscale.** The 960 px file was picked by width, but a
+    portrait phone crops a landscape image to a narrow strip of its middle.
+    Now every image has a 9:16 portrait crop around its focal point
+    (1080 wide), served by `<picture>` to screens taller than 4:5, with the
+    matching `object-position`. Landscape screens use the focal point too.
+  - **Tall images could exceed the 2048 texture limit**; the desktop file is
+    now fitted inside 2048×2048.
+  - **Captions sometimes read "Picture of the Month…"** boilerplate; the
+    caption now skips sentences about the release.
+  - **New checks** (`scripts/gallery/lib/quality.mjs`, `filter.mjs`): the
+    enlargement on desktop (≤1.15×), ultrawide (≤1.35×), tablet and phone
+    (≤1.6×); empty black mosaic edges (≤5% of the border); and colour on
+    the rocket's side of a desktop screen (≥0.08). The PR lists the
+    enlargement for every layout and the file sizes.
+  - Measured on the current gallery: Pillars of Creation is soft on desktop
+    (1.66×), which is why Carina took its slot. Cat's Paw is a little over
+    on ultrawide (1.41×) and NGC 4254 on tablet (1.65×); both look fine and
+    are kept.
+  - Rejected while testing: Roman's uncropped mosaics (27–32% black
+    border; the robot now prefers the "cropped" download), Roman's Orion
+    (its bright core sits under the text on desktop, leaving the rocket's
+    side dull: 0.068), Fornax A and Abell 3128 (dull, 0.03). Roman's
+    Galactic Center fails ultrawide at 1.49×; add it with `--force` if
+    wanted.
+  - Carina's files: 2048×1448 (827 KB) and 1080×1920 (523 KB). Lower WebP
+    quality saved little, so q80 stays.
+  - The ESA image servers send about 80 KB/s, so downloads get 10 minutes,
+    page reads 60 s, the first run looks at 4 items per feed, and the
+    workflow may run for 45 minutes.
+  - Tests: `quality.test.mjs`, `logic.test.mjs`, `parse.test.mjs`
+    (Hubble and NASA pages from saved fixtures), `update-gallery.test.mjs`
+    (both commands, offline), `gallery.test.js` (`telescopeLine`),
+    `NowPassingCard.test.jsx`, `Stage.test.jsx`, and a data test requiring
+    a known telescope on every image.
+  - Still open, as before: on tall sections, the "Now passing" card sits
+    under the mission rail midway through the stop.
+
 ## Owner actions
 
 1. Rename the EmailJS variables `REACT_APP_*` → `VITE_*` in Netlify and in
@@ -272,7 +337,7 @@ listed for the owner.
    Steadfast's bring-your-own-key AI feature).
 7. After pushing: enable Settings → Actions → General → "Allow GitHub
    Actions to create and approve pull requests". After merging, run
-   "JWST monthly image" once.
+   "Space images" once (the workflow was "JWST monthly image").
 8. Optional: `font-display: optional` to bring CLS from 0.101 to under 0.1
    (fallback fonts on a first visit).
 9. Approve pushing `feature/threejs-journey` and opening the PR.

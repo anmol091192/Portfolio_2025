@@ -1,6 +1,6 @@
 import { JOURNEY } from './config';
 import { getSlotImage } from './selectors';
-import GALLERY from '../data/jwstGallery.json';
+import GALLERY from '../data/spaceGallery.json';
 
 const pad2 = (n) => String(n).padStart(2, '0');
 

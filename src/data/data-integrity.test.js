@@ -7,8 +7,8 @@ import { describe, expect, it } from 'vitest';
 import { JOURNEY, ROCKET_MAX_H } from '../journey/config';
 import { SECTION_ORDER } from '../hooks/useActiveSection';
 import content from './portfolioContent.json';
-import gallery from './jwstGallery.json';
-import { galleryProblems } from '../../scripts/jwst/lib/validate.mjs';
+import gallery from './spaceGallery.json';
+import { galleryProblems } from '../../scripts/gallery/lib/validate.mjs';
 
 /**
  * The long-lived guard over the data files. The monthly JWST robot (Phase 7)

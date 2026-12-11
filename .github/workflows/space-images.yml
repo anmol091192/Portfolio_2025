@@ -1,0 +1,61 @@
+name: Space images
+
+# Picks up the newest suitable ESA/Webb and ESA/Hubble Picture of the Month
+# (at most one each) and opens a PR (plan Phase 7, extended to more
+# telescopes). Weekly, because the publish day varies; a week with nothing
+# new is a no-op. Never auto-merged: the owner looks at the images, and
+# merging to main deploys them. Images from telescopes without a feed
+# (Roman) are added by hand: npm run gallery:add -- --url <page>.
+#
+# Needs: Settings → Actions → General → Workflow permissions → "Allow GitHub
+# Actions to create and approve pull requests".
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: space-images
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    # The ESA CDN can be slow (~80 KB/s measured); a first run downloads up
+    # to four images per source.
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Exit 1 (a feed or page unreachable/unparseable) fails the run visibly.
+      - id: update
+        run: npm run gallery:update -- --summary gallery-summary.md
+
+      # Never open a PR with a broken gallery.
+      - run: npm test -- src/data/data-integrity.test.js
+
+      # Feed text (the image titles) only reaches action inputs, never a shell.
+      - if: steps.update.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: gallery/weekly-update
+          delete-branch: true
+          commit-message: ${{ steps.update.outputs.title }}
+          title: ${{ steps.update.outputs.title }}
+          body-path: gallery-summary.md
+          add-paths: |
+            src/data/spaceGallery.json
+            public/assets/images/gallery/**
+            public/assets/images/background/**

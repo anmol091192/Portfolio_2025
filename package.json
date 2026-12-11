@@ -33,9 +33,10 @@
     "test:visual": "playwright test --grep @visual --project=chromium",
     "verify": "npm run lint && npm test && npm run build && npm run test:size && npm run test:e2e",
     "test:size": "node scripts/check-bundle-size.mjs",
-    "test:e2e:gallery": "JWST_GALLERY=tests/e2e/fixtures/gallery-12.json PW_PORT=4174 playwright test --project=chromium --project=chromium-no-webgl --grep-invert @visual",
-    "jwst:update": "node scripts/jwst/update-gallery.mjs",
-    "jwst:dry": "node scripts/jwst/update-gallery.mjs --dry-run",
+    "test:e2e:gallery": "GALLERY_FILE=tests/e2e/fixtures/gallery-12.json PW_PORT=4174 playwright test --project=chromium --project=chromium-no-webgl --grep-invert @visual",
+    "gallery:update": "node scripts/gallery/update-gallery.mjs",
+    "gallery:dry": "node scripts/gallery/update-gallery.mjs --dry-run",
+    "gallery:add": "node scripts/gallery/add-image.mjs",
     "test:lighthouse": "vite build && lhci autorun"
   },
   "dependencies": {

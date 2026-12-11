@@ -59,5 +59,27 @@ export const trimToWord = (text, max) => {
   return `${(space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:–—-]+$/, '')}…`;
 };
 
-/** The gallery caption: the description's first sentence, ≤ max characters. */
-export const makeCaption = (html, max = 200) => trimToWord(firstSentence(stripHtml(html)), max);
+/** Plain text -> its sentences, in order (the same rule as firstSentence). */
+export const sentences = (text) => {
+  const out = [];
+  let rest = text.replace(/\s+/g, ' ').trim();
+  while (rest) {
+    const s = firstSentence(rest);
+    out.push(s);
+    rest = rest.slice(s.length).trim();
+  }
+  return out;
+};
+
+// Sentences about the release, not the object: "Today’s ESA/Hubble Picture
+// of the Month gives us…", "Previous images from this part of the sky…".
+const ABOUT_THE_RELEASE = /\bPicture of the (Month|Week)\b|^(Previous|Earlier) (images|pictures|views)\b/i;
+
+/**
+ * The gallery caption: the description's first sentence about the object
+ * itself (else its first sentence), ≤ max characters.
+ */
+export const makeCaption = (html, max = 200) => {
+  const all = sentences(stripHtml(html));
+  return trimToWord(all.find((s) => !ABOUT_THE_RELEASE.test(s)) ?? all[0] ?? '', max);
+};

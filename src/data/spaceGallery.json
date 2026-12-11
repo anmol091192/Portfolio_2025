@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-07",
+  "updatedAt": "2026-12-11",
   "slots": {
     "about": "cosmic-cliffs",
     "experience": "hh-211",
     "projects": "cats-paw",
-    "apps": "pillars-of-creation"
+    "apps": "roman-carina-nebula-complex"
   },
   "pinned": [],
   "images": [
@@ -15,10 +15,14 @@
       "credit": "NASA, ESA, CSA, STScI",
       "license": "Public domain (NASA/STScI); credit requested",
       "sourceUrl": "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+      "telescope": "webb",
       "src": "/assets/images/background/cosmic-cliffs-carina-nebula.webp",
       "srcMobile": null,
       "addedAt": "2025-08-23",
-      "focal": { "x": 0.5, "y": 0.5 },
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "source": "seed"
     },
     {
@@ -28,10 +32,14 @@
       "credit": "ESA/Webb, NASA, CSA, T. Ray (Dublin Institute for Advanced Studies)",
       "license": "CC BY 4.0",
       "sourceUrl": "https://esawebb.org/images/weic2322a/",
+      "telescope": "webb",
       "src": "/assets/images/background/herbig-haro-211.webp",
       "srcMobile": null,
       "addedAt": "2025-08-23",
-      "focal": { "x": 0.5, "y": 0.5 },
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "source": "seed"
     },
     {
@@ -41,10 +49,14 @@
       "credit": "NASA, ESA, CSA, STScI",
       "license": "CC BY 4.0",
       "sourceUrl": "https://esawebb.org/images/weic2513a/",
+      "telescope": "webb",
       "src": "/assets/images/background/cats-paw-nebula.webp",
       "srcMobile": null,
       "addedAt": "2025-08-23",
-      "focal": { "x": 0.5, "y": 0.5 },
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "source": "seed"
     },
     {
@@ -54,10 +66,14 @@
       "credit": "NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (STScI)",
       "license": "CC BY 4.0",
       "sourceUrl": "https://esawebb.org/images/weic2216a/",
+      "telescope": "webb",
       "src": "/assets/images/background/pillars-of-creation.webp",
       "srcMobile": null,
       "addedAt": "2025-08-23",
-      "focal": { "x": 0.5, "y": 0.5 },
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "source": "seed"
     },
     {
@@ -67,10 +83,17 @@
       "credit": "NASA, ESA, CSA, STScI, PHANGS Team, Janice Lee (STScI), Thomas Williams (Oxford)",
       "license": "Public domain (NASA/STScI); credit requested",
       "sourceUrl": "https://science.nasa.gov/asset/webb/webb-and-hubbles-views-of-spiral-galaxy-ngc-4254",
+      "telescope": [
+        "webb",
+        "hubble"
+      ],
       "src": "/assets/images/background/spiral-galaxy-ngc-4254.webp",
       "srcMobile": null,
       "addedAt": "2025-08-23",
-      "focal": { "x": 0.5, "y": 0.5 },
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "source": "seed"
     },
     {
@@ -80,11 +103,37 @@
       "credit": "ESA/Webb, NASA, CSA, M. Barlow, N. Cox, R. Wesson",
       "license": "CC BY 4.0",
       "sourceUrl": "https://esawebb.org/images/weic2320b/",
+      "telescope": "webb",
       "src": "/assets/images/background/ring-nebula.webp",
       "srcMobile": null,
       "addedAt": "2025-08-23",
-      "focal": { "x": 0.5, "y": 0.5 },
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
       "source": "seed"
+    },
+    {
+      "id": "roman-carina-nebula-complex",
+      "title": "Carina Nebula Complex",
+      "caption": "This billion-pixel image taken by NASA’s Nancy Grace Roman Space Telescope captures a star-studded section of the Carina Nebula Complex.",
+      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Joseph DePasquale (STScI), Alyssa Pagan (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      "license": "Public domain (NASA); credit requested",
+      "sourceUrl": "https://science.nasa.gov/asset/roman/carina-nebula-complex/",
+      "telescope": "roman",
+      "src": "/assets/images/gallery/roman-carina-nebula-complex.webp",
+      "srcMobile": "/assets/images/gallery/roman-carina-nebula-complex-portrait.webp",
+      "addedAt": "2026-12-11",
+      "publishedAt": "2026-12-07T20:30:15.000Z",
+      "focal": {
+        "x": 0.31,
+        "y": 0.59
+      },
+      "focalMobile": {
+        "x": 0.5,
+        "y": 0.59
+      },
+      "source": "manual"
     }
   ]
 }

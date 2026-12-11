@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import GALLERY from '../data/jwstGallery.json';
+import GALLERY from '../data/spaceGallery.json';
 import { getGalleryIndex } from '../journey/selectors';
 import { stepIndex } from '../journey/gallery';
 

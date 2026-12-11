@@ -76,6 +76,15 @@ select {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: var(--fx, 50%) var(--fy, 50%);
+}
+
+/* Portrait screens get the portrait crop (Backdrop's <source>), framed on
+   the focal point inside that crop. Same media query as the <source>. */
+@media (max-aspect-ratio: 4/5) {
+  .stage__img[data-portrait] {
+    object-position: var(--mfx, 50%) var(--mfy, 50%);
+  }
 }
 
 /* Transparent on the rocket side, near-opaque behind the text (plan §2:
@@ -421,6 +430,16 @@ html[data-webgl='on'] .stage__backdrop[data-backdrop='singularity'] {
 
 .now-passing__title:hover {
   text-decoration: underline;
+}
+
+/* Which telescope took it: the eyebrow's voice, one size down. */
+.now-passing__scope {
+  margin: 2px 0 0;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-label);
 }
 
 .now-passing__caption {

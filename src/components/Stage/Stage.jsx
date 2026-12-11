@@ -13,16 +13,37 @@ import { getPersonalInfo } from '../../data/usePortfolioData';
  * also the permanent fallback.
  */
 
+const pct = (v) => `${(v ?? 0.5) * 100}%`;
+
 /**
- * Static scenery for a stop: a JWST photo or a CSS-drawn scene. The photo
- * gets its src only once the stop is near the screen after load
+ * Static scenery for a stop: a telescope photo or a CSS-drawn scene. The
+ * photo gets its src only once the stop is near the screen after load
  * (useNearViewport), so off-screen photos never compete with the first
- * screen.
+ * screen. A robot-added photo also has a portrait crop (srcMobile, cut
+ * around the focal point): portrait screens load that instead of enlarging
+ * a landscape file ~3× to fill their height, framed on its own focal point
+ * (--mfx). Older single-file photos look the same on every screen.
  */
 export const Backdrop = ({ scene, image }) => {
   const ref = useRef(null);
   const near = useNearViewport(ref);
   const show = near && scene === 'jwst' && image?.src;
+  const portrait = Boolean(image?.srcMobile);
+  const img = scene === 'jwst' && image?.src && (
+    <img
+      className="stage__img"
+      src={show ? image.src : undefined}
+      alt=""
+      decoding="async"
+      data-deferred={show ? undefined : ''}
+      data-portrait={portrait ? '' : undefined}
+      style={{
+        '--fx': pct(image.focal?.x),
+        '--fy': pct(image.focal?.y),
+        ...(portrait && { '--mfx': pct(image.focalMobile?.x), '--mfy': pct(image.focalMobile?.y ?? image.focal?.y) }),
+      }}
+    />
+  );
   return (
     // data-src tells the WebGL backdrop which photo this stop shows right now
     // (the Now passing arrows change it), so 3D and DOM always agree.
@@ -33,18 +54,15 @@ export const Backdrop = ({ scene, image }) => {
       data-backdrop={scene}
       data-src={scene === 'jwst' ? image?.src : undefined}
     >
-      {scene === 'jwst' && image?.src && (
-        <img
-          className="stage__img"
-          src={show ? image.src : undefined}
-          srcSet={show && image.srcMobile ? `${image.srcMobile} 960w, ${image.src} 1920w` : undefined}
-          sizes={show && image.srcMobile ? '100vw' : undefined}
-          alt=""
-          decoding="async"
-          data-deferred={show ? undefined : ''}
-          style={{ objectPosition: `${(image.focal?.x ?? 0.5) * 100}% ${(image.focal?.y ?? 0.5) * 100}%` }}
-        />
-      )}
+      {img &&
+        (portrait ? (
+          <picture>
+            <source media="(max-aspect-ratio: 4/5)" srcSet={show ? image.srcMobile : undefined} />
+            {img}
+          </picture>
+        ) : (
+          img
+        ))}
       {scene === 'blackhole' && (
         <div className="scene--blackhole" style={{ position: 'absolute', inset: 0 }}>
           <div className="scene-stars" />

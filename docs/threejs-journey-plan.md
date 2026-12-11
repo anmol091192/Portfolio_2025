@@ -483,6 +483,8 @@ Build it in `src/three/rocket/`:
 
 ## Phase 7: Monthly JWST image update
 
+> **Later change:** the gallery now covers Webb, Hubble and Roman. The robot lives in `scripts/gallery/`, the data in `src/data/spaceGallery.json` and the workflow in `.github/workflows/space-images.yml`. See README "New space images" and the "After launch" section of `docs/product-review.md`.
+
 **Goal:** every month the site picks up the newest suitable JWST image, without the owner doing anything except approving a PR.
 
 ### Source

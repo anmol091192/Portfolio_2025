@@ -1,5 +1,5 @@
 import { JOURNEY } from './config';
-import GALLERY from '../data/jwstGallery.json';
+import GALLERY from '../data/spaceGallery.json';
 
 /**
  * Pure lookups over the journey config and the image gallery. The data

@@ -43,5 +43,5 @@ pids
 # Playwright MCP screenshot/session artifacts
 .playwright-mcp/
 
-# JWST robot PR body (written by npm run jwst:update -- --summary)
-/jwst-summary.md
+# Space-image robot PR body (written by npm run gallery:update -- --summary)
+/gallery-summary.md

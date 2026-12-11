@@ -1,4 +1,5 @@
 import { isTodo } from '../../../src/utils/isTodo.js';
+import { TELESCOPES, getTelescope } from '../../../src/journey/telescopes.js';
 
 /**
  * Everything wrong with a gallery, as readable strings ([] = valid). One
@@ -24,6 +25,11 @@ export const galleryProblems = (gallery, { exists }) => {
     if (!img.credit) problems.push(`${img.id}: no credit`);
     else if (isTodo(img.credit)) problems.push(`${img.id}: credit is still a TODO`);
     if (!/^https:\/\//.test(img.sourceUrl ?? '')) problems.push(`${img.id}: sourceUrl must be https`);
+    // One telescope, or a list for a composite (["webb", "hubble"]).
+    const telescopes = [img.telescope ?? []].flat();
+    if (telescopes.length === 0 || !telescopes.every(getTelescope)) {
+      problems.push(`${img.id}: telescope must be one of ${Object.keys(TELESCOPES).join(', ')}`);
+    }
   }
   return problems;
 };

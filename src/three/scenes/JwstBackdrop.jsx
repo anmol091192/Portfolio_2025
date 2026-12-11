@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { SRGBColorSpace, TextureLoader } from 'three';
 import { JOURNEY } from '../../journey/config';
 import { progressToStop } from '../../journey/ranges';
-import GALLERY from '../../data/jwstGallery.json';
+import GALLERY from '../../data/spaceGallery.json';
 import { useJourney } from '../hooks/useJourneyProgress';
 import { coverUv } from '../lib/cover';
 import { crossfadeWeight, stopProgress } from '../lib/progress';

@@ -6,8 +6,9 @@ import NowPassingCard from './NowPassingCard';
 import { stepIndex } from '../../journey/gallery';
 
 const images = [
-  { id: 'a', title: 'Alpha', caption: 'First.', credit: 'NASA', sourceUrl: 'https://example.org/a' },
-  { id: 'b', title: 'Beta', caption: 'Second.', credit: 'ESA/Webb', sourceUrl: 'https://example.org/b' },
+  { id: 'a', title: 'Alpha', caption: 'First.', credit: 'NASA', sourceUrl: 'https://example.org/a', telescope: 'roman' },
+  { id: 'b', title: 'Beta', caption: 'Second.', credit: 'ESA/Webb', sourceUrl: 'https://example.org/b', telescope: 'webb' },
+  { id: 'c', title: 'Gamma', caption: 'Third.', credit: 'X', sourceUrl: 'https://example.org/c' },
 ];
 
 function Harness({ start = 0 }) {
@@ -25,8 +26,18 @@ function Harness({ start = 0 }) {
 describe('NowPassingCard', () => {
   it('numbers the image and always shows the credit', () => {
     render(<Harness start={1} />);
-    expect(screen.getByText('JWST 02 / 02')).toBeInTheDocument();
+    expect(screen.getByText('02 / 03')).toBeInTheDocument();
     expect(screen.getByText('Credit: ESA/Webb')).toBeInTheDocument();
+  });
+
+  it('names the telescope that took the image, with its full name on hover', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    expect(screen.getByText('Roman · Near-infrared')).toHaveAttribute('title', 'Nancy Grace Roman Space Telescope');
+    await user.click(screen.getByRole('button', { name: 'Next image' }));
+    expect(screen.getByText('Webb · Infrared')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Next image' }));
+    expect(screen.queryByText(/ · (Infrared|Near-infrared|Visible light)$/)).toBeNull();
   });
 
   it('links the title to the source page safely', () => {
@@ -43,8 +54,9 @@ describe('NowPassingCard', () => {
     await user.click(screen.getByRole('button', { name: 'Next image' }));
     expect(screen.getByRole('link', { name: 'Beta' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Next image' }));
+    await user.click(screen.getByRole('button', { name: 'Next image' }));
     expect(screen.getByRole('link', { name: 'Alpha' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Previous image' }));
-    expect(screen.getByRole('link', { name: 'Beta' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Gamma' })).toBeInTheDocument();
   });
 });
