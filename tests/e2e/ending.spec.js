@@ -75,6 +75,8 @@ test.describe('ending', () => {
 
   test('focus never lands on anything hidden behind the canvas', async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', 'WebKit skips links on Tab by default');
+    // Each Tab waits on a frame of the black hole, slow in software WebGL.
+    test.setTimeout(60_000);
     await page.goto(`/?p=${at('certificates', 0.5)}`);
     await webglState(page);
     await page.locator('#certificates').getByRole('link').first().focus();

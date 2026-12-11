@@ -16,6 +16,7 @@ A one-page portfolio told as a rocket flight. The visitor lands on the launch pa
 - **A static journey that is always there.** Every stop has a DOM version (CSS scenes and an SVG rocket). It is what you see with reduced motion, without WebGL, after a lost WebGL context, and under the canvas on phones.
 - **Live Apps** section for the owner's deployed side projects.
 - **New space images**: a weekly GitHub workflow proposes the newest suitable ESA/Webb and ESA/Hubble Picture of the Month as a pull request, and one command adds any Webb, Hubble or Roman image by hand. See below.
+- **Flight to infinity**, a small game behind the rocket. Click the rocket (or "Keep flying ▸" at the Singularity) and fly AK-01 past real asteroids, the giant planets, Andromeda, the Whirlpool and Sombrero galaxies, into TON 618, in about three minutes. It shows score, speed and distance, and the best score of every visitor. It loads only when opened (about 19 KB gzip; three.js is shared with the journey), works with mouse, keys and touch, and is not offered without WebGL. If it fails to load or loses its GPU context, it shows a note and the site carries on.
 - **Contact form** via EmailJS, with a `mailto:` fallback when EmailJS is not configured or fails.
 
 ## Getting started
@@ -40,10 +41,19 @@ npm run dev            # http://localhost:3000
 | Sections and shared components | `src/sections/*`, `src/components/*` |
 | 3D: canvas, scenes, rocket, shaders | `src/three/*` (pure maths in `src/three/lib/`) |
 | Image robot and add-image command | `scripts/gallery/` and `.github/workflows/space-images.yml` |
+| The game: copy, chapters, named objects and their facts | `src/data/flightGame.json` |
+| The game: rules (pure, tested), scene, HUD | `src/game/lib/`, `src/game/scene/`, `src/game/GameView.jsx` |
+| The game's world best score | `netlify/functions/highscore.mjs` (Netlify Blobs), logic in `src/game/lib/highscoreHandler.js` |
 
 A data-integrity test (`src/data/data-integrity.test.js`) keeps these files consistent.
 
 ## Common edits
+
+### The game's world best
+
+On Netlify it just works: the function stores one record in a Netlify Blobs store (`flight-to-infinity`), with nothing to set up. `npm run dev` and `npm run preview` answer `/api/highscore` from memory instead (reset on restart). The server only accepts a run that the rules make possible (`validateRun` in `src/game/lib/score.js`). To reset the record, delete the `world-best` blob in the Netlify UI (Blobs).
+
+To test a chapter in a dev build, open `/?chapter=3&god` (chapter 1–5, `god` = no damage).
 
 ### Add a live app
 

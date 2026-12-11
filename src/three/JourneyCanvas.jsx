@@ -5,6 +5,7 @@ import useQualityTier from './quality/useQualityTier';
 import { readTestHooks, TEST_HOOKS_ENABLED } from './lib/testHooks';
 import { setWebglState } from './env';
 import SceneDirector from './scenes/SceneDirector';
+import { useGameOpen } from '../game/launcher';
 
 /**
  * Test hook (dev and e2e builds only): counts drawn frames on
@@ -27,11 +28,13 @@ const FrameCounter = () => {
 const JourneyCanvas = ({ onReady }) => {
   const hooks = useMemo(() => readTestHooks(window.location.search, TEST_HOOKS_ENABLED), []);
   const { tier, settings, reportFrame } = useQualityTier(hooks.tier);
+  // While the game is open it owns the GPU: the journey draws nothing.
+  const gameOpen = useGameOpen();
 
   return (
     <div className="journey-canvas" aria-hidden="true" data-tier={tier}>
       <Canvas
-        frameloop="demand"
+        frameloop={gameOpen ? 'never' : 'demand'}
         dpr={[1, 1.75]}
         flat
         gl={{ antialias: false, powerPreference: 'high-performance' }}

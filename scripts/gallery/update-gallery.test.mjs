@@ -4,7 +4,11 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+// These tests encode real images with sharp: about 1–3 s each alone, over
+// 5 s (Vitest's default) when the whole suite runs in parallel.
+vi.setConfig({ testTimeout: 20_000 });
 import { run } from './update-gallery.mjs';
 import { run as addImage } from './add-image.mjs';
 import { galleryProblems } from './lib/validate.mjs';

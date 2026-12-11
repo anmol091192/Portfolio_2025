@@ -51,3 +51,10 @@ export const profileSlice = (fromY, toY, profile = hullProfileSvg()) => {
   const inner = profile.filter((p) => p.y > fromY && p.y < toY);
   return [{ r: radiusAtSvg(fromY, profile), y: fromY }, ...inner, { r: radiusAtSvg(toY, profile), y: toY }];
 };
+
+// The rocket box (hull plus flame, as in RocketSvg's 700-unit viewBox) is
+// 1 unit tall with the nose at its top edge: the model's scale and offset
+// in it, and where the nozzle sits. Shared by the journey rig and the game.
+export const MODEL_SCALE = SVG_HEIGHT / 700;
+export const MODEL_OFFSET = (350 - 235) / 700;
+export const NOZZLE_Y = (350 - 468) / 700;

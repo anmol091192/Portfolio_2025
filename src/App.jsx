@@ -18,6 +18,7 @@ import { readTestHooks, TEST_HOOKS_ENABLED } from './three/lib/testHooks';
 import JourneyCanvasMount from './three/JourneyCanvasMount';
 import DebugOverlay from './components/DebugOverlay/DebugOverlay';
 import SingularityFlash from './components/SingularityFlash/SingularityFlash';
+import GameLauncher from './game/GameLauncher';
 
 /** Section component per journey stop. Every SECTION_ORDER id must have one. */
 const SECTIONS = {
@@ -93,6 +94,7 @@ function App() {
       <SingularityFlash />
       {debug && <DebugOverlay />}
       <MissionRail />
+      <GameLauncher />
 
       {/* Bottom-up: the DOM runs top-to-bottom, the reverse of the journey. */}
       <main id="main-content">

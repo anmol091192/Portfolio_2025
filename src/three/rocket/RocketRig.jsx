@@ -9,14 +9,10 @@ import { damp } from '../lib/progress';
 import { anchorAt, DESKTOP_MIN_WIDTH, idleMotion, rocketKeyframes, rocketScreenBox, screenToWorld, worldHeight } from '../lib/placement';
 import Rocket from './Rocket';
 import Flame from './Flame';
-import { SVG_HEIGHT } from './rocketProfile';
+import { MODEL_OFFSET, MODEL_SCALE, NOZZLE_Y } from './rocketProfile';
+import { placeHitArea } from '../../game/launcher';
 
 const DEG = Math.PI / 180;
-// The rocket model is SVG_HEIGHT svg units tall; the anchor box is 700
-// (hull plus flame), with the nose at its top edge.
-const MODEL_SCALE = SVG_HEIGHT / 700;
-const MODEL_OFFSET = (350 - 235) / 700;
-const NOZZLE_Y = (350 - 468) / 700;
 
 /**
  * Places AK-01 every frame: the anchor for the current progress
@@ -70,6 +66,11 @@ const RocketRig = ({ loadTexture = defaultLoad }) => {
     return () => window.removeEventListener('pointermove', move);
   }, [tier, freeze]);
 
+  useEffect(() => {
+    if (!desktop) placeHitArea(null);
+    return () => placeHitArea(null);
+  }, [desktop]);
+
   useFrame((_, dt) => {
     if (!desktop || document.hidden || !box.current) return;
     if (!freeze) time.current += dt;
@@ -95,9 +96,11 @@ const RocketRig = ({ loadTexture = defaultLoad }) => {
       yaw.current.rotation.x = ptr.y * 0.08 * m;
     }
     flame.current = flameAt(journey.current);
-    if (debug) {
-      document.documentElement.dataset.rocketBox = JSON.stringify(rocketScreenBox({ ...a, h: a.h * a.stretch }, size));
-    }
+    const screenBox = rocketScreenBox({ ...a, h: a.h * a.stretch }, size);
+    // The invisible button over the rocket that opens the game; hidden once
+    // the rocket fades into the black hole.
+    placeHitArea(a.dim > 0.5 ? null : screenBox);
+    if (debug) document.documentElement.dataset.rocketBox = JSON.stringify(screenBox);
     // Idle bob and flame flicker are continuous; frozen frames are not.
     if (!freeze) invalidate();
   });

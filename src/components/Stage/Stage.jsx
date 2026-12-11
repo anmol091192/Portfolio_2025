@@ -3,6 +3,7 @@ import RocketSvg from '../RocketSvg/RocketSvg';
 import useNearViewport from '../../hooks/useNearViewport';
 import { getStop } from '../../journey/selectors';
 import { getPersonalInfo } from '../../data/usePortfolioData';
+import { RocketButton } from '../../game/GameLauncher';
 
 /**
  * Layout primitives every stop shares (plan §2): a full-viewport stage with
@@ -88,7 +89,8 @@ export const Backdrop = ({ scene, image }) => {
 /**
  * The static rocket at a stop's anchor. Desktop uses JOURNEY[stop].rocket,
  * narrower screens the `mobile` anchor (via CSS custom properties, so the
- * switch needs no JS and is right on first paint).
+ * switch needs no JS and is right on first paint). Clicking it opens the
+ * game (Flight to infinity) where the device can run it.
  */
 export const StageRocket = ({ anchor, mobile, flame = 'deep' }) => {
   const { profileImage } = getPersonalInfo();
@@ -107,6 +109,7 @@ export const StageRocket = ({ anchor, mobile, flame = 'deep' }) => {
       }}
     >
       <RocketSvg flame={flame} photo={profileImage} />
+      <RocketButton />
     </div>
   );
 };

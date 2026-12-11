@@ -4,6 +4,7 @@ import { getPersonalInfo, getSectionData } from '../../data/usePortfolioData';
 import { stageEyebrow } from '../../journey/flightPlan';
 import StageSection from '../../components/Stage/Stage';
 import { scrollToSection } from '../../utils/scrollToSection';
+import { KeepFlying } from '../../game/GameLauncher';
 
 const EMPTY = { name: '', email: '', subject: '', message: '' };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -93,7 +94,7 @@ const Contact = () => {
   );
 
   return (
-    <StageSection id="contact" flame="deep">
+    <StageSection id="contact" flame="deep" aside={<KeepFlying />}>
       <p className="eyebrow">{stageEyebrow('contact')}</p>
       <h2 className="stage__title" id="contact-title">
         {contact.headline}

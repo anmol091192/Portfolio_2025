@@ -34,6 +34,14 @@ export default [
     rules: { 'react/no-unknown-property': 'off' },
   },
   {
+    // The game's scene: three.js props as above, and the frame loop writes
+    // uniforms and instance buffers of materials it created in useMemo
+    // (three.js objects are mutable by design; React only creates and
+    // disposes them).
+    files: ['src/game/scene/**/*.jsx'],
+    rules: { 'react/no-unknown-property': 'off', 'react-hooks/immutability': 'off' },
+  },
+  {
     files: ['**/*.test.{js,jsx,mjs}', 'src/setupTests.js'],
     languageOptions: { globals: { ...globals.browser, ...globals.node, vi: 'readonly', describe: 'readonly', it: 'readonly', test: 'readonly', expect: 'readonly', beforeEach: 'readonly', afterEach: 'readonly' } },
   },

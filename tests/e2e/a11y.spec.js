@@ -31,7 +31,9 @@ test('keyboard: Tab reaches every control, and focus is always visible', async (
   await gotoHome(page);
   const expected = await page.evaluate(() => {
     const sel = 'a[href], button:not([disabled]), input, textarea, select, summary, [tabindex]:not([tabindex="-1"])';
-    return [...document.querySelectorAll(sel)].filter((el) => el.getClientRects().length > 0).length;
+    // tabIndex -1: deliberately out of the Tab order (the invisible buttons
+    // over the rocket that open the game; "Keep flying" is the keyboard way in).
+    return [...document.querySelectorAll(sel)].filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0).length;
   });
 
   const seen = new Set();

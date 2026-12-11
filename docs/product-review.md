@@ -3,6 +3,58 @@
 Phase 9 review of the finished journey (2026-12-07), followed by the notes
 collected during the build phases (plan §4 rule 8).
 
+## Flight to infinity: review (2026-12-12)
+
+The game behind the rocket. Reviewed by playing every chapter (`?chapter=N&god`) at 1280×800 in Chromium,
+and by an e2e spec (`tests/e2e/game.spec.js`) in Chromium, WebKit, Firefox, Chromium without WebGL, and a
+390×844 touch phone.
+
+| Check | Result |
+|---|---|
+| Lint | clean |
+| Unit (Vitest) | 424 passed (79 for the game: route, flight, plan, game, score, sky, best, world best, endpoint, hooks, launcher) |
+| e2e, all projects (incl. visual) | 178 passed, 0 failed |
+| Bundle | entry 77.50 KB gzip (+1.2 KB: the dialog shell and invite); game chunk 18.8 KB gzip + 1.7 KB CSS, loaded on open; three.js shared with the journey |
+
+What the visitor gets:
+- **Route:** asteroid belt → outer planets → Andromeda → deep space (Whirlpool, Sombrero) → TON 618, about three minutes.
+  - Every named object, and its fact, comes from `src/data/flightGame.json`.
+- **HUD:** score, speed (× launch speed), distance (AU, then light-years), time, shields, the chapter rail, and a "now passing" card.
+- **World best:** shown on the start screen and after each run, next to the visitor's own best (localStorage).
+  - Served by a Netlify Function with Netlify Blobs, and by an in-memory middleware under `vite`/`vite preview`.
+  - Every client call has a 4 s timeout and fails quietly: offline, the line just isn't shown.
+
+Fallbacks (each one tested):
+- **No WebGL:** the game is not offered. No invite and no dialog; the site is unchanged (`chromium-no-webgl`).
+- **Download fails:** a note and a Close button. The next open retries the download, because a rejected `lazy()` is replaced, not cached.
+- **Lost GPU context mid-flight:** the boundary shows the same note instead of a frozen frame. The journey canvas is paused while the game is open, and it is untouched.
+- **Reduced motion:** no camera shake, and still banners.
+- **Leaving the tab or window:** pauses the flight.
+
+Fixed during the review:
+- **WebKit focus:** focus didn't return to "Keep flying" on close. Safari doesn't focus a clicked button, and a closing `<dialog>` restores focus itself (to the body), after ours. Focus is now handed back after the dialog closes (`restoreFocus`). The unit test was written first.
+- **Firefox console:** `compileAsync` warned where `KHR_parallel_shader_compile` is missing, so it is now only used where the extension exists.
+- **First-sight stall:** each landmark's shader compiled the first time it appeared (seconds under software WebGL). Everything now compiles while the start screen is up.
+- **Hard-edged blocks in the sky:** the value-noise hash (`fract(...)` of large products) disagreed across cell borders. Replaced with an exact integer hash. The quarter-size sky uses three octaves (a fourth showed as stair-steps).
+- **Planet seam:** a vertical seam down one side of Jupiter (the `atan` wrap). Noise now comes from the position on the sphere.
+- **Galaxy cores:** the Whirlpool's core washed out its arms. Cores now stay under white.
+- **Rocks:** cracks between faces, from per-vertex jitter. Displacement now depends on direction only.
+- **Rail labels:** the first and last chapter labels were clipped. They now hang inwards.
+- **Content:** "Keep flying" said "two-minute"; it now says three minutes and names the route.
+- **Tests:**
+  - The a11y Tab walk counted the two invisible rocket buttons (`tabIndex -1`, deliberately out of the Tab order) as reachable.
+  - The ending focus test needed 60 s under load.
+  - The gallery script tests got a 20 s timeout. They encode real images and flaked at Vitest's 5 s default in full parallel runs.
+
+Known limits (left for the owner):
+- **Smoothness on a real GPU** can't be measured here: headless Chromium renders with SwiftShader on the CPU (10–38 fps).
+  - Adaptive resolution lowers DPR (to 1) when frames run past 1/40 s.
+  - Below 20 fps game time slows down rather than letting rocks tunnel through the rocket.
+- **The world best is plausibility-checked, not proven.** The server refuses any score the rules can't produce in the time flown, or above the maximum (`validateRun`). A careful cheater could still post a believable score. There is no rate limit.
+- **Two records set in the same instant:** one can overwrite the other (read-then-write on one blob). Harmless at this scale.
+- **The Netlify Function itself** runs only after deploy. Its logic (`highscoreHandler.js`) is unit-tested and runs under `vite preview` in e2e.
+- **At the Singularity** the tiny rocket shows through the top-right corner of the "Keep flying" card.
+
 ## Results
 
 | Check | Before (Phase 8 commit) | After (Phase 9 fixes) |

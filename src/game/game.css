@@ -1,0 +1,444 @@
+/*
+ * Flight to infinity: the HUD and overlays, in the site's voice (glass
+ * cards, JetBrains Mono labels, Instrument Serif titles, the mission rail).
+ * Loaded with the game chunk only.
+ */
+
+.game {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--navy-0);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.game__surface {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  outline: none;
+}
+
+.game__canvas {
+  position: absolute !important;
+  inset: 0;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- top: readout, shields, buttons ---------- */
+
+.game__top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.game__top > * {
+  pointer-events: auto;
+}
+
+.game__readout {
+  padding: 10px 14px;
+  min-width: 220px;
+}
+
+.game__readout .eyebrow {
+  font-size: 11px;
+}
+
+.game__readout dl {
+  display: grid;
+  grid-template-columns: auto minmax(5.5ch, 1fr) auto minmax(5.5ch, 1fr);
+  gap: 2px 10px;
+  font-variant-numeric: tabular-nums;
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.game__readout dt {
+  color: #8d9bb5;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  align-self: center;
+}
+
+.game__readout dd {
+  margin: 0;
+}
+
+.game__buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game__buttons .icon-btn {
+  background: rgba(5, 8, 15, 0.5);
+  font-size: 16px;
+}
+
+.game__shields {
+  display: flex;
+  gap: 6px;
+  margin-right: 6px;
+}
+
+.game__shields span {
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: rgba(5, 8, 15, 0.6);
+  transition: background-color 0.3s;
+}
+
+.game__shields span[data-on] {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+/* ---------- now passing ---------- */
+
+.game__passing {
+  position: absolute;
+  left: 16px;
+  bottom: 84px;
+  width: min(340px, calc(100% - 32px));
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.game__passing .now-passing__title {
+  margin: 4px 0 0;
+}
+
+/* ---------- chapter rail (the site's mission rail, smaller) ---------- */
+
+.game__rail {
+  position: absolute;
+  left: 56px;
+  right: 56px;
+  bottom: 22px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.game__rail-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 7px;
+  height: 2px;
+  background: rgba(160, 185, 230, 0.35);
+}
+
+.game__rail-track span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.6s ease;
+}
+
+.game__rail-stop {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  color: #8d9bb5;
+  font-family: 'JetBrains Mono Variable', ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The end labels hang inwards so they stay inside the dialog. */
+.game__rail-stop:nth-child(2) {
+  align-items: flex-start;
+  transform: translateX(-8px);
+}
+
+.game__rail-stop:last-child {
+  align-items: flex-end;
+  transform: translateX(calc(-100% + 8px));
+}
+
+.game__rail-dot {
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: rgba(5, 8, 15, 0.8);
+}
+
+.game__rail-stop[data-state='done'] {
+  color: var(--accent-label);
+}
+
+.game__rail-stop[data-state='done'] .game__rail-dot,
+.game__rail-stop[data-state='current'] .game__rail-dot {
+  background: var(--accent);
+}
+
+.game__rail-stop[data-state='current'] {
+  color: #fff;
+}
+
+/* ---------- chapter banner ---------- */
+
+.game__banner {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: min(560px, calc(100% - 40px));
+  transform: translateX(-50%);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  animation: game-banner 3.2s ease forwards;
+}
+
+.game__banner-title {
+  margin: 6px 0 4px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem);
+  line-height: 1;
+  color: var(--text);
+  text-shadow: 0 2px 24px rgba(5, 8, 15, 0.8);
+}
+
+.game__banner-where {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+
+@keyframes game-banner {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  15%,
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+}
+
+/* ---------- overlays ---------- */
+
+.game__panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(460px, calc(100% - 40px));
+  box-sizing: border-box;
+  padding: 28px 28px 24px;
+}
+
+.game__title {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(2.2rem, 1.8rem + 1.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 8px 0 12px;
+}
+
+.game__lead {
+  margin: 0 0 12px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.game__hint,
+.game__best {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--accent-label);
+}
+
+.game__record {
+  margin: 0 0 8px;
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-size: 20px;
+  color: var(--gold, #f5c86b);
+}
+
+.game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- flashes ---------- */
+
+.game__flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.game__flash--hit {
+  background: radial-gradient(ellipse at center, rgba(255, 138, 61, 0) 45%, rgba(255, 110, 50, 0.45) 100%);
+  animation: game-hit 0.45s ease-out;
+}
+
+.game__flash--white {
+  background: #fff;
+  animation: game-white 1.6s ease-out;
+}
+
+@keyframes game-hit {
+  from {
+    opacity: 1;
+  }
+}
+
+@keyframes game-white {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+}
+
+/* The overlay appears once the white flash has faded. */
+.game[data-screen='won'] .game__panel {
+  animation: game-panel-in 1.8s ease both;
+}
+
+@keyframes game-panel-in {
+  0%,
+  45% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game__banner {
+    animation-name: game-banner-still;
+  }
+
+  .game__flash--hit {
+    animation: none;
+  }
+
+  .game__flash--white {
+    background: #ffe9c6;
+    animation-duration: 1.2s;
+  }
+}
+
+@keyframes game-banner-still {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateX(-50%);
+  }
+  15%,
+  75% {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- phones: rail labels go, the card moves up out of the way ---------- */
+
+@media (max-width: 767px) {
+  .game__readout {
+    min-width: 0;
+    padding: 8px 12px;
+  }
+
+  .game__readout .eyebrow {
+    font-size: 10px;
+    max-width: 52vw;
+  }
+
+  .game__shields {
+    margin-right: 0;
+  }
+
+  .game__buttons .icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .game__passing {
+    top: 112px;
+    bottom: auto;
+    left: 16px;
+    padding: 10px 12px;
+  }
+
+  .game__passing .now-passing__title {
+    font-size: 18px;
+  }
+
+  .game__passing .now-passing__caption {
+    font-size: 12px;
+  }
+
+  .game__rail {
+    left: 28px;
+    right: 28px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    height: 20px;
+  }
+
+  .game__rail-label {
+    display: none;
+  }
+
+  .game__banner {
+    top: 34%;
+  }
+}
+
+/* Short landscape phones: keep the play area clear. */
+@media (max-height: 500px) {
+  .game__passing {
+    display: none;
+  }
+
+  .game__rail-label {
+    display: none;
+  }
+}
