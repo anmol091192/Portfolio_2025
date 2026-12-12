@@ -60,6 +60,15 @@ test.describe('Flight to infinity', () => {
       await expect(readout).toContainText('AU');
       await expect(page.locator('.game__fallback')).toHaveCount(0);
 
+      // Sound is on by default; the mute button (or M) turns it off, and that is remembered.
+      const mute = page.locator('[data-field="mute"]');
+      await expect(mute).toHaveAttribute('aria-pressed', 'false');
+      await mute.click();
+      await expect(mute).toHaveAttribute('aria-pressed', 'true');
+      expect(await page.evaluate(() => localStorage.getItem('ak01-flight-muted'))).toBe('1');
+      await page.keyboard.press('KeyM');
+      await expect(mute).toHaveAttribute('aria-pressed', 'false');
+
       await page.keyboard.press('KeyP');
       await expect(page.getByRole('heading', { name: 'Paused' })).toBeVisible();
       await page.getByRole('button', { name: 'Resume' }).click();

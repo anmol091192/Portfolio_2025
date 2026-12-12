@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import content from '../../data/flightGame.json';
 import { playArea } from './flight';
 import { chapters } from './route';
+import { SPAWN_Z } from './game';
 import { MAX_COVER, planChapter, radiusFor } from './plan';
 
 const CHAPTERS = chapters(content);
@@ -21,9 +22,9 @@ describe('radiusFor', () => {
 
 describe('planChapter', () => {
   it('is the same for the same seed and different for another', () => {
-    const a = planChapter(byId('asteroids'), 7, desktop);
-    expect(planChapter(byId('asteroids'), 7, desktop)).toEqual(a);
-    expect(planChapter(byId('asteroids'), 8, desktop)).not.toEqual(a);
+    const a = planChapter(byId('inner'), 7, desktop);
+    expect(planChapter(byId('inner'), 7, desktop)).toEqual(a);
+    expect(planChapter(byId('inner'), 8, desktop)).not.toEqual(a);
   });
 
   it('is sorted by time and leaves a quiet start for the chapter title', () => {
@@ -40,7 +41,7 @@ describe('planChapter', () => {
   it('brings every named object of a chapter exactly once, aimed at the player, with its fact', () => {
     CHAPTERS.forEach((c) => {
       const plan = planChapter(c, 5, desktop);
-      [...c.objects, ...(c.scenery || [])].forEach((o) => {
+      c.items.forEach((o) => {
         const found = plan.filter((e) => e.name === o.name);
         expect(found, `${c.id}: ${o.name}`).toHaveLength(1);
         expect(found[0].fact).toBe(o.fact);
@@ -50,15 +51,15 @@ describe('planChapter', () => {
   });
 
   it('gets busier toward the end of a chapter', () => {
-    const plan = planChapter(byId('asteroids'), 2, desktop).filter((e) => e.hazard && !e.name);
-    const d = byId('asteroids').rules.duration;
+    const plan = planChapter(byId('inner'), 2, desktop).filter((e) => e.hazard && !e.name);
+    const d = byId('inner').rules.duration;
     const first = plan.filter((e) => e.t < d / 2).length;
     const second = plan.filter((e) => e.t >= d / 2).length;
     expect(second).toBeGreaterThan(first);
   });
 
   it('thins out hazards on a phone', () => {
-    const count = (area) => planChapter(byId('planets'), 4, area).filter((e) => e.hazard).length;
+    const count = (area) => planChapter(byId('giants'), 4, area).filter((e) => e.hazard).length;
     expect(count(phone)).toBeLessThan(count(desktop) * 0.7);
   });
 
@@ -78,7 +79,7 @@ describe('planChapter', () => {
   });
 
   it('passes the planets and small galaxies beside the flight path, never in it, on alternate sides', () => {
-    [byId('planets'), byId('andromeda')].forEach((c) => {
+    [byId('giants'), byId('local')].forEach((c) => {
       [desktop, phone].forEach((area) => {
         const beside = planChapter(c, 1, area).filter((e) => e.kind === 'planet' || (e.kind === 'galaxy' && !e.backdrop));
         expect(beside.length).toBeGreaterThan(1);
@@ -93,11 +94,63 @@ describe('planChapter', () => {
 
   it('fills the sky ahead with the big landmarks: Andromeda, the Whirlpool, the Sombrero, TON 618', () => {
     const backdrops = CHAPTERS.flatMap((c) => planChapter(c, 2, desktop).filter((e) => e.backdrop).map((e) => e.name));
-    expect(backdrops).toEqual(['Andromeda (M31)', 'Whirlpool (M51)', 'Sombrero (M104)', 'TON 618']);
+    expect(backdrops).toEqual(['Andromeda (M31)', 'Whirlpool (M51)', 'TON 618']);
+  });
+
+  it('brings each object to the rocket when the distance shown is its real distance', () => {
+    CHAPTERS.forEach((c) => {
+      const plan = planChapter(c, 4, desktop);
+      const { speed, duration } = c.rules;
+      const speedAt = (t) => speed[0] + (speed[1] - speed[0]) * Math.min(1, t / duration);
+      c.items.forEach((o, i) => {
+        const e = plan.find((x) => x.name === o.name);
+        expect(e.arrive, o.name).toBe(c.anchors[i].t);
+        if (e.backdrop) return;
+        // Fly it in: it must reach the rocket's plane within a frame or two of its arrival.
+        let z = e.spawnZ ?? SPAWN_Z;
+        let t = e.t;
+        while (z < 0) {
+          z += speedAt(t) * (e.speedFactor ?? 1) * 0.01;
+          t += 0.01;
+        }
+        expect(Math.abs(t - e.arrive), o.name).toBeLessThan(0.1);
+        expect(e.spawnZ ?? SPAWN_Z).toBeGreaterThanOrEqual(SPAWN_Z);
+      });
+    });
+  });
+
+  it('opens a backdrop’s window at the previous one’s arrival, so it looms until we reach it', () => {
+    const [whirlpool, ton] = planChapter(byId('deep'), 1, desktop).filter((e) => e.backdrop);
+    expect(ton.t).toBe(whirlpool.arrive);
+    expect(ton.arrive).toBe(byId('deep').rules.duration);
+  });
+
+  it('turns a cluster into a group of galaxies beside the path, named once', () => {
+    const plan = planChapter(byId('deep'), 2, desktop);
+    const coma = plan.filter((e) => e.kind === 'galaxy' && e.cluster);
+    expect(coma.length).toBeGreaterThanOrEqual(3);
+    expect(coma.filter((e) => e.name === 'Coma Cluster')).toHaveLength(1);
+    coma.forEach((g) => expect(Math.abs(g.ax) - g.r).toBeGreaterThan(desktop.bx));
+  });
+
+  it('shows markers (the heliopause, the Oort cloud) as a card only: nothing to hit or see', () => {
+    const plan = planChapter(byId('edge'), 3, desktop);
+    const markers = plan.filter((e) => e.kind === 'marker');
+    expect(markers.map((m) => m.name)).toEqual(['The heliopause', 'The Oort cloud']);
+    markers.forEach((m) => expect(m.hazard).toBe(false));
+  });
+
+  it('curls hazards toward TON 618 only on the final approach', () => {
+    const deep = byId('deep');
+    const filler = planChapter(deep, 5, desktop).filter((e) => e.hazard && !e.name);
+    const from = deep.rules.swirlFrom * deep.rules.duration;
+    filler.forEach((e) => expect(e.vx !== 0, `t=${e.t}`).toBe(e.t >= from));
   });
 
   it('carries a moon’s own colour', () => {
-    const io = planChapter(byId('planets'), 3, desktop).find((e) => e.name === 'Io');
+    const io = planChapter(byId('giants'), 3, desktop).find((e) => e.name === 'Io');
     expect(io).toMatchObject({ kind: 'moon', color: '#d8c060', hazard: true });
+    const arrokoth = planChapter(byId('edge'), 3, desktop).find((e) => e.name === '486958 Arrokoth');
+    expect(arrokoth).toMatchObject({ kind: 'rock', color: '#a3634a', hazard: true });
   });
 });

@@ -5,7 +5,7 @@ import BLACK_HOLE_FRAG from '../../three/shaders/blackHole.frag?raw';
 import SINGULARITY_FRAG from '../../three/shaders/singularity.frag?raw';
 import { mulberry32 } from '../../three/lib/stars';
 import { GALAXY_FRAG, PLANET_FRAG, PLANET_VERT, QUAD_VERT, RING_FRAG, RING_VERT } from './shaders';
-import { pinToCamera, viewSize } from './view';
+import { pinToCamera, SCREEN_MARGIN, viewSize } from './view';
 
 /** A colour as the shaders write it (they output display colours directly, like the site's). */
 const display = (hex) => new Color(hex).convertLinearToSRGB();
@@ -16,14 +16,18 @@ export const LOOKS = {
   faceon: { squash: 0.85, arms: 2, twist: 1.2, bulge: 16, dust: 0, irregular: 0.35, rotate: 1.1, core: [0.95, 0.9, 0.8], arm: [0.42, 0.6, 1], knot: [1, 0.48, 0.78] },
   whirlpool: { squash: 0.92, arms: 2, twist: 2.3, bulge: 16, dust: 0, irregular: 0.1, rotate: 2.2, core: [1, 0.84, 0.58], arm: [0.48, 0.6, 1], knot: [1, 0.45, 0.65] },
   sombrero: { squash: 0.2, arms: 0, twist: 0, bulge: 2.6, dust: 1, irregular: 0, rotate: 0, core: [1, 0.88, 0.7], arm: [0.75, 0.72, 0.7], knot: [0.9, 0.85, 0.8] },
+  irregular: { squash: 0.6, arms: 0, twist: 0, bulge: 3, dust: 0, irregular: 0.85, rotate: 0.4, core: [0.85, 0.88, 1], arm: [0.55, 0.65, 1], knot: [1, 0.55, 0.75] },
   elliptical: { squash: 0.72, arms: 0, twist: 0, bulge: 4, dust: 0, irregular: 0, rotate: 0.5, core: [1, 0.9, 0.76], arm: [0.85, 0.78, 0.68], knot: [0, 0, 0] },
 };
 
-/** The giant planets: bands, storms, atmosphere colour, axial tilt. */
+/** The planets we pass: bands, storms, atmosphere colour, axial tilt. */
 export const PLANETS = {
   jupiter: { a: '#c49a72', b: '#eee0c8', c: '#a85d36', atmo: '#e8d7b5', bands: 18, turb: 1.2, storm: 1, tilt: 0.05 },
   saturn: { a: '#d6bc8a', b: '#efe1ba', c: '#b8955a', atmo: '#efe0b8', bands: 14, turb: 0.5, storm: 0, tilt: 0.47, rings: true },
   uranus: { a: '#9cd5db', b: '#bde8eb', c: '#86c2cc', atmo: '#a6f0ff', bands: 6, turb: 0.15, storm: 0, tilt: 1.71 },
+  mars: { a: '#a8492a', b: '#cf7445', c: '#7a3018', atmo: '#e8a27a', bands: 3, turb: 1.6, storm: 0, tilt: 0.44 },
+  // Pluto: rusty plains and the pale nitrogen-ice 'heart' (the storm patch), no bands to speak of.
+  pluto: { a: '#7d5a44', b: '#a98466', c: '#f3e9da', atmo: '#b7c8e8', bands: 1, turb: 0.4, storm: 1, tilt: 0.3 },
   neptune: { a: '#2d5ccc', b: '#4d82ea', c: '#1b3a92', atmo: '#6e9bff', bands: 8, turb: 0.45, storm: 0.6, tilt: 0.49 },
 };
 
@@ -70,10 +74,15 @@ const setLook = (material, look) => {
 
 const useDisposeAll = (items) => useEffect(() => () => items.forEach((m) => m.dispose()), [items]);
 
-/** Small galaxies (Andromeda's satellites) drifting past beside the path. */
+/** Fades in an object that spawned nearer than usual, over about a second. */
+const ageFade = (g, o) => Math.min(1, (g.time - (o.born ?? -9)) / 1.2);
+
+const PASSING_POOL = 5; // a cluster is four at once
+
+/** Galaxies drifting past beside the path: the Magellanic Clouds, Andromeda's satellites, the Coma Cluster. */
 const PassingGalaxies = ({ gameRef }) => {
   const meshes = useRef([]);
-  const materials = useMemo(() => [0, 1].map((i) => galaxyMaterial(LOOKS.elliptical, i * 3.7)), []);
+  const materials = useMemo(() => Array.from({ length: PASSING_POOL }, (_, i) => galaxyMaterial(LOOKS.elliptical, i * 3.7)), []);
   useDisposeAll(materials);
   useFrame((_, dt) => {
     let n = 0;
@@ -86,7 +95,7 @@ const PassingGalaxies = ({ gameRef }) => {
       }
       mesh.position.set(o.x, o.y, o.z);
       mesh.scale.setScalar(o.r);
-      mesh.material.uniforms.uOpacity.value = Math.min(1, (o.z + 170) / 60) * Math.min(1, (8 - o.z) / 20);
+      mesh.material.uniforms.uOpacity.value = Math.min(1, (o.z + 170) / 60) * Math.min(1, (8 - o.z) / 20) * ageFade(gameRef.current, o);
       mesh.material.uniforms.uTime.value += dt;
       mesh.visible = true;
       n += 1;
@@ -119,9 +128,8 @@ const BackdropGalaxy = ({ gameRef }) => {
       mesh.current.userData.name = b.name;
       setLook(material, LOOKS[b.look] || LOOKS.faceon);
     }
-    // This backdrop's window: from its start to the next one (or the chapter's end).
-    const next = g.plan.find((e) => e.backdrop && e.t > b.t);
-    const end = next ? next.t : g.chapters[g.chapter].rules.duration;
+    // This backdrop's window: from its start until we reach it.
+    const end = b.arrive ?? g.chapters[g.chapter].rules.duration;
     const p = Math.min(1, Math.max(0, (g.t - b.t) / (end - b.t)));
     const side = b.name.length % 2 ? 1 : -1;
     mesh.current.position.set(side * (14 + 150 * p ** 3), 26 - 10 * p, -265 + 60 * p);
@@ -241,7 +249,7 @@ const Planets = ({ gameRef }) => {
       group.position.set(o.x, o.y, o.z);
       group.scale.setScalar(o.r);
       spheres.current[n].rotation.y += dt * 0.05;
-      const fade = Math.min(1, (o.z + 170) / 50);
+      const fade = Math.min(1, (o.z + 170) / 50, ageFade(gameRef.current, o));
       u.uOpacity.value = fade;
       ringMaterials[n].uniforms.uOpacity.value = fade;
       group.visible = true;
@@ -330,7 +338,7 @@ const ScreenShader = ({ gameRef, fragmentShader, extra, setUniforms }) => {
     if (!mesh.current.visible) return;
     u.uOpacity.value = opacity;
     u.uTime.value += dt;
-    u.uResolution.value = [size.width * 1.08, size.height * 1.08];
+    u.uResolution.value = [size.width * SCREEN_MARGIN, size.height * SCREEN_MARGIN];
     pinToCamera(mesh.current, camera, SCREEN_DISTANCE);
   });
   return (
@@ -347,12 +355,15 @@ const SING_EXTRA = () => ({ uCenter: { value: [0, 0] }, uSize: { value: 100 } })
 const blackHoleUniforms = (narrow) => (u, g, size) => {
   const b = g.backdrop;
   if (!b || b.kind !== 'blackhole' || g.phase === 'won') return 0;
-  const p = Math.min(1, g.t / g.chapters[g.chapter].rules.duration);
-  const base = Math.min(size.width, size.height) * (narrow ? 0.07 : 0.06);
-  const w = size.width * 1.08;
-  const h = size.height * 1.08;
+  // Grows over its own window (from the Whirlpool on): a speck at first,
+  // filling the screen only as we arrive.
+  const end = b.arrive ?? g.chapters[g.chapter].rules.duration;
+  const p = Math.min(1, Math.max(0, (g.t - b.t) / Math.max(1, end - b.t)));
+  const base = Math.min(size.width, size.height) * (narrow ? 0.04 : 0.035);
+  const w = size.width * SCREEN_MARGIN;
+  const h = size.height * SCREEN_MARGIN;
   u.uCenter.value = [w / 2, h * 0.64];
-  u.uRadius.value = base * (1 + 1.6 * p + 14 * p ** 4);
+  u.uRadius.value = base * (1 + 2 * p + 24 * p ** 4);
   u.uPush.value = 1 + p;
   u.uDetail.value = narrow ? 0 : 1;
   return Math.min(1, (g.t - b.t) / 2.5);
@@ -361,8 +372,8 @@ const blackHoleUniforms = (narrow) => (u, g, size) => {
 /** The Singularity after the flash: the end screen's backdrop, as on the site. */
 const singularityUniforms = (u, g, size) => {
   if (g.phase !== 'won') return 0;
-  const w = size.width * 1.08;
-  const h = size.height * 1.08;
+  const w = size.width * SCREEN_MARGIN;
+  const h = size.height * SCREEN_MARGIN;
   u.uCenter.value = [w / 2, h * 0.62];
   u.uSize.value = Math.min(w, h) * 0.16;
   return 1;

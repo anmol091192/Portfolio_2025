@@ -65,6 +65,14 @@ describe('update', () => {
     expect(g.score).toBeGreaterThanOrEqual(SCORE.dodge);
   });
 
+  it('reports a near miss (for the whoosh), but not a hazard that passes far away', () => {
+    const g = createGame({ chapters: CHAPTERS, area, seed: 5 });
+    g.objects.push({ id: 'close', kind: 'rock', hazard: true, x: 1.1, y: 0, z: -1, r: 0.4, vx: 0, vy: 0, speedFactor: 1 });
+    g.objects.push({ id: 'far', kind: 'rock', hazard: true, x: 5, y: 0, z: -1, r: 0.4, vx: 0, vy: 0, speedFactor: 1 });
+    const near = run(g, 0.3).filter((e) => e.type === 'near');
+    expect(near.map((e) => e.object.id)).toEqual(['close']);
+  });
+
   it('scores the distance flown, more when flying faster', () => {
     const early = createGame({ chapters: CHAPTERS, area, seed: 14, invulnerable: true });
     run(early, 1);
@@ -141,7 +149,8 @@ describe('nowPassing', () => {
   it('shows the nearest named object on its way in, and the chapter backdrop otherwise', () => {
     const g = createGame({ chapters: CHAPTERS, area, seed: 12, startChapter: 4 });
     run(g, 0.7);
-    expect(nowPassing(g)?.name).toBe('TON 618');
+    g.objects = [];
+    expect(nowPassing(g)?.name).toBe('Whirlpool (M51)');
     g.objects.push({ id: 'n', name: 'Near', fact: 'x', hazard: true, x: 0, y: 0, z: -40, r: 0.3 });
     g.objects.push({ id: 'f', name: 'Far', fact: 'y', hazard: true, x: 0, y: 0, z: -150, r: 0.3 });
     expect(nowPassing(g).name).toBe('Near');

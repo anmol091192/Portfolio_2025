@@ -3,6 +3,41 @@
 Phase 9 review of the finished journey (2026-12-07), followed by the notes
 collected during the build phases (plan §4 rule 8).
 
+## Flight to infinity: a scientific route and sound (2026-12-12)
+
+The owner asked for a path that follows real distances, and for sound.
+
+The route is now in order of distance from the Sun. It is a tour where a tour is physical (the giant planets in Voyager 2's order), a detour to Andromeda (which lies roughly behind us as seen from TON 618), and then a straight course for TON 618.
+
+| # | Chapter | Objects (distance) |
+|---|---|---|
+| 1 | The inner Solar System | Apophis (orbit crosses Earth's), Bennu 1.13 AU, Ryugu 1.19, Eros 1.46, Mars with Phobos and Deimos 1.52, Vesta 2.36, Ceres 2.77, Psyche 2.92 |
+| 2 | The Grand Tour | Jupiter (Io, Europa, Ganymede) 5.2, Saturn (Titan, Enceladus) 9.5, Uranus (Miranda) 19.2, Neptune (Triton) 30.1 |
+| 3 | The edge of the Solar System | Halley 35.1 (aphelion, Dec 2023), Pluto and Charon 39.5, Arrokoth 44.6, the heliopause 121.6, Voyager 1 173 (one light-day, 18 Nov 2026), the Oort cloud from about 2,000 AU (marked as predicted, not observed) |
+| 4 | Leaving the Milky Way | Proxima Centauri 4.24 ly, S5-HVS1 about 29,000 ly, Large and Small Magellanic Clouds 160,000 and 200,000 ly, M32, Andromeda and M110 2.5 million ly, Triangulum 3 million ly |
+| 5 | Course set for TON 618 | Sombrero 28 million ly, Whirlpool 31 million ly (both NASA Hubble Messier catalog), Coma Cluster 321 million ly (a few degrees from the line to TON 618), the Lyman-alpha forest, TON 618 at 10.8 billion ly (light-travel distance) |
+
+How it works:
+- **Exact distance at every object.** Each object carries its real distance in `flightGame.json`. The objects are spaced evenly in time, and the HUD distance is log-interpolated between them, so it reads exactly right as each one is reached. Tests check this for every object, check that the list is in distance order, and check that the distance never goes back.
+- **Arrival timing.** Each object spawns so that it reaches the rocket at its time, flying in against the rising speed. When there isn't time at a chapter's start, it spawns nearer and fades in.
+- **Filler hazards are named for what is really there:** asteroids, ice chunks, icy bodies, halo stars, and intergalactic hydrogen clouds. The clouds only curl toward the black hole on the final approach.
+- **Changed from before:**
+  - Bennu, Apophis, Ryugu and Eros were in "the asteroid belt" but are near-Earth asteroids.
+  - The moons now pass by their own planets.
+  - Voyager 1 used to appear before 30 AU.
+  - S5-HVS1 used to be near Andromeda; it is in our own galaxy.
+  - TON 618 now grows from a speck as you approach, and no longer fills the sky 150 million light-years out.
+
+Sound (`src/game/lib/sound.js`, Web Audio, no files):
+- **Engine:** a roar of filtered pink noise over a deep rumble, rising with speed. The first version used two detuned sawtooth tones, which the owner said sounded like a helicopter: the tones beat against each other. A test now keeps the engine noise-only.
+- **Events:** a whoosh on a near miss (a new `near` event from the game step), a thump on a hit, a chime for each chapter, and a rising chord at TON 618.
+- **Mute:** on by default. The speaker button in the HUD, or M, mutes, and the setting is remembered. The audio context starts on Launch (a click, so browsers allow it), suspends on pause, and closes with the game.
+- **Found by e2e:** "AudioContext is closed" was thrown when the game closed while a pause was pending (`suspend`/`resume`/`close` return promises). These are now ignored, with a unit test.
+
+Also: Pluto restyled (small, with a pale "heart", not gas-giant bands), and the full-screen planes widened to 1.15× (a thin strip showed at one edge while the camera swayed).
+
+Results: lint clean; Vitest 444 passed; game e2e passes twice over in Chromium, WebKit, Firefox, no-WebGL and a touch phone; the game chunk is 22.3 KB gzip.
+
 ## Flight to infinity: review (2026-12-12)
 
 The game behind the rocket. Reviewed by playing every chapter (`?chapter=N&god`) at 1280×800 in Chromium,

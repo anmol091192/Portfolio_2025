@@ -8,13 +8,15 @@ import { SCORE } from './score';
  *
  * phase: 'playing' | 'paused' | 'lost' | 'won'. update() returns the
  * events of the step: { type: 'chapter', index } | { type: 'hit', object }
- * | { type: 'lost', object } | { type: 'won' }.
+ * | { type: 'near', object } (a close pass) | { type: 'lost', object }
+ * | { type: 'won' }.
  */
 
 export const SPAWN_Z = -170;
 export const DESPAWN_Z = 12;
 export const SHIELDS = SCORE.shields;
 export const INVULNERABLE_S = 2;
+const NEAR_MISS = 1.1; // how close (beyond touching) a pass counts as a near miss
 const MAX_DT = 0.05; // a long frame (tab switch, GC) must not teleport hazards through the rocket
 
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -67,7 +69,8 @@ const spawn = (game, e) => {
     return;
   }
   const speed = speedOf(game) * (e.speedFactor ?? 1);
-  const travel = -SPAWN_Z / speed; // seconds until it reaches the rocket plane
+  const z = e.spawnZ ?? SPAWN_Z; // nearer when it must arrive early in a chapter
+  const travel = -z / speed; // seconds until it reaches the rocket plane
   const tx = e.aim ? game.rocket.x + e.offset.dx : e.ax;
   const ty = e.aim ? game.rocket.y + e.offset.dy : e.ay;
   game.serial += 1;
@@ -78,7 +81,8 @@ const spawn = (game, e) => {
     ty,
     x: tx - e.vx * travel,
     y: ty - e.vy * travel,
-    z: SPAWN_Z,
+    z,
+    born: game.time, // for fading in objects that spawn nearer than SPAWN_Z
     speedFactor: e.speedFactor ?? 1,
     spin: (game.serial * 0.618) % 1,
   });
@@ -122,6 +126,7 @@ export const update = (game, dtIn, input) => {
       o.passed = true;
       game.dodged += 1;
       game.score += SCORE.dodge;
+      if (Math.hypot(o.x - game.rocket.x, o.y - game.rocket.y) < o.r + NEAR_MISS * game.area.k) events.push({ type: 'near', object: o });
     }
   }
   game.objects = game.objects.filter((o) => o.z <= DESPAWN_Z);

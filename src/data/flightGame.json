@@ -1,8 +1,8 @@
 {
   "title": "Flight to infinity",
-  "lead": "Fly AK-01 through the asteroid belt, past the giant planets and Andromeda, all the way into TON 618.",
+  "lead": "Fly AK-01 from Earth past the planets and out of the Milky Way, then set course for TON 618. Everything you pass is real, in order of distance.",
   "controls": {
-    "pointer": "Move the mouse to steer, or use the arrow keys.",
+    "pointer": "Move the mouse to steer, or use the arrow keys. P pauses, M mutes.",
     "touch": "Drag anywhere to steer."
   },
   "launch": "Launch",
@@ -35,77 +35,446 @@
   "result": "Score {score} · Time {time} · Dodged {dodged}",
   "chapters": [
     {
-      "id": "asteroids",
-      "name": "The asteroid belt",
-      "where": "Between Mars and Jupiter, 2.2–3.2 AU from the Sun",
-      "filler": "Belt asteroid",
-      "objects": [
-        { "name": "101955 Bennu", "km": 0.49, "fact": "About 490 m wide. NASA's OSIRIS-REx brought a sample of it back to Earth in 2023." },
-        { "name": "99942 Apophis", "km": 0.37, "fact": "About the size of the Eiffel Tower. On 13 April 2029 it will pass Earth closer than many satellites orbit." },
-        { "name": "162173 Ryugu", "km": 0.9, "fact": "About 900 m wide. Japan's Hayabusa2 returned samples of it to Earth in 2020." },
-        { "name": "433 Eros", "km": 33, "fact": "About 33 km long. NEAR Shoemaker landed on it in 2001, the first landing on an asteroid." },
-        { "name": "16 Psyche", "km": 220, "fact": "About 220 km wide and probably rich in metal. NASA's Psyche spacecraft is on its way there." },
-        { "name": "4 Vesta", "km": 525, "fact": "About 525 km wide. NASA's Dawn orbited it in 2011 and 2012." },
-        { "name": "1 Ceres", "km": 940, "fact": "About 940 km wide: the largest object in the asteroid belt, and a dwarf planet." }
+      "id": "inner",
+      "name": "The inner Solar System",
+      "where": "From Earth past Mars to the asteroid belt, 1–3.3 AU from the Sun",
+      "filler": "Asteroid",
+      "from": {
+        "au": 1
+      },
+      "to": {
+        "au": 3.3
+      },
+      "items": [
+        {
+          "name": "99942 Apophis",
+          "km": 0.37,
+          "dist": {
+            "au": 1
+          },
+          "fact": "About the size of the Eiffel Tower, on an orbit that crosses Earth's. On 13 April 2029 it will pass Earth closer than many satellites orbit."
+        },
+        {
+          "name": "101955 Bennu",
+          "km": 0.49,
+          "dist": {
+            "au": 1.13
+          },
+          "fact": "About 490 m wide. NASA's OSIRIS-REx brought a sample of it back to Earth in 2023."
+        },
+        {
+          "name": "162173 Ryugu",
+          "km": 0.9,
+          "dist": {
+            "au": 1.19
+          },
+          "fact": "About 900 m wide. Japan's Hayabusa2 returned samples of it to Earth in 2020."
+        },
+        {
+          "name": "433 Eros",
+          "km": 33,
+          "dist": {
+            "au": 1.46
+          },
+          "fact": "About 33 km long. NEAR Shoemaker landed on it in 2001, the first landing on an asteroid."
+        },
+        {
+          "name": "Mars",
+          "kind": "planet",
+          "look": "mars",
+          "dist": {
+            "au": 1.52
+          },
+          "fact": "The red planet, 1.5 AU from the Sun. Its Olympus Mons is the tallest volcano in the Solar System."
+        },
+        {
+          "name": "Phobos",
+          "km": 22,
+          "kind": "moon",
+          "color": "#8a7a6c",
+          "dist": {
+            "au": 1.52
+          },
+          "fact": "The larger of Mars' two moons, about 27 km long. It creeps about 1.8 m closer to Mars every century."
+        },
+        {
+          "name": "Deimos",
+          "km": 12,
+          "kind": "moon",
+          "color": "#a39684",
+          "dist": {
+            "au": 1.52
+          },
+          "fact": "Mars' smaller moon, about 12 km across. Its orbit is slowly widening."
+        },
+        {
+          "name": "4 Vesta",
+          "km": 525,
+          "dist": {
+            "au": 2.36
+          },
+          "fact": "About 525 km wide. NASA's Dawn orbited it in 2011 and 2012."
+        },
+        {
+          "name": "1 Ceres",
+          "km": 940,
+          "dist": {
+            "au": 2.77
+          },
+          "fact": "About 940 km wide: the largest object in the asteroid belt, and a dwarf planet."
+        },
+        {
+          "name": "16 Psyche",
+          "km": 220,
+          "dist": {
+            "au": 2.92
+          },
+          "fact": "About 220 km wide and probably rich in metal. NASA's Psyche spacecraft is on its way there."
+        }
       ]
     },
     {
-      "id": "planets",
-      "name": "The outer planets",
-      "where": "Jupiter, Saturn, Uranus and Neptune, 5–30 AU from the Sun",
+      "id": "giants",
+      "name": "The Grand Tour",
+      "where": "Jupiter to Neptune, 5–30 AU: the route Voyager 2 flew",
       "filler": "Ice chunk",
-      "objects": [
-        { "name": "Io", "km": 3643, "kind": "moon", "color": "#d8c060", "fact": "Jupiter's moon Io is the most volcanically active world in the Solar System." },
-        { "name": "Europa", "km": 3122, "kind": "moon", "color": "#cbbba2", "fact": "An icy moon of Jupiter with a salty ocean under its crust. NASA's Europa Clipper is on its way there." },
-        { "name": "Ganymede", "km": 5268, "kind": "moon", "color": "#958d80", "fact": "The largest moon in the Solar System, bigger than the planet Mercury." },
-        { "name": "1P/Halley", "km": 11, "kind": "comet", "fact": "A comet that returns about every 76 years. It is next due near the Sun in 2061." },
-        { "name": "Titan", "km": 5150, "kind": "moon", "color": "#d09a4c", "fact": "Saturn's largest moon has a thick atmosphere and lakes of liquid methane." },
-        { "name": "Enceladus", "km": 504, "kind": "moon", "color": "#eef3f8", "fact": "This moon of Saturn sprays jets of water ice into space from an ocean under its surface." },
-        { "name": "Miranda", "km": 472, "kind": "moon", "color": "#a7a7a7", "fact": "A moon of Uranus with cliffs about 20 km high, among the tallest in the Solar System." },
-        { "name": "Triton", "km": 2707, "kind": "moon", "color": "#c9b8b0", "fact": "Neptune's largest moon orbits backwards, so it was probably captured from the Kuiper belt." }
-      ],
-      "scenery": [
-        { "name": "Jupiter", "kind": "planet", "look": "jupiter", "at": 0.04, "fact": "The largest planet: more than 1,300 Earths would fit inside it." },
-        { "name": "Saturn", "kind": "planet", "look": "saturn", "at": 0.3, "fact": "Its rings are mostly chunks of water ice, and span about 280,000 km." },
-        { "name": "Uranus", "kind": "planet", "look": "uranus", "at": 0.55, "fact": "Rolls around the Sun on its side: its axis is tilted about 98 degrees." },
-        { "name": "Neptune", "kind": "planet", "look": "neptune", "at": 0.76, "fact": "The windiest planet, with winds faster than 2,000 km/h." },
-        { "name": "Voyager 1", "kind": "voyager", "at": 0.93, "fact": "Launched in 1977, it crossed into interstellar space in August 2012: the farthest spacecraft from Earth." }
+      "from": {
+        "au": 3.3
+      },
+      "to": {
+        "au": 33
+      },
+      "items": [
+        {
+          "name": "Jupiter",
+          "kind": "planet",
+          "look": "jupiter",
+          "dist": {
+            "au": 5.2
+          },
+          "fact": "The largest planet: more than 1,300 Earths would fit inside it."
+        },
+        {
+          "name": "Io",
+          "km": 3643,
+          "kind": "moon",
+          "color": "#d8c060",
+          "dist": {
+            "au": 5.2
+          },
+          "fact": "Jupiter's moon Io is the most volcanically active world in the Solar System."
+        },
+        {
+          "name": "Europa",
+          "km": 3122,
+          "kind": "moon",
+          "color": "#cbbba2",
+          "dist": {
+            "au": 5.2
+          },
+          "fact": "An icy moon of Jupiter with a salty ocean under its crust. NASA's Europa Clipper is on its way there."
+        },
+        {
+          "name": "Ganymede",
+          "km": 5268,
+          "kind": "moon",
+          "color": "#958d80",
+          "dist": {
+            "au": 5.2
+          },
+          "fact": "The largest moon in the Solar System, bigger than the planet Mercury."
+        },
+        {
+          "name": "Saturn",
+          "kind": "planet",
+          "look": "saturn",
+          "dist": {
+            "au": 9.5
+          },
+          "fact": "Its rings are mostly chunks of water ice, and span about 280,000 km."
+        },
+        {
+          "name": "Titan",
+          "km": 5150,
+          "kind": "moon",
+          "color": "#d09a4c",
+          "dist": {
+            "au": 9.5
+          },
+          "fact": "Saturn's largest moon has a thick atmosphere and lakes of liquid methane."
+        },
+        {
+          "name": "Enceladus",
+          "km": 504,
+          "kind": "moon",
+          "color": "#eef3f8",
+          "dist": {
+            "au": 9.5
+          },
+          "fact": "This moon of Saturn sprays jets of water ice into space from an ocean under its surface."
+        },
+        {
+          "name": "Uranus",
+          "kind": "planet",
+          "look": "uranus",
+          "dist": {
+            "au": 19.2
+          },
+          "fact": "Rolls around the Sun on its side: its axis is tilted about 98 degrees."
+        },
+        {
+          "name": "Miranda",
+          "km": 472,
+          "kind": "moon",
+          "color": "#a7a7a7",
+          "dist": {
+            "au": 19.2
+          },
+          "fact": "A moon of Uranus with cliffs about 20 km high, among the tallest in the Solar System."
+        },
+        {
+          "name": "Neptune",
+          "kind": "planet",
+          "look": "neptune",
+          "dist": {
+            "au": 30.1
+          },
+          "fact": "The windiest planet, with winds faster than 2,000 km/h. Voyager 2 is the only spacecraft to have visited it, in 1989."
+        },
+        {
+          "name": "Triton",
+          "km": 2707,
+          "kind": "moon",
+          "color": "#c9b8b0",
+          "dist": {
+            "au": 30.1
+          },
+          "fact": "Neptune's largest moon orbits backwards, so it was probably captured from the Kuiper belt."
+        }
       ]
     },
     {
-      "id": "andromeda",
-      "name": "Andromeda",
-      "where": "The nearest large galaxy, about 2.5 million light-years away",
-      "filler": "Runaway star",
-      "objects": [
-        { "name": "S5-HVS1", "km": 2000000, "kind": "star", "fact": "A star flung out of the Milky Way by the black hole at its centre, now moving at about 1,700 km/s." }
-      ],
-      "scenery": [
-        { "name": "Andromeda (M31)", "kind": "galaxy", "look": "andromeda", "backdrop": true, "at": 0.02, "fact": "The nearest large galaxy to ours: roughly a trillion stars, about 2.5 million light-years away." },
-        { "name": "M32", "kind": "galaxy", "look": "elliptical", "at": 0.45, "fact": "A small elliptical galaxy that orbits Andromeda." },
-        { "name": "M110", "kind": "galaxy", "look": "elliptical", "at": 0.7, "fact": "Another of Andromeda's satellite galaxies." }
+      "id": "edge",
+      "name": "The edge of the Solar System",
+      "where": "The Kuiper belt, the heliopause and the Oort cloud, 33 AU to over a light-year",
+      "filler": "Icy body",
+      "from": {
+        "au": 33
+      },
+      "to": {
+        "au": 100000
+      },
+      "items": [
+        {
+          "name": "1P/Halley",
+          "km": 11,
+          "kind": "comet",
+          "dist": {
+            "au": 35.1
+          },
+          "fact": "In December 2023 it reached the far end of its 76-year orbit, 35 AU from the Sun. It is now heading back, due near the Sun in 2061."
+        },
+        {
+          "name": "Pluto",
+          "kind": "planet",
+          "look": "pluto",
+          "dist": {
+            "au": 39.5
+          },
+          "fact": "A dwarf planet in the Kuiper belt, about 2,377 km across. New Horizons flew past it on 14 July 2015."
+        },
+        {
+          "name": "Charon",
+          "km": 1212,
+          "kind": "moon",
+          "color": "#9c9690",
+          "dist": {
+            "au": 39.5
+          },
+          "fact": "Pluto's largest moon, about half Pluto's width: the two orbit a point in the space between them."
+        },
+        {
+          "name": "486958 Arrokoth",
+          "kind": "rock",
+          "km": 36,
+          "color": "#a3634a",
+          "dist": {
+            "au": 44.6
+          },
+          "fact": "A 36 km double-lobed world. New Horizons flew past it on 1 January 2019: the most distant object a spacecraft has visited."
+        },
+        {
+          "name": "The heliopause",
+          "kind": "marker",
+          "dist": {
+            "au": 121.6
+          },
+          "fact": "Where the Sun's wind gives way to interstellar space. Voyager 1 crossed it in 2012 at 121.6 AU, Voyager 2 in 2018 at 119 AU."
+        },
+        {
+          "name": "Voyager 1",
+          "kind": "voyager",
+          "dist": {
+            "au": 173
+          },
+          "fact": "Launched in 1977. On 18 November 2026 it became the first spacecraft one light-day from Earth: a signal takes 24 hours each way."
+        },
+        {
+          "name": "The Oort cloud",
+          "kind": "marker",
+          "dist": {
+            "au": 2000
+          },
+          "fact": "A vast shell of icy bodies thought to begin about 2,000 AU out and reach perhaps 100,000 AU. Predicted from long-period comets, never yet seen directly."
+        }
       ]
     },
     {
-      "id": "galaxies",
-      "name": "Deep space",
-      "where": "Past spiral and dusty galaxies, tens of millions of light-years out",
-      "filler": "Runaway star",
-      "objects": [],
-      "scenery": [
-        { "name": "Whirlpool (M51)", "kind": "galaxy", "look": "whirlpool", "backdrop": true, "at": 0.02, "fact": "A face-on spiral galaxy pulling on a smaller companion galaxy." },
-        { "name": "Sombrero (M104)", "kind": "galaxy", "look": "sombrero", "backdrop": true, "at": 0.5, "fact": "Named for its bright core and the broad dust lane around it, about 30 million light-years away." }
+      "id": "local",
+      "name": "Leaving the Milky Way",
+      "where": "Past the nearest star, out of our galaxy and on to its neighbours, up to 3 million light-years",
+      "filler": "Halo star",
+      "from": {
+        "au": 100000
+      },
+      "to": {
+        "ly": 3100000.0
+      },
+      "items": [
+        {
+          "name": "Proxima Centauri",
+          "kind": "star",
+          "color": "#ff8a6a",
+          "dist": {
+            "ly": 4.24
+          },
+          "fact": "The nearest star to the Sun, 4.24 light-years away: a small red dwarf with at least one planet."
+        },
+        {
+          "name": "S5-HVS1",
+          "kind": "star",
+          "dist": {
+            "ly": 29000
+          },
+          "fact": "A star flung out of the Milky Way by the black hole at its centre, now moving at about 1,700 km/s."
+        },
+        {
+          "name": "Large Magellanic Cloud",
+          "kind": "galaxy",
+          "look": "irregular",
+          "dist": {
+            "ly": 160000
+          },
+          "fact": "A small galaxy orbiting ours, about 160,000 light-years away."
+        },
+        {
+          "name": "Small Magellanic Cloud",
+          "kind": "galaxy",
+          "look": "irregular",
+          "dist": {
+            "ly": 200000
+          },
+          "fact": "The Large Magellanic Cloud's smaller companion, about 200,000 light-years away."
+        },
+        {
+          "name": "M32",
+          "kind": "galaxy",
+          "look": "elliptical",
+          "dist": {
+            "ly": 2500000.0
+          },
+          "fact": "A small elliptical galaxy that orbits Andromeda."
+        },
+        {
+          "name": "Andromeda (M31)",
+          "kind": "galaxy",
+          "look": "andromeda",
+          "backdrop": true,
+          "dist": {
+            "ly": 2500000.0
+          },
+          "fact": "The nearest large galaxy to ours: roughly a trillion stars, about 2.5 million light-years away."
+        },
+        {
+          "name": "M110",
+          "kind": "galaxy",
+          "look": "elliptical",
+          "dist": {
+            "ly": 2500000.0
+          },
+          "fact": "Another of Andromeda's satellite galaxies."
+        },
+        {
+          "name": "Triangulum (M33)",
+          "kind": "galaxy",
+          "look": "faceon",
+          "dist": {
+            "ly": 3000000.0
+          },
+          "fact": "The third-largest galaxy in our Local Group, after Andromeda and the Milky Way, about 3 million light-years away."
+        }
       ]
     },
     {
-      "id": "ton618",
-      "name": "TON 618",
-      "where": "A quasar, its light-travel distance about 10.8 billion years",
-      "filler": "Infalling gas",
-      "objects": [],
-      "scenery": [
-        { "name": "TON 618", "kind": "blackhole", "backdrop": true, "at": 0.02, "fact": "A quasar powered by one of the most massive black holes known: an estimated 40–66 billion times the mass of the Sun." }
+      "id": "deep",
+      "name": "Course set for TON 618",
+      "where": "Straight out past the Coma Cluster, 10.8 billion light-years",
+      "filler": "Hydrogen cloud",
+      "from": {
+        "ly": 3100000.0
+      },
+      "to": {
+        "ly": 10800000000.0
+      },
+      "items": [
+        {
+          "name": "Sombrero (M104)",
+          "kind": "galaxy",
+          "look": "sombrero",
+          "dist": {
+            "ly": 28000000.0
+          },
+          "fact": "Named for its bright core and the broad dust lane around it, about 28 million light-years away."
+        },
+        {
+          "name": "Whirlpool (M51)",
+          "kind": "galaxy",
+          "look": "whirlpool",
+          "backdrop": true,
+          "dist": {
+            "ly": 31000000.0
+          },
+          "fact": "A spiral seen almost face-on, about 31 million light-years away, tugged by a smaller companion galaxy."
+        },
+        {
+          "name": "Coma Cluster",
+          "kind": "cluster",
+          "dist": {
+            "ly": 321000000.0
+          },
+          "fact": "More than 1,000 galaxies, about 321 million light-years away, close to our line towards TON 618."
+        },
+        {
+          "name": "The Lyman-alpha forest",
+          "kind": "marker",
+          "dist": {
+            "ly": 2000000000.0
+          },
+          "fact": "Clouds of hydrogen between the galaxies. A quasar's light crosses them on its way to us, and each one leaves a dark line in its spectrum."
+        },
+        {
+          "name": "TON 618",
+          "kind": "blackhole",
+          "backdrop": true,
+          "dist": {
+            "ly": 10800000000.0
+          },
+          "fact": "A quasar powered by one of the most massive black holes known: an estimated 40–66 billion times the mass of the Sun. Its light left it about 10.8 billion years ago."
+        }
       ]
     }
-  ]
+  ],
+  "sound": "Sound",
+  "mute": "Mute sound",
+  "unmute": "Turn sound on"
 }

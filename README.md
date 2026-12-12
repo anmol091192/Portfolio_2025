@@ -16,7 +16,14 @@ A one-page portfolio told as a rocket flight. The visitor lands on the launch pa
 - **A static journey that is always there.** Every stop has a DOM version (CSS scenes and an SVG rocket). It is what you see with reduced motion, without WebGL, after a lost WebGL context, and under the canvas on phones.
 - **Live Apps** section for the owner's deployed side projects.
 - **New space images**: a weekly GitHub workflow proposes the newest suitable ESA/Webb and ESA/Hubble Picture of the Month as a pull request, and one command adds any Webb, Hubble or Roman image by hand. See below.
-- **Flight to infinity**, a small game behind the rocket. Click the rocket (or "Keep flying ▸" at the Singularity) and fly AK-01 past real asteroids, the giant planets, Andromeda, the Whirlpool and Sombrero galaxies, into TON 618, in about three minutes. It shows score, speed and distance, and the best score of every visitor. It loads only when opened (about 19 KB gzip; three.js is shared with the journey), works with mouse, keys and touch, and is not offered without WebGL. If it fails to load or loses its GPU context, it shows a note and the site carries on.
+- **Flight to infinity**, a small game behind the rocket. Click the rocket (or "Keep flying ▸" at the Singularity) and fly AK-01 for about three minutes, past real objects in order of distance from the Sun:
+  - the inner Solar System;
+  - the giant planets (Voyager 2's route);
+  - the Kuiper belt, heliopause and Oort cloud;
+  - out of the Milky Way to Andromeda (a detour);
+  - then a straight course past the Coma Cluster to TON 618.
+
+  The distance shown is exact at every object. It shows score, speed and the best score of every visitor, and has synthesised sound (on by default; the speaker button or M mutes it). It loads only when opened (about 22 KB gzip; three.js is shared with the journey), works with mouse, keys and touch, and is not offered without WebGL. If it fails to load or loses its GPU context, it shows a note and the site carries on.
 - **Contact form** via EmailJS, with a `mailto:` fallback when EmailJS is not configured or fails.
 
 ## Getting started
@@ -41,7 +48,7 @@ npm run dev            # http://localhost:3000
 | Sections and shared components | `src/sections/*`, `src/components/*` |
 | 3D: canvas, scenes, rocket, shaders | `src/three/*` (pure maths in `src/three/lib/`) |
 | Image robot and add-image command | `scripts/gallery/` and `.github/workflows/space-images.yml` |
-| The game: copy, chapters, named objects and their facts | `src/data/flightGame.json` |
+| The game: copy, chapters, and every object with its real distance and fact (listed nearest first) | `src/data/flightGame.json` |
 | The game: rules (pure, tested), scene, HUD | `src/game/lib/`, `src/game/scene/`, `src/game/GameView.jsx` |
 | The game's world best score | `netlify/functions/highscore.mjs` (Netlify Blobs), logic in `src/game/lib/highscoreHandler.js` |
 

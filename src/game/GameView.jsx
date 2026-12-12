@@ -4,7 +4,8 @@ import content from '../data/flightGame.json';
 import { prefersReducedMotion } from '../utils/scrollToSection';
 import { CAMERA, dragTarget, playArea, pointerTarget } from './lib/flight';
 import { createGame, nowPassing, retryChapter, scoreOf, SHIELDS, speedOf } from './lib/game';
-import { chapters as chaptersOf, distanceKm, fill, formatDistance, formatTime } from './lib/route';
+import { chapters as chaptersOf, distanceAt, fill, formatDistance, formatTime } from './lib/route';
+import { createSound, readMuted, saveMuted } from './lib/sound';
 import { ACCENT } from './lib/sky';
 import { readBest, recordRun } from './lib/best';
 import { fetchWorldBest, submitRun } from './lib/worldBest';
@@ -52,7 +53,7 @@ const hudOf = (g) => {
   const passing = nowPassing(g);
   return {
     chapter: g.chapter,
-    distance: formatDistance(distanceKm(g.chapter, g.t / chapter.rules.duration)),
+    distance: formatDistance(distanceAt(chapter, g.t)),
     time: formatTime(g.time),
     score: points(scoreOf(g)),
     speed: `×${(speedOf(g) / LAUNCH_SPEED).toFixed(1)}`,
@@ -75,7 +76,14 @@ const Rail = ({ current }) => (
   </ol>
 );
 
-const Hud = ({ store, playing, onPause, onClose }) => {
+const SpeakerIcon = ({ muted }) => (
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor" stroke="none" />
+    {muted ? <path d="M17 9l5 6M22 9l-5 6" /> : <path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12" />}
+  </svg>
+);
+
+const Hud = ({ store, playing, muted, onMute, onPause, onClose }) => {
   const hud = useSyncExternalStore(store.subscribe, store.get);
   if (!hud) return null;
   const chapter = CHAPTERS[hud.chapter];
@@ -103,6 +111,9 @@ const Hud = ({ store, playing, onPause, onClose }) => {
               <span key={i} data-on={i < hud.shields ? '' : undefined} />
             ))}
           </span>
+          <button type="button" className="icon-btn" aria-label={muted ? content.unmute : content.mute} aria-pressed={muted} onClick={onMute} data-field="mute">
+            <SpeakerIcon muted={muted} />
+          </button>
           {playing && (
             <button type="button" className="icon-btn" aria-label={content.pause} onClick={onPause}>
               <span aria-hidden="true">❚❚</span>
@@ -165,6 +176,8 @@ const GameView = ({ onClose, Scene = GameScene }) => {
   const [world, setWorld] = useState(undefined);
   const [record, setRecord] = useState(false);
   const [store] = useState(createHudStore);
+  const [muted, setMuted] = useState(readMuted);
+  const [sound] = useState(() => createSound({ muted: readMuted() }));
   // A lost WebGL context (GPU reset, too many tabs) is thrown to GameBoundary,
   // which offers to close: the site's own canvas is untouched.
   const [contextLost, setContextLost] = useState(false);
@@ -222,24 +235,28 @@ const GameView = ({ onClose, Scene = GameScene }) => {
     sync();
     setScreen('playing');
     showBanner(fresh.chapter);
+    sound.start();
+    sound.chapter();
     surface.current?.focus({ preventScroll: true });
-  }, [store, showBanner, sync]);
+  }, [store, showBanner, sync, sound]);
 
   const pause = useCallback(() => {
     const g = gameRef.current;
     if (g.phase !== 'playing') return;
     g.phase = 'paused';
+    sound.pause();
     setScreen('paused');
-  }, []);
+  }, [sound]);
 
   const resume = useCallback(() => {
     const g = gameRef.current;
     if (g.phase !== 'paused') return;
     g.phase = 'playing';
     keys.current = {};
+    sound.resume();
     setScreen('playing');
     surface.current?.focus({ preventScroll: true });
-  }, []);
+  }, [sound]);
 
   const retry = useCallback(() => {
     retryChapter(gameRef.current);
@@ -247,8 +264,20 @@ const GameView = ({ onClose, Scene = GameScene }) => {
     sync();
     setScreen('playing');
     showBanner(gameRef.current.chapter);
+    sound.resume();
+    sound.chapter();
     surface.current?.focus({ preventScroll: true });
-  }, [store, showBanner, sync]);
+  }, [store, showBanner, sync, sound]);
+
+  const toggleMute = useCallback(() => {
+    const next = !muted;
+    setMuted(next);
+    saveMuted(next);
+    sound.setMuted(next);
+  }, [muted, sound]);
+
+  // The audio context goes with the game.
+  useEffect(() => () => sound.stop(), [sound]);
 
   const onEvents = useCallback(
     (events) => {
@@ -257,29 +286,40 @@ const GameView = ({ onClose, Scene = GameScene }) => {
         if (e.type === 'chapter') {
           sync();
           showBanner(e.index);
+          sound.chapter();
         }
+        if (e.type === 'near') sound.near();
         if (e.type === 'hit') {
+          sound.hit();
           shake.current = 0.35;
           setFlash({ kind: 'hit', key: Date.now() });
           if (g.shields > 0) setAnnounce(`Hit by ${e.object.name || CHAPTERS[g.chapter].filler}. Shields: ${g.shields} of ${SHIELDS}.`);
         }
         if (e.type === 'lost') {
           finish(g, false);
+          sound.pause();
           sync();
           setScreen('lost');
         }
         if (e.type === 'won') {
           finish(g, true);
+          sound.win();
           sync();
           setFlash({ kind: 'white', key: Date.now() });
           setScreen('won');
         }
       }
     },
-    [showBanner, sync, finish]
+    [showBanner, sync, finish, sound]
   );
 
-  const onHud = useCallback((state) => store.set(hudOf(state)), [store]);
+  const onHud = useCallback(
+    (state) => {
+      store.set(hudOf(state));
+      sound.setSpeed(speedOf(state) / LAUNCH_SPEED);
+    },
+    [store, sound]
+  );
 
   const getInput = useCallback(() => {
     const k = keys.current;
@@ -297,6 +337,8 @@ const GameView = ({ onClose, Scene = GameScene }) => {
         keys.current[dir] = true;
         pointer.current.target = null;
         e.preventDefault();
+      } else if (e.code === 'KeyM' && !e.repeat) {
+        toggleMute();
       } else if ((e.code === 'KeyP' || e.code === 'Space') && !e.repeat) {
         if (e.target instanceof HTMLButtonElement && e.code === 'Space') return;
         e.preventDefault();
@@ -314,7 +356,7 @@ const GameView = ({ onClose, Scene = GameScene }) => {
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
     };
-  }, [pause, resume]);
+  }, [pause, resume, toggleMute]);
 
   // Leaving the tab or window pauses the flight.
   useEffect(() => {
@@ -389,7 +431,7 @@ const GameView = ({ onClose, Scene = GameScene }) => {
         </Canvas>
       </div>
 
-      {screen !== 'intro' && <Hud store={store} playing={screen === 'playing'} onPause={pause} onClose={onClose} />}
+      {screen !== 'intro' && <Hud store={store} playing={screen === 'playing'} muted={muted} onMute={toggleMute} onPause={pause} onClose={onClose} />}
 
       {banner && screen === 'playing' && (
         <div key={banner.key} className="game__banner" aria-hidden="true">
