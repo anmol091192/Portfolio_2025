@@ -14,6 +14,10 @@ const FLAMES = {
   deep: { d: 'M70 468C74 530 92 610 100 700C108 610 126 530 130 468Z', stops: ['#e6f2ff', '#7fb8ff', '#4d6bff'] },
 };
 
+const HULL = 'M100 0C142 58 152 120 152 180V410Q152 422 140 424H60Q48 422 48 410V180C48 120 58 58 100 0Z';
+/** Grime streaks running down from the panel seams. */
+const STREAKS = 'M66 181V214M83 181V232M131 181V206M141 181V226M58 301V336M118 301V330M135 301V352M74 381V404M126 381V410';
+
 const RocketSvg = ({ flame = 'none', photo }) => {
   // Several rockets can be on the page at once; gradient ids must be unique.
   const uid = useId().replace(/:/g, '');
@@ -40,15 +44,28 @@ const RocketSvg = ({ flame = 'none', photo }) => {
             <stop offset="1" stopColor={f.stops[2]} stopOpacity="0" />
           </linearGradient>
         )}
+        {/* Worn flight hardware: soot rising from the engine (matches the 3D hull finish). */}
+        <linearGradient id={`soot${uid}`} x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#1c1610" stopOpacity="0.75" />
+          <stop offset="0.45" stopColor="#1c1610" stopOpacity="0.28" />
+          <stop offset="1" stopColor="#1c1610" stopOpacity="0" />
+        </linearGradient>
+        <clipPath id={`hullclip${uid}`}>
+          <path d={HULL} />
+        </clipPath>
         <clipPath id={`port${uid}`}>
           <circle cx="100" cy="230" r="39" />
         </clipPath>
       </defs>
       {f && <path d={f.d} fill={`url(#flame${uid})`} />}
       <path d="M52 330L6 440Q4 452 16 450L56 420Z M148 330L194 440Q196 452 184 450L144 420Z" fill={`url(#fin${uid})`} />
-      <path d="M100 0C142 58 152 120 152 180V410Q152 422 140 424H60Q48 422 48 410V180C48 120 58 58 100 0Z" fill={`url(#hull${uid})`} />
-      <path d="M100 0C120 26 132 52 139 80H61C68 52 80 26 100 0Z" fill="#e8935a" />
+      <path d={HULL} fill={`url(#hull${uid})`} />
+      <path d="M100 0C120 26 132 52 139 80H61C68 52 80 26 100 0Z" fill="#d8875a" />
       <path d="M61 80H139M50 180H150M48 300H152M48 380H152" stroke="#7d8aa6" strokeWidth="1" opacity="0.55" fill="none" />
+      <g clipPath={`url(#hullclip${uid})`}>
+        <path d={STREAKS} stroke="#50402f" strokeWidth="1.5" opacity="0.3" fill="none" />
+        <rect x="48" y="300" width="104" height="124" fill={`url(#soot${uid})`} />
+      </g>
       <rect x="48" y="318" width="104" height="22" fill="#1a5fb0" />
       <text x="100" y="334" textAnchor="middle" fontFamily="JetBrains Mono Variable, monospace" fontSize="12" fill="#e6edf7" letterSpacing="3">
         AK-01

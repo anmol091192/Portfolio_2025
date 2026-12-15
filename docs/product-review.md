@@ -407,6 +407,17 @@ listed for the owner.
     a known telescope on every image.
   - Still open, as before: on tall sections, the "Now passing" card sits
     under the mission rail midway through the stop.
+- **Weathered rocket.** A full "flight hardware" restyle (grain, riveted
+  panels, stencil type) was tried and dropped; only its rocket was kept.
+  The 3D hull gets a painted finish (`hullTexture` in
+  `three/rocket/textures.js`): panel seams in the static rocket's places,
+  grime streaks, and soot rising from the engine. It is a warmer, rougher
+  white, and the nose is a duller orange. `RocketSvg` has the same streaks
+  and soot, so the no-WebGL and reduced-motion journey match. The rest of
+  the site is unchanged.
+  - Lint, 444 unit tests, the build and the bundle budget pass. The visual
+    baselines still pass unchanged: at their size the difference is within
+    tolerance.
 
 ## Owner actions
 

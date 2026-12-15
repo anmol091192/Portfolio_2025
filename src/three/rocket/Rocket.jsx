@@ -12,7 +12,7 @@ import {
   Vector2,
 } from 'three';
 import { NOSE_END, profileSlice, radiusAtSvg, SVG_HEIGHT } from './rocketProfile';
-import { bandTexture } from './textures';
+import { bandTexture, hullTexture } from './textures';
 
 /**
  * AK-01, procedural (plan §3: no model file). Built in svg units divided by
@@ -66,6 +66,7 @@ const engineProfile = [
   { r: 34, y: 470 },
 ];
 
+const HULL_BOTTOM = 424; // svg y where the hull meets the engine
 const PORT_Y = ym(230);
 /** Hull radius where the porthole sits (the straight section, svg r 52). */
 export const HULL_R = u(52);
@@ -102,11 +103,13 @@ const useOwned = (factory) => {
 };
 
 const buildParts = () => ({
-  hull: lathe(profileSlice(NOSE_END, 424)),
+  hull: lathe(profileSlice(NOSE_END, HULL_BOTTOM)),
   nose: lathe(profileSlice(0, NOSE_END)),
   engine: lathe(engineProfile, 32),
   fin: finGeometry(),
   band: bandTexture(),
+  // RocketSvg's panel seams (svg y 180, 300, 380), as fractions of the hull from nose end to engine.
+  finish: hullTexture([180, 300, 380].map((y) => (y - NOSE_END) / (HULL_BOTTOM - NOSE_END))),
   // Layered just above the hull (anything below it is hidden by the hull):
   // a dark seal ring, the photo, the glass, and a metal rim standing
   // proudest, so the photo reads as set in behind it. The gaps (with
@@ -124,10 +127,11 @@ const Rocket = ({ photo }) => {
   return (
     <group name="rocket">
       <mesh name="hull" geometry={parts.hull}>
-        <meshStandardMaterial color="#f4f7fc" metalness={0.15} roughness={0.38} side={DoubleSide} />
+        {/* Worn flight hardware: a warmer white, rougher, with the hull finish. */}
+        <meshStandardMaterial map={parts.finish} color="#efebe3" metalness={0.18} roughness={0.55} side={DoubleSide} />
       </mesh>
       <mesh name="nose" geometry={parts.nose}>
-        <meshStandardMaterial color="#e8935a" metalness={0.2} roughness={0.45} side={DoubleSide} />
+        <meshStandardMaterial color="#d8875a" metalness={0.2} roughness={0.6} side={DoubleSide} />
       </mesh>
       <mesh name="nose-ring" position={[0, ym(NOSE_END), 0]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[u(radiusAtSvg(NOSE_END)), u(1.6), 8, 48]} />
