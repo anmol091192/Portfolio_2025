@@ -230,6 +230,19 @@ describe('update-gallery CLI', () => {
     expect(await readFile(galleryPath, 'utf8')).toBe(before);
   });
 
+  it('skips a detail page denied with HTTP 403 and still updates other sources', async () => {
+    const { code, out, err } = await cli([], fakeFetch({
+      'https://esahubble.org/images/potm2611a/': () => respond('forbidden', 403),
+    }));
+    expect(code).toBe(0);
+    expect(err).toBe('');
+    expect(out).toMatch(/potm2611a detail page returned HTTP 403; skipped and will retry next run/);
+    expect(out).toMatch(/Stars brewing in a nebulous cauldron \(Webb\)/);
+    const gallery = await readGallery();
+    expect(gallery.images.some((image) => image.id === 'webb-potm2610a')).toBe(true);
+    expect(gallery.images.some((image) => image.id === 'hubble-potm2611a')).toBe(false);
+  });
+
   it('exits 1 when a detail page cannot be parsed', async () => {
     const { code, err } = await cli([], fakeFetch({ 'https://esawebb.org/images/potm2610a/': () => respond('<html></html>') }));
     expect(code).toBe(1);

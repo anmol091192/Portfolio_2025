@@ -60,7 +60,17 @@ const pickFromSource = async (source, gallery, { fetchImpl, rejected, notes }) =
 
   const candidates = [];
   for (const item of fresh) {
-    const page = parseDetailPage(await fetchText(item.link, fetchImpl), item.link);
+    let html;
+    try {
+      html = await fetchText(item.link, fetchImpl);
+    } catch (err) {
+      if (err instanceof Error && err.message.endsWith(': HTTP 403')) {
+        notes.push(`${source.name}: ${item.id} detail page returned HTTP 403; skipped and will retry next run.`);
+        continue;
+      }
+      throw err;
+    }
+    const page = parseDetailPage(html, item.link);
     const meta = { id: galleryId(source.telescope, item.id), title: page.title || item.title, width: page.width, height: page.height };
     const early = rejectReasons(meta);
     if (!page.download) early.push('no JPEG/PNG download on the page');
